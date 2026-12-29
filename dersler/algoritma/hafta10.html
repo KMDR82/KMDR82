@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 10 · C# ile Windows Forms programlama</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 10. haftası için etkileşimli Türkçe slaytlar. C# Windows Forms: Hello World uygulaması, özellik, metot ve olaylar, Button, TextBox, Label, ComboBox, ListBox, Timer kontrolleri, değişken ve sabit tanımı, veri tipleri, operatörler, MessageBox ve İlk Uygulama laboratuvarı; kod hataları Hata nerede? sorusu olarak sorulur.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 10</p>
+<h1>C# ile Windows Forms programlama</h1>
+<p class="lead">Bir form, birkaç kontrol ve birkaç satır kod: ilk Windows uygulamamızı yazıyoruz.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>İlk uygulama</h3><ul class="l sm"><li>Hello World</li><li>Özellik, metot, olay</li><li>Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Kontroller ve değişkenler</h3><ul class="l sm"><li>Form, Button, TextBox, Label</li><li>ComboBox, Timer</li><li>Değişken adları</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Veri tipleri ve İlk Uygulama</h3><ul class="l sm"><li>Veri tipleri: Hata nerede?</li><li>Operatörler, MessageBox</li><li>İlk Uygulama laboratuvarı</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>İlk uygulama; özellik, metot, olay</h2><p>Düğmeye basınca ekrana bir mesaj çıkaran uygulama.</p></section>
+
+<section class="s" data-h="1" data-t="Hata nerede? İlk kod">
+<h2>Hata nerede? İlk kod</h2>
+<div class="row fill" style="gap:18px"><div class="fill code-alg" data-w="alg" data-k="a10_1"></div>
+<div class="col" style="width:300px;flex:none;gap:10px"><div class="" data-w="form" data-k="m10_2"></div>
+<p class="sm mute">Düğmeye basın: mesaj kutusunun yazısı altta görünür.</p></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Özellik, metot, olay">
+<h2>Özellik, metot, olay</h2>
+<div class="sort" data-cats="Özellik|Metot|Olay"><div class="pool"><span class="chip" data-c="0">Text</span><span class="chip" data-c="0">Name</span><span class="chip" data-c="0">BackColor</span><span class="chip" data-c="0">Visible</span><span class="chip" data-c="1">Focus()</span><span class="chip" data-c="1">Select(8, 5)</span><span class="chip" data-c="1">Hide()</span><span class="chip" data-c="1">BringToFront()</span><span class="chip" data-c="2">Click</span><span class="chip" data-c="2">MouseDown</span><span class="chip" data-c="2">Leave</span><span class="chip" data-c="2">TextChanged</span></div></div><p class="sm mute">Özellik: nesnenin niteliği. Metot: nesnenin yaptığı iş. Olay: nesnenin başına gelen, onun elinde olmadan gerçekleşen iş.</p>
+</section>
+
+<section class="s" data-h="1" data-t="Özellikleri kodla değiştirmek">
+<h2>Özellikleri kodla değiştirmek</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="flex:1.1;gap:10px"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, System.EventArgs e)
+{
+    label1.Text = textBox1.Text;
+}</pre>
+<p><code>textBox1.Text = "Yazılım Uzmanı"; textBox1.Select(8, 5);</code> hangi kısmı seçer?</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">Yazılım</button><button data-k="B">Uzmanı</button><button data-k="C">Uzman</button><button data-k="D">ım Uz</button></div><div class="hid why box"><b>Cevap: C</b>“Yazılım Uzmanı” metninde 0’dan saymaya başlayınca 8. karakter U’dur; oradan 5 karakter “Uzman”.</div></div></div>
+<div style="width:330px;flex:none"><div class="" data-w="form" data-k="m10_3"></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Olaylar hangi sırayla çalışır?" data-note="Notlarda MouseDown’un Click’ten önce çalıştığı söyleniyor. MouseUp’ın yeri notlarda açık sıralanmamış; Windows Forms’ta sıra MouseDown, Click, MouseUp biçimindedir. Bu nedenle sıralama etkinliği tartışma için kullanılabilir.">
+<h2>Olaylar hangi sırayla çalışır?</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1"><div class="order"><div class="sm mute">Bir düğmeye tıklandığında çalışan olayları sıraya koyun.</div><div class="pool"><span class="chip" data-o="2">MouseUp: fare tuşu bırakıldı</span><span class="chip" data-o="3">Click: kontrol tıklandı</span><span class="chip" data-o="1">MouseDown: fare tuşuna basıldı</span></div><div class="dst"></div></div></div>
+<div class="col" style="flex:1;gap:10px"><div class="box"><b>Adlandırma</b>Visual Studio olay yordamlarını <code>KontrolAdı_OlayAdı</code> biçiminde adlandırır: <code>button1_Click</code>, <code>textBox1_TextChanged</code>, <code>Form1_Load</code>.</div>
+<div class="box"><b>Notlardaki ipucu</b>Olay sırasını görmek için her olay yordamına bir <code>MessageBox.Show</code> yazıp programı çalıştırın.</div></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Kontroller ve değişkenler</h2><p>Toolbox’taki en sık kullanılan kontroller.</p></section>
+
+<section class="s" data-h="2" data-t="ComboBox ve Load olayı">
+<h2>ComboBox ve Load olayı</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="flex:1.1;gap:10px"><pre class="code cs " data-lang="cs">private void Form1_Load(object sender, System.EventArgs e)
+{
+    comboBox1.Items.Add(&quot;Lise&quot;);
+    comboBox1.Items.Add(&quot;Üniversite&quot;);
+    comboBox1.Items.Add(&quot;Yüksek Lisans&quot;);
+    comboBox1.Items.Add(&quot;Doktora&quot;);
+}</pre>
+<div class="box"><b>ListBox farkı</b>ListBox’a öğe ekleme aynıdır; farkı, birden fazla öğenin seçilebilmesidir.</div></div>
+<div style="width:330px;flex:none"><div class="" data-w="form" data-k="m10_4"></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Timer: Interval ve Tick" data-note="Interval milisaniye cinsindendir: 5000 = 5 saniye. Denemede 1000 yazarak hızlandırabilirsiniz.">
+<h2>Timer: Interval ve Tick</h2>
+<div class="row fill" style="gap:18px"><div style="flex:1.1"><pre class="code cs " data-lang="cs">private void btnBasla_Click(object sender, System.EventArgs e)
+{
+    // Sayaç 5 saniyede bir çalışacak
+    timer1.Interval = 5000;
+    timer1.Start();
+}
+private void timer1_Tick(object sender, System.EventArgs e)
+{
+    MessageBox.Show(&quot;Sayaç çalışıyor...&quot;);
+}
+private void btnDur_Click(object sender, System.EventArgs e)
+{
+    timer1.Stop();
+}</pre></div><div style="width:330px;flex:none" data-w="timer"></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Değişken adları: geçerli mi?">
+<h2>Değişken adları: geçerli mi?</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1.2"><div class="sort" data-cats="Geçerli|Geçersiz"><div class="pool"><span class="chip" data-c="0">int sayi1;</span><span class="chip" data-c="0">string kelime;</span><span class="chip" data-c="0">double ortNot;</span><span class="chip" data-c="0">int _toplam;</span><span class="chip" data-c="1">int int;</span><span class="chip" data-c="1">short (sayi);</span><span class="chip" data-c="1">int 333sayisi;</span><span class="chip" data-c="1">string "kelime";</span><span class="chip" data-c="1">string &lt;isim&gt;;</span></div></div></div>
+<div class="col" style="flex:1;gap:10px"><ul class="l"><li>Boşluk, nokta, tırnak, operatör, parantez kullanılamaz</li><li>Rakamla başlayamaz</li><li>C# anahtar kelimeleri (int, if, for …) ad olamaz</li></ul>
+<div class="box"><b>İpucu</b>Notlara göre değişken adlarında Türkçe karakter kullanmak, farklı dil ayarlı sistemlerde sorun çıkarabilir.</div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Veri tipleri, operatörler ve İlk Uygulama</h2><p>Doğru tipi seçmek, değer kaybını ve derleme hatalarını önler.</p></section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Veri tipi örnekleri" data-note="İki hatadan birine tıklamak yeterli; açıklama ikisini de anlatır.">
+<h2>Hata nerede? Veri tipi örnekleri</h2>
+<div class="fill code-alg" data-w="alg" data-k="a10_5"></div>
+</section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Tür dönüşümü ve operatörler">
+<h2>Hata nerede? Tür dönüşümü ve operatörler</h2>
+<div class="row fill" style="gap:16px">
+<div class="fill code-alg" data-w="alg" data-k="a10_6"></div>
+<div class="fill code-alg" data-w="alg" data-k="a10_7"></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Karşılaştırma ve E gösterimi">
+<h2>Karşılaştırma ve E gösterimi</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1"><p>Notlardaki örnek: <code>double sayi = 1.5; float sayi2 = 1.3;</code> Hata nerede?</p><div class="quiz" data-ans="B"><div class="opts g1"><button data-k="A">sayi2 tanımı doğru; sonuçlar doğru</button><button data-k="B">float sayi2 = 1.3; derlenmez: 1.3f yazılmalı</button><button data-k="C">sayi2 &lt; sayi yanlış (False) olmalı</button><button data-k="D">== ile != aynı sonucu verir</button></div><div class="hid why box"><b>Cevap: B</b>Sonuçlar (True, True, False, False, False, True) doğrudur; ancak <code>float sayi2 = 1.3;</code> satırı derlenmez, çünkü 1.3 double sabitidir. <code>1.3f</code> yazılmalı.</div></div></div>
+<div class="col" style="flex:1;gap:10px"><p><code>0.7432E+2</code> = ?</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">7432</button><button data-k="B">0,7432</button><button data-k="C">74,32</button><button data-k="D">743,2</button></div><div class="hid why box"><b>Cevap: C</b>E+2: 10² ile çarp. 0,7432 · 100 = 74,32.</div></div>
+<p><code>-1.7E-5</code> = ?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">-0,000017</button><button data-k="B">-17000</button><button data-k="C">-0,17</button><button data-k="D">-1,7</button></div><div class="hid why box"><b>Cevap: A</b>E-5: 10⁻⁵ ile çarp.</div></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="MessageBox ve InputBox">
+<h2>MessageBox ve InputBox</h2>
+<div class="row fill" style="gap:22px"><div class="col" style="flex:1.2;gap:10px"><pre class="code cs " data-lang="cs">MessageBox.Show(&quot;Devam etmek istiyor musunuz?&quot;, &quot;Uyarı&quot;,
+    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+string sonuc = Microsoft.VisualBasic.Interaction.InputBox(
+    &quot;Değer Giriniz&quot;, &quot;Değer girmelisiniz&quot;, &quot;Default&quot;, 8, 5);</pre>
+<div class="box"><b>InputBox için</b>Projeye Add Reference ile <b>Microsoft.VisualBasic</b> başvurusu eklenmeli. 12-14. haftalardaki bazı sorular InputBox kullanıyor.</div></div>
+<div class="col" style="flex:1;gap:12px"><div class="win" style="max-width:360px"><div class="tb"><span class="ic"></span>Uyarı<span class="x">✕</span></div><div class="bd" style="grid-template-columns:auto 1fr"><span style="font-size:30px">⚠️</span><span>Devam etmek istiyor musunuz?</span><div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="wb" style="min-width:80px">Yes</button><button type="button" class="wb" style="min-width:80px">No</button></div></div></div>
+<p>YesNoCancel kutusunda İptal’e basılınca Show ne döndürür?</p><div class="quiz" data-ans="D"><div class="opts g2"><button data-k="A">DialogResult.Yes</button><button data-k="B">DialogResult.No</button><button data-k="C">DialogResult.OK</button><button data-k="D">DialogResult.Cancel</button></div><div class="hid why box"><b>Cevap: D</b>YesNoCancel düğmeli kutuda İptal’e basılırsa Show metodu DialogResult.Cancel döndürür.</div></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="İlk Uygulama laboratuvarı" data-note="Formdaki gri küçük yazılar kontrollerin Name değerleridir. Önce öğrencilerin kendi kodunu yazmasını isteyin, sonra örnek çözümü açın. Çözüm metni burada hazırlandı; notlarda kod yok.">
+<h2>İlk Uygulama laboratuvarı</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="flex:1;gap:8px">
+<p class="sm2"><b>Görev:</b> Göster düğmesine tıklandığında TextBox’lara girilen Ad Soyad, Numara ve Şehir ile ComboBox’ta seçilen programı label5’te gösteren programı yazın.</p>
+<div class="lab" style="--hc:var(--h3)"><div class="st">Forma 5 Label, 3 TextBox, 1 ComboBox, 1 Button yerleştirin.</div><div class="st">Label1-4’ün Text özelliklerini yazın; label5’in Text özelliğini boşaltın.</div><div class="st">TextBox’ların Name özelliklerini txtAdSoyad, txtNo, txtSehir yapın.</div><div class="st">ComboBox’ın Name özelliğini cmbProgram yapın, Items’a programları ekleyin.</div><div class="st">Button’un Name’ini btnGoster, Text’ini Göster yapın.</div><div class="st">Düğmeye çift tıklayıp btnGoster_Click yordamını yazın, F5 ile çalıştırın.</div></div></div>
+<div class="col" style="width:420px;flex:none;gap:8px"><div class="" data-w="form" data-k="m10_8"></div>
+<button class="rv">Örnek çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    label5.Text = &quot;Adı Soyadı: &quot; + txtAdSoyad.Text + &quot;\n&quot; +
+                  &quot;Numarası: &quot; + txtNo.Text + &quot;\n&quot; +
+                  &quot;Şehir: &quot; + txtSehir.Text + &quot;\n&quot; +
+                  &quot;Programı: &quot; + cmbProgram.Text;
+}</pre></div></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 10, "title": "C# ile Windows Forms programlama", "hours": ["İlk uygulama; özellik, metot, olay", "Kontroller ve değişkenler", "Veri tipleri, operatörler ve İlk Uygulama"]};Object.assign(D,{"a10_1": {"steps": [["1", "private void Button1_Click(object sender, System.EventArgs e)", "private void Button1_Click(object sender, System.EventArgs e)"], ["2", "{", "{"], ["3", "MsgBox (\"Hello World! The time is \" + DateTime.Now);", "MsgBox (\"Hello World! The time is \" + DateTime.Now);"], ["4", "}", "}"]], "bug": ["3"], "why": "<b>MsgBox<\/b> Visual Basic’in komutudur; C# derleyicisi tanımaz. C#’ta mesaj kutusu <code>MessageBox.Show(...)<\/code> ile açılır. Notların devamında doğrusu yazılmış, ama ilk kutudaki kod hatalı.", "fix": [["1", "private void Button1_Click(object sender, System.EventArgs e)", "private void Button1_Click(object sender, System.EventArgs e)"], ["2", "{", "{"], ["3", "MessageBox.Show(\"Hello World! The time is \" + DateTime.Now);", "MessageBox.Show(\"Hello World! The time is \" + DateTime.Now);"], ["4", "}", "}"]], "fixmark": ["3"], "norun": true}, "m10_2": {"title": "HelloWorld", "rows": [["", {"t": "btn", "n": "button1", "v": "Hello World!"}], ["", {"t": "out", "n": "msg", "v": ""}]], "h": "hello"}, "m10_3": {"title": "Form1", "rows": [["textBox1", {"t": "text", "n": "textBox1", "v": "Merhaba"}], ["", {"t": "btn", "n": "button1", "v": "Kopyala"}], ["label1:", {"t": "out", "n": "label1", "v": "label1"}]], "h": "kopya"}, "m10_4": {"title": "Form1", "rows": [["Öğrenim", {"t": "combo", "n": "comboBox1", "items": ["Lise", "Üniversite", "Yüksek Lisans", "Doktora"]}], ["", {"t": "btn", "n": "button1", "v": "Seçimi göster"}], ["", {"t": "out", "n": "label1"}]], "h": "combo"}, "a10_5": {"steps": [["1", "string yazi = \"Veri tipleri örnekleri\";", "string yazi = \"Veri tipleri örnekleri\";"], ["2", "bool b = true;", "bool b = true;"], ["3", "char karakter = \"A\";", "char karakter = \"A\";"], ["4", "decimal numerik = -123456789;", "decimal numerik = -123456789;"], ["5", "double cift = -1.234E-120;", "double cift = -1.234E-120;"], ["6", "float tek = 3.32E+100;", "float tek = 3.32E+100;"], ["7", "byte bayt = 255;", "byte bayt = 255;"], ["8", "short kisaSayi = -32000;", "short kisaSayi = -32000;"], ["9", "int tamSayi = 2000000000;", "int tamSayi = 2000000000;"], ["10", "long uzunSayi = -123456789123456789;", "long uzunSayi = -123456789123456789;"]], "bug": ["3", "6"], "why": "<b>3. satır:<\/b> char tek karakter tutar ve tek tırnakla yazılır: <code>'A'<\/code>. Çift tırnak string demektir, derleme hatası verir. <b>6. satır:<\/b> float en fazla yaklaşık 3,4·10<sup>38<\/sup> tutar; 3,32·10<sup>100<\/sup> sığmaz. Ayrıca ondalıklı bir sabiti float’a atamak için sonuna <code>f<\/code> konmalıdır. Diğer satırlar doğrudur.", "fix": [["1", "string yazi = \"Veri tipleri örnekleri\";", "string yazi = \"Veri tipleri örnekleri\";"], ["2", "bool b = true;", "bool b = true;"], ["3", "char karakter = 'A';", "char karakter = 'A';"], ["4", "decimal numerik = -123456789;", "decimal numerik = -123456789;"], ["5", "double cift = -1.234E-120;", "double cift = -1.234E-120;"], ["6", "float tek = 3.32E+30f;", "float tek = 3.32E+30f;"], ["7", "byte bayt = 255;", "byte bayt = 255;"], ["8", "short kisaSayi = -32000;", "short kisaSayi = -32000;"], ["9", "int tamSayi = 2000000000;", "int tamSayi = 2000000000;"], ["10", "long uzunSayi = -123456789123456789;", "long uzunSayi = -123456789123456789;"]], "fixmark": ["3", "6"], "norun": true}, "a10_6": {"steps": [["1", "float virgullu = 1.12;", "float virgullu = 1.12;"], ["2", "short kisaSayi = (float) virgullu;", "short kisaSayi = (float) virgullu;"], ["3", "// kisaSayi değişkenin son değeri 1 olur", "// kisaSayi değişkenin son değeri 1 olur"]], "bug": ["1", "2"], "why": "<b>1. satır:<\/b> 1.12 bir double sabitidir; float’a atamak için <code>1.12f<\/code> yazılmalı. <b>2. satır:<\/b> short’a atama yapılırken <code>(float)<\/code> değil <code>(short)<\/code> dönüşümü yazılmalı; (float) ile sonuç yine float olur ve derleme hatası verir.", "fix": [["1", "float virgullu = 1.12f;", "float virgullu = 1.12f;"], ["2", "short kisaSayi = (short) virgullu;", "short kisaSayi = (short) virgullu;"], ["3", "// kisaSayi değişkenin son değeri 1 olur", "// kisaSayi değişkenin son değeri 1 olur"]], "fixmark": ["1", "2"], "norun": true}, "a10_7": {"steps": [["1", "int sayi = 100;", "int sayi = 100;"], ["2", "sayi = 200 * 2;", "sayi = 200 * 2;"], ["3", "double bolum;", "double bolum;"], ["4", "bolum = sayi / 23;", "bolum = sayi / 23;"], ["5", "int sonuc = bolum – 100;", "int sonuc = bolum – 100;"], ["6", "int toplam;", "int toplam;"], ["7", "toplam += sonuc;", "toplam += sonuc;"], ["8", "int kalan = toplam % 42;", "int kalan = toplam % 42;"]], "bug": ["5", "6", "7"], "why": "<b>5. satır:<\/b> double bir değer int’e doğrudan atanamaz, <code>(int)<\/code> dönüşümü gerekir; ayrıca eksi işareti yerine uzun tire (–) yazılmış, derleyici tanımaz. <b>6-7. satır:<\/b> toplam’a ilk değer verilmeden <code>+=<\/code> kullanılamaz (kullanılmamış yerel değişken hatası). <b>4. satır:<\/b> sayi/23 iki tamsayının bölümüdür, 17 çıkar (17,39 değil); 23.0 yazılmalı.", "fix": [["1", "int sayi = 100;", "int sayi = 100;"], ["2", "sayi = 200 * 2;", "sayi = 200 * 2;"], ["3", "double bolum;", "double bolum;"], ["4", "bolum = sayi / 23.0;", "bolum = sayi / 23.0;"], ["5", "int sonuc = (int)bolum - 100;", "int sonuc = (int)bolum - 100;"], ["6", "int toplam = 0;", "int toplam = 0;"], ["7", "toplam += sonuc;", "toplam += sonuc;"], ["8", "int kalan = toplam % 42;", "int kalan = toplam % 42;"]], "fixmark": ["4", "5", "6"], "norun": true}, "m10_8": {"title": "İlk Uygulama", "names": true, "h": "lab", "rows": [["Adı Soyadı", {"t": "text", "n": "txtAdSoyad", "lname": "label1"}], ["Numarası", {"t": "text", "n": "txtNo", "lname": "label2"}], ["Şehir", {"t": "text", "n": "txtSehir", "lname": "label3"}], ["Programı", {"t": "combo", "n": "cmbProgram", "lname": "label4", "items": ["Bilgisayar Destekli Tasarım ve Animasyon", "Başka bir program"]}], ["", {"t": "btn", "n": "btnGoster", "v": "Göster"}], ["", {"t": "out", "n": "label5"}]]}});
+
+H.hello=(g,s)=>s('msg','Hello World! The time is '+new Date().toLocaleString('tr-TR'));
+H.kopya=(g,s)=>s('label1',g('textBox1'));
+H.combo=(g,s)=>s('label1','Seçilen: '+g('comboBox1'));
+H.lab=(g,s)=>s('label5','Adı Soyadı: '+g('txtAdSoyad')+'\nNumarası: '+g('txtNo')+'\nŞehir: '+g('txtSehir')+'\nProgramı: '+g('cmbProgram'));
+W.timer=(el)=>{el.classList.add('win');el.innerHTML=`<div class="tb"><span class="ic"></span>Form1<span class="x">✕</span></div><div class="bd"><span>Interval (ms)</span><input type="number" min="200" step="100" value="5000"><div class="full" style="display:flex;gap:8px"><button type="button" class="wb bs" style="flex:1">Başla</button><button type="button" class="wb bd2" style="flex:1">Dur</button></div><div class="full lbl sm mute">timer1 durdu</div><div class="full obox" style="height:150px"></div></div>`;
+ let tm=0,k=0;const inp=A.$('input',el),st=A.$('.lbl',el),o=A.$('.obox',el);
+ const stop=()=>{clearInterval(tm);tm=0;st.textContent='timer1 durdu (Stop)'};
+ A.$('.bs',el).onclick=()=>{stop();const iv=Math.max(200,+inp.value||5000);tm=setInterval(()=>{k++;o.textContent+=`Tick ${k}: Sayaç çalışıyor...\n`;o.scrollTop=1e6},iv);st.textContent=`timer1 çalışıyor: ${iv} ms’de bir Tick`};
+ A.$('.bd2',el).onclick=stop};
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta11.html\" title=\"C#: karar yap\u0131lar\u0131 ve d\u00f6ng\u00fcler\">Hafta 11</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

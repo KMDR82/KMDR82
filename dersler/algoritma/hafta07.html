@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 7 · Algoritma örnekleri: OBEB, seriler, sayı dönüşümleri</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 7. haftası için etkileşimli Türkçe slaytlar. Karelerin ortalaması, Öklid ile OBEB, cos x serisi, iki değişkenin yer değiştirmesi, onluktan ikiliye çevirme, tek-çift, dört işlem ve ondalık sayıyı kesre çevirme algoritmaları adım adım çalıştırılır; hatalar Hata nerede? sorusu olarak sorulur.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 7</p>
+<h1>Algoritma örnekleri: OBEB, seriler, sayı dönüşümleri</h1>
+<p class="lead">Akış çizgesi olmadan verilen algoritmalar: önce okuyup çalıştırıyor, sonra hatalarını buluyoruz.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Kareler, OBEB, cos x</h3><ul class="l sm"><li>Soru 12: sıfıra bölme</li><li>Soru 13: Öklid</li><li>Soru 14: seri</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Yer değiştirme, ikilik</h3><ul class="l sm"><li>Soru 15: TMP</li><li>Soru 16: dizi ile</li><li>Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Tek-çift, dört işlem, kesir</h3><ul class="l sm"><li>Soru 17</li><li>Soru 18</li><li>Soru 19</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Kareler ortalaması, OBEB, cos x</h2><p>Bu haftanın algoritmalarının akış çizgesi yok; isterseniz kâğıda siz çizin.</p></section>
+
+<section class="s" data-h="1" data-t="Hata nerede? Soru 12: karelerin ortalaması">
+<h2>Hata nerede? Soru 12: karelerin ortalaması</h2>
+<div class="fill" data-w="alg" data-k="a7_1"></div>
+</section>
+
+<section class="s" data-h="1" data-t="Soru 13: Öklid ile OBEB" data-note="Notlardaki örnek: 3654 ve 1365 → 21. 60. satırdaki adımları tabloda birlikte izleyin.">
+<h2>Soru 13: Öklid ile OBEB</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a7_2"></div>
+<div class="col" style="width:290px;flex:none;gap:10px"><div class="box"><b>Öklid</b>OBEB(A,B) = OBEB(B, A MOD B). Kalan 0 olduğunda bölen OBEB’dir.</div>
+<p>OBEB(48, 18) kaçtır?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">3</button><button data-k="B">6</button><button data-k="C">9</button><button data-k="D">18</button></div><div class="hid why box"><b>Cevap: B</b>48 MOD 18 = 12, 18 MOD 12 = 6, 12 MOD 6 = 0 → OBEB 6.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Soru 14: $\cos x = 1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots$">
+<h2>Soru 14: cos x serisi</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a7_3"></div>
+<div class="col" style="width:290px;flex:none;gap:10px"><p class="sm2">ÜS(X,KS) = X<sup>KS</sup>, FAK(KS) = KS!. İŞARET her terimde −1 ile çarpılarak +, − sırası kurulur.</p>
+<p>X = 1 için ekranda yaklaşık ne görülür?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">0,5403</button><button data-k="B">0,8415</button><button data-k="C">1</button><button data-k="D">0,5</button></div><div class="hid why box"><b>Cevap: A</b>cos(1 rad) ≈ 0,540302. Algoritma 1 + 9 terim toplar; sonuç virgülden sonra 6 basamak doğrudur.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Hata nerede? Soru 14: ÜS ve FAK olmadan" data-note="Notlardaki soru14algoritma.txt dosyası. FAKTORIYEL her terimde sıfırlandığı için doğru; sorun yalnızca US’de.">
+<h2>Hata nerede? Soru 14: ÜS ve FAK olmadan</h2>
+<div class="fill" data-w="alg" data-k="a7_4"></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Yer değiştirme ve ikilik sistem</h2><p>Bir değişkenin değerini kaybetmeden başka değişkene taşımak.</p></section>
+
+<section class="s" data-h="2" data-t="Soru 15: iki değişkenin yer değiştirmesi">
+<h2>Soru 15: iki değişkenin yer değiştirmesi</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="flex:1;gap:10px"><p>A ile B’nin değerlerini değiştiren adımları sıraya koyun:</p>
+<div class="order"><div class="sm mute">Adımlara tıklayarak aşağıdaki kutuya doğru sırayla taşıyın.</div><div class="pool"><span class="chip" data-o="2">TMP=A</span><span class="chip" data-o="5">A, B YAZ</span><span class="chip" data-o="4">B=TMP</span><span class="chip" data-o="3">A=B</span><span class="chip" data-o="1">A, B OKU</span></div><div class="dst"></div></div></div>
+<div class="col" style="flex:1;gap:10px"><div class="" data-w="alg" data-k="a7_5"></div>
+<p>TMP kullanmadan “A=B; B=A” yazılsaydı 3, 8 için çıktı ne olurdu?</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">3 8</button><button data-k="B">8 3</button><button data-k="C">8 8</button><button data-k="D">3 3</button></div><div class="hid why box"><b>Cevap: C</b>TMP olmadan A=B yapılınca A’nın eski değeri kaybolur; B=A da 8 verir.</div></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Takastan sıralamaya" data-note="Ders notlarında yok; takas konusuna ek etkinlik. Sıralama sayfası projeksiyonda F ile tam ekran, B ile büyük yazı olur; Boşluk oynatır, oklar adım atar.">
+<h2>Takastan sıralamaya</h2>
+<div class="row fill" style="gap:22px"><div class="col" style="flex:1;gap:12px">
+<p>Soru 15’teki <b>TMP ile takas</b>, sıralama algoritmalarının temel işlemidir. <b>Kabarcık sıralama</b> dizide komşu iki elemanı karşılaştırır; soldaki büyükse ikisini takas eder. Bir tur bitince en büyük eleman en sağa yerleşir. Turlar, hiç takas olmayana kadar sürer.</p>
+<div class="box"><b>Canlı sayfa</b><p>Sıralama sayfasında beş algoritma adım adım çalışır: karşılaştırılan ve takas edilen elemanlar renklenir, sözde kodun o anki satırı vurgulanır, karşılaştırma ve takas sayılır.</p></div>
+<a href="siralama.html#bubble" style="align-self:flex-start;font:600 20px/1.2 Inter,sans-serif;background:var(--hc);color:var(--paper);text-decoration:none;border-radius:10px;padding:12px 18px">Sıralama sayfasını aç →</a></div>
+<div class="col" style="flex:1;gap:10px"><p>[5, 2, 9, 1, 7] dizisinde kabarcık sıralamanın <b>ilk turundan</b> sonra dizi ne olur?</p><div class="quiz" data-ans="B"><div class="opts g1"><button data-k="A">[2, 5, 9, 1, 7]</button><button data-k="B">[2, 5, 1, 7, 9]</button><button data-k="C">[1, 2, 5, 7, 9]</button><button data-k="D">[5, 2, 1, 7, 9]</button></div><div class="hid why box"><b>Cevap: B</b>Komşu çiftler sırayla karşılaştırılır: 5 &gt; 2 takas, 5 &lt; 9 yerinde, 9 &gt; 1 takas, 9 &gt; 7 takas. İlk turda en büyük eleman (9) en sağa yerleşir. Sayfadaki “Kendi diziniz” kutusuna 5, 2, 9, 1, 7 yazıp deneyin: tüm sıralama 10 karşılaştırma ve 5 takas sürer.</div></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Hata nerede? Soru 16: onluktan ikiliye" data-note="Notlardaki soru16.txt dosyası. 4 için hatalı hal 0 0 1 yazar.">
+<h2>Hata nerede? Soru 16: onluktan ikiliye</h2>
+<div class="fill" data-w="alg" data-k="a7_6"></div>
+</section>
+
+<section class="s" data-h="2" data-t="Hata nerede? Soru 16: dizi ile" data-note="Notlardaki 119-131. satırlardaki dizi örneği.">
+<h2>Hata nerede? Soru 16: dizi ile</h2>
+<div class="fill" data-w="alg" data-k="a7_7"></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Tek-çift, dört işlem, kesir</h2><p>Kısa ama dikkat isteyen üç algoritma.</p></section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Soru 17: tek mi, çift mi?">
+<h2>Hata nerede? Soru 17: tek mi, çift mi?</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a7_8"></div>
+<div class="col" style="width:260px;flex:none"><div class="box"><b>Not</b>Notlardaki tırnaklar “ ” biçiminde (akıllı tırnak). Programlama dillerinde düz tırnak " kullanılır; C# akıllı tırnakla derlenmez.</div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Soru 18: dört işlem">
+<h2>Soru 18: dört işlem</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a7_9"></div>
+<div class="col" style="width:290px;flex:none;gap:10px"><p>İşlem olarak % girilirse ne olur?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">0</button><button data-k="B">A</button><button data-k="C">“C tanımsız” hatası</button><button data-k="D">8</button></div><div class="hid why box"><b>Cevap: C</b>Dört koşul da yanlış olur, C’ye hiç değer verilmez. Girişi 8, 2, % yapıp deneyin. B=0 ve / için de sıfıra bölme oluşur.</div></div>
+<div class="box"><b>C# halinde</b>13. haftadaki çözüm “Yanlış operatör girdiniz” uyarısıyla bu durumu ele alıyor.</div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Soru 19: ondalık sayıyı kesre çevirme" data-note="0,75 → 3 4; 0,5 → 1 2; 0,07 kayan nokta hatasına düşer. SORU19.txt’deki uzun sürüm de aynı fikri MOD 10 ile kuruyor.">
+<h2>Soru 19: ondalık sayıyı kesre çevirme</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a7_10"></div>
+<div class="col" style="width:290px;flex:none;gap:10px"><p class="sm2">Sayı tam olana kadar pay ve payda 10 ile çarpılır; sonra 2 ve 5 ile sadeleştirilir (10 = 2·5).</p>
+<p>X = 0,07 girilirse ne yazılır?</p><div class="quiz" data-ans="D"><div class="opts g1"><button data-k="A">7/100</button><button data-k="B">7/10</button><button data-k="C">0,07</button><button data-k="D">7000000000000001/100000000000000000</button></div><div class="hid why box"><b>Cevap: D</b>Bilgisayar 0,07’yi ikilik sistemde tam saklayamaz. 0,07·10·10 tam olarak 7 değil 7,000000000000001 çıkar; döngü ancak 10<sup>17</sup>’de durur. Girişi 0.07 yapıp deneyin. Kesirli sayılarda tam eşitlik testi tehlikelidir.</div></div></div></div>
+</section>
+
+<section class="s" data-t="Ara sınav öncesi">
+<h2>Ara sınav öncesi</h2>
+<div class="g3"><div class="card"><h3>Tekrar</h3><p>1-7. haftaların Hata nerede? sorularını yeniden çözün: numaralama, sayaç, sıfıra bölme, sonsuz döngü.</p></div>
+<div class="card"><h3>Elle çalıştırma</h3><p>Her algoritma için değişken tablosu çıkarın. Sınavda çalıştırıcı olmayacak.</p></div><div class="card"><h3>Akış çizgesi</h3><p>Soru 12-19 için akış çizgelerini kâğıda kendiniz çizin.</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 7, "title": "Algoritma örnekleri: OBEB, seriler, sayı dönüşümleri", "hours": ["Kareler ortalaması, OBEB, cos x", "Yer değiştirme ve ikilik sistem", "Tek-çift, dört işlem, kesir"]};Object.assign(D,{"a7_1": {"steps": [["1", "SAY=0", "SAY=0"], ["2", "T=0", "T=0"], ["3", "X OKU", "X OKU"], ["4", "EĞER X=0 İSE 8. ADIMA GİT", "EĞER X=0 İSE 8. ADIMA GİT"], ["5", "T=T+X*X", "T=T+X*X"], ["6", "SAY=SAY+1", "SAY=SAY+1"], ["7", "3. ADIMA GİT", "3. ADIMA GİT"], ["8", "ORT=T/SAY", "ORT=T/SAY"], ["9", "ORT YAZ", "ORT YAZ"]], "in": "0", "bug": ["8"], "why": "İlk sayı olarak 0 girilirse SAY=0 kalır ve 8. adımda <b>sıfıra bölme<\/b> olur. Soru 7’deki çizgede olduğu gibi önce SAY=0 mı diye bakılmalı. SON adımı da eksik. 1, 2, 3 için doğru sonuç (1+4+9)/3 ≈ 4,667.", "fix": [["1", "SAY=0", "SAY=0"], ["2", "T=0", "T=0"], ["3", "X OKU", "X OKU"], ["4", "EĞER X=0 İSE 8. ADIMA GİT", "EĞER X=0 İSE 8. ADIMA GİT"], ["5", "T=T+X*X", "T=T+X*X"], ["6", "SAY=SAY+1", "SAY=SAY+1"], ["7", "3. ADIMA GİT", "3. ADIMA GİT"], ["8", "EĞER SAY=0 İSE 11. ADIMA GİT", "EĞER SAY=0 İSE 11. ADIMA GİT"], ["9", "ORT=T/SAY", "ORT=T/SAY"], ["10", "ORT YAZ", "ORT YAZ"], ["11", "SON", "SON"]], "fixmark": ["8", "11"], "fixIn": "1, 2, 3, 0"}, "a7_2": {"steps": [["1", "A, B OKU", "A, B OKU"], ["2", "KALAN=A%B", "KALAN=A%B"], ["3", "EĞER KALAN=0 İSE 7. ADIMA GİT", "EĞER KALAN=0 İSE 7. ADIMA GİT"], ["4", "A=B", "A=B"], ["5", "B=KALAN", "B=KALAN"], ["6", "2. ADIMA GİT", "2. ADIMA GİT"], ["7", "B YAZ", "B YAZ"], ["8", "SON", "SON"]], "in": "3654, 1365"}, "a7_3": {"steps": [["1", "X OKU", "X OKU"], ["2", "TERİM=1", "TERİM=1"], ["3", "KS=2", "KS=2"], ["4", "F=1", "F=1"], ["5", "İŞARET=-1", "İŞARET=-1"], ["6", "F=F+İŞARET*ÜS(X,KS)/FAK(KS)", "F=F+İŞARET*ÜS(X,KS)/FAK(KS)"], ["7", "İŞARET=İŞARET*(-1)", "İŞARET=İŞARET*(-1)"], ["8", "TERİM=TERİM+1", "TERİM=TERİM+1"], ["9", "KS=KS+2", "KS=KS+2"], ["10", "EĞER TERİM<10 İSE 6. ADIMA GİT", "EĞER TERİM<10 İSE 6. ADIMA GİT"], ["11", "F YAZ", "F YAZ"], ["12", "SON", "SON"]], "in": "1"}, "a7_4": {"steps": [["1", "X OKU", "X OKU"], ["2", "TERİM=1", "TERİM=1"], ["3", "US=1", "US=1"], ["4", "KS=2", "KS=2"], ["5", "F=1", "F=1"], ["6", "İŞARET=-1", "İŞARET=-1"], ["7", "USSAYAC=1", "USSAYAC=1"], ["8", "US=US*X", "US=US*X"], ["9", "USSAYAC=USSAYAC+1", "USSAYAC=USSAYAC+1"], ["10", "EĞER USSAYAC<=KS İSE 8. ADIMA GİT", "EĞER USSAYAC<=KS İSE 8. ADIMA GİT"], ["11", "FAKTORIYEL=1", "FAKTORIYEL=1"], ["12", "FAKTORIYELSAYAC=1", "FAKTORIYELSAYAC=1"], ["13", "FAKTORIYEL=FAKTORIYEL*FAKTORIYELSAYAC", "FAKTORIYEL=FAKTORIYEL*FAKTORIYELSAYAC"], ["14", "FAKTORIYELSAYAC+1", "FAKTORIYELSAYAC=FAKTORIYELSAYAC+1"], ["15", "EĞER FAKTORIYELSAYAC<=KS İSE 13", "EĞER FAKTORIYELSAYAC<=KS İSE 13. ADIMA GİT"], ["16", "T1=US/FAKTORIYEL", "T1=US/FAKTORIYEL"], ["17", "T2=İŞARET*T1", "T2=İŞARET*T1"], ["18", "F=F+T2", "F=F+T2"], ["19", "İŞARET=İŞARET*-1", "İŞARET=İŞARET*(-1)"], ["20", "TERİM+1", "TERİM=TERİM+1"], ["21", "KS=KS+2", "KS=KS+2"], ["22", "EĞER TERİM<10 İSE 7. ADIMA GİT", "EĞER TERİM<10 İSE 7. ADIMA GİT"], ["23", "F YAZDIR", "F YAZDIR"]], "in": "2", "bug": ["7", "3"], "why": "US yalnızca 3. adımda 1 yapılıyor. Her yeni terimde (7. adıma dönüşte) sıfırlanmadığı için bir önceki kuvvetin üzerine çarpılır: ikinci terimde x⁴ yerine x⁶ hesaplanır. X=1 için fark görünmez, X=2 için görünür: cos 2 ≈ −0,4161 olmalı. Düzeltmede 7. adıma US=1 eklendi. <b>Not:<\/b> 14 ve 20. adımlardaki “FAKTORIYELSAYAC+1”, “TERİM+1” ifadeleri atama değildir; çalıştırıcı bunları “=…+1” olarak yorumluyor.", "fix": [["1", "X OKU", "X OKU"], ["2", "TERİM=1", "TERİM=1"], ["3", "US=1", "US=1"], ["4", "KS=2", "KS=2"], ["5", "F=1", "F=1"], ["6", "İŞARET=-1", "İŞARET=-1"], ["7", "US=1, USSAYAC=1", "US=1;USSAYAC=1"], ["8", "US=US*X", "US=US*X"], ["9", "USSAYAC=USSAYAC+1", "USSAYAC=USSAYAC+1"], ["10", "EĞER USSAYAC<=KS İSE 8. ADIMA GİT", "EĞER USSAYAC<=KS İSE 8. ADIMA GİT"], ["11", "FAKTORIYEL=1", "FAKTORIYEL=1"], ["12", "FAKTORIYELSAYAC=1", "FAKTORIYELSAYAC=1"], ["13", "FAKTORIYEL=FAKTORIYEL*FAKTORIYELSAYAC", "FAKTORIYEL=FAKTORIYEL*FAKTORIYELSAYAC"], ["14", "FAKTORIYELSAYAC+1", "FAKTORIYELSAYAC=FAKTORIYELSAYAC+1"], ["15", "EĞER FAKTORIYELSAYAC<=KS İSE 13", "EĞER FAKTORIYELSAYAC<=KS İSE 13. ADIMA GİT"], ["16", "T1=US/FAKTORIYEL", "T1=US/FAKTORIYEL"], ["17", "T2=İŞARET*T1", "T2=İŞARET*T1"], ["18", "F=F+T2", "F=F+T2"], ["19", "İŞARET=İŞARET*-1", "İŞARET=İŞARET*(-1)"], ["20", "TERİM+1", "TERİM=TERİM+1"], ["21", "KS=KS+2", "KS=KS+2"], ["22", "EĞER TERİM<10 İSE 7. ADIMA GİT", "EĞER TERİM<10 İSE 7. ADIMA GİT"], ["23", "F YAZDIR", "F YAZDIR"], ["24", "SON", "SON"]], "fixmark": ["7", "24"], "lim": 4000}, "a7_5": {"steps": [["1", "A, B OKU", "A, B OKU"], ["2", "TMP=A", "TMP=A"], ["3", "A=B", "A=B"], ["4", "B=TMP", "B=TMP"], ["5", "A, B YAZ", "A, B YAZ"], ["6", "SON", "SON"]], "in": "3, 8"}, "a7_6": {"steps": [["1", "BAŞLA", "BAŞLA"], ["2", "N OKU", "N OKU"], ["3", "EĞER N<2 9.ADIMA GİT", "EĞER N<2 İSE 9. ADIMA GİT"], ["4", "KALAN= N MOD 2", "KALAN=N MOD 2"], ["5", "YAZDIR KALAN", "KALAN YAZ"], ["6", "N=N-KALAN", "N=N-KALAN"], ["7", "N=N/2", "N=N/2"], ["8", "3.ADIMA GİT", "3. ADIMA GİT"], ["9", "N YAZDIR", "N YAZ"], ["10", "DUR", "SON"]], "in": "6", "bug": ["5"], "why": "Kalanlar bulundukça hemen yazdırılıyor; böylece ikilik sayı <b>ters<\/b> sırada görünür. 6 için ekranda 0, 1, 1 çıkar; doğrusu 110. 3. haftadaki bölme tablosunda kalanlar aşağıdan yukarı okunuyordu. Düzeltmede her kalan bir metnin <b>başına<\/b> eklenir (B=KALAN+B), en sonda yazılır.", "fix": [["1", "BAŞLA", "BAŞLA"], ["2", "N OKU", "N OKU"], ["3", "B=\"\"", "B=\"\""], ["4", "EĞER N<2 İSE 10. ADIMA GİT", "EĞER N<2 İSE 10. ADIMA GİT"], ["5", "KALAN=N MOD 2", "KALAN=N MOD 2"], ["6", "B=KALAN+B", "B=KALAN+B"], ["7", "N=N-KALAN", "N=N-KALAN"], ["8", "N=N/2", "N=N/2"], ["9", "4. ADIMA GİT", "4. ADIMA GİT"], ["10", "B=N+B", "B=N+B"], ["11", "B YAZ", "B YAZ"], ["12", "SON", "SON"]], "fixmark": ["3", "6", "10", "11"]}, "a7_7": {"steps": [["1", "N OKU", "N OKU"], ["2", "INDIS=7", "INDIS=7"], ["3", "KALAN=N%2", "KALAN=N%2"], ["4", "IKILI[INDIS]=KALAN", "IKILI[INDIS]=KALAN"], ["5", "N=N/2", "N=N/2"], ["6", "INDIS=INDIS-1", "INDIS=INDIS-1"], ["7", "EĞER N>1 İSE 3. ADIMA GİT", "EĞER N>1 İSE 3. ADIMA GİT"], ["8", "IKILI[INDIS]=N", "IKILI[INDIS]=N"], ["9", "INDIS=0", "INDIS=0"], ["10", "IKILI[INDIS] YAZ", "IKILI[INDIS] YAZ"], ["11", "INDIS=INDIS+1", "INDIS=INDIS+1"], ["12", "EĞER INDIS<=7 İSE 10. ADIMA GİT", "EĞER INDIS<=7 İSE 10. ADIMA GİT"], ["13", "SON", "SON"]], "in": "6", "bug": ["5", "10"], "why": "<b>5. adım:<\/b> N=N/2 tam bölme değil; 3/2 = 1,5 olur ve kalanlar kesirli çıkar. TAM(N/2) kullanılmalı. <b>10. adım:<\/b> dizinin ilk hücrelerine hiç değer verilmediği için IKILI[0] tanımsızdır. Düzeltmede önce 8 hücre 0 yapılır, döngü N&gt;0 iken sürer. 8 hücre olduğu için N≥256 sayılar sığmaz.", "fix": [["1", "N OKU", "N OKU"], ["2", "I=0", "I=0"], ["3", "IKILI[I]=0", "IKILI[I]=0"], ["4", "I=I+1", "I=I+1"], ["5", "EĞER I<=7 İSE 3. ADIMA GİT", "EĞER I<=7 İSE 3. ADIMA GİT"], ["6", "INDIS=7", "INDIS=7"], ["7", "KALAN=N%2", "KALAN=N%2"], ["8", "IKILI[INDIS]=KALAN", "IKILI[INDIS]=KALAN"], ["9", "N=TAM(N/2)", "N=TAM(N/2)"], ["10", "INDIS=INDIS-1", "INDIS=INDIS-1"], ["11", "EĞER N>0 İSE 7. ADIMA GİT", "EĞER N>0 İSE 7. ADIMA GİT"], ["12", "INDIS=0", "INDIS=0"], ["13", "IKILI[INDIS] YAZ", "IKILI[INDIS] YAZ"], ["14", "INDIS=INDIS+1", "INDIS=INDIS+1"], ["15", "EĞER INDIS<=7 İSE 13. ADIMA GİT", "EĞER INDIS<=7 İSE 13. ADIMA GİT"], ["16", "SON", "SON"]], "fixmark": ["2", "3", "4", "5", "9", "11"]}, "a7_8": {"steps": [["1", "SAYI OKU", "SAYI OKU"], ["2", "EĞER SAYI%2=0 İSE “Tek” YAZ DEĞİLSE “Çift” YAZ", "EĞER SAYI%2=0 İSE “Tek” YAZ DEĞİLSE “Çift” YAZ"], ["3", "SON", "SON"]], "in": "4", "bug": ["2"], "why": "İkiye kalansız bölünen sayı (SAYI%2=0) <b>çifttir<\/b>. Notlarda Tek ve Çift yer değiştirmiş: 4 için “Tek” yazılıyor.", "fix": [["1", "SAYI OKU", "SAYI OKU"], ["2", "EĞER SAYI%2=0 İSE “Çift” YAZ DEĞİLSE “Tek” YAZ", "EĞER SAYI%2=0 İSE “Çift” YAZ DEĞİLSE “Tek” YAZ"], ["3", "SON", "SON"]], "fixmark": ["2"]}, "a7_9": {"steps": [["1", "A,B OKU", "A,B OKU"], ["2", "OP OKU", "OP OKU"], ["3", "EĞER OP=”+” İSE C=A+B", "EĞER OP=\"+\" İSE C=A+B"], ["4", "EĞER OP=”-” İSE C=A-B", "EĞER OP=\"-\" İSE C=A-B"], ["5", "EĞER OP=”*” İSE C=A*B", "EĞER OP=\"*\" İSE C=A*B"], ["6", "EĞER OP=”/” İSE C=A/B", "EĞER OP=\"/\" İSE C=A/B"], ["7", "C YAZ", "C YAZ"], ["8", "SON", "SON"]], "in": "8, 2, /", "inl": "A, B ve işlem (virgülle)"}, "a7_10": {"steps": [["1", "X OKU", "X OKU"], ["2", "PAY=X", "PAY=X"], ["3", "PAYDA=1", "PAYDA=1"], ["4", "PAY=PAY*10", "PAY=PAY*10"], ["5", "PAYDA=PAYDA*10", "PAYDA=PAYDA*10"], ["6", "EĞER PAY<>TAM(PAY) İSE 4. ADIMA GİT", "EĞER PAY<>TAM(PAY) İSE 4. ADIMA GİT"], ["7", "EĞER PAY%2=0 VE PAYDA%2=0 İSE PAY=PAY/2 PAYDA=PAYDA/2 7. ADIMA GİT", "EĞER PAY%2=0 VE PAYDA%2=0 İSE PAY=PAY/2, PAYDA=PAYDA/2, 7. ADIMA GİT"], ["8", "EĞER PAY%5=0 VE PAYDA%5=0 İSE PAY=PAY/5 PAYDA=PAYDA/5 8. ADIMA GİT", "EĞER PAY%5=0 VE PAYDA%5=0 İSE PAY=PAY/5, PAYDA=PAYDA/5, 8. ADIMA GİT"], ["9", "PAY, PAYDA YAZ", "PAY, PAYDA YAZ"], ["10", "SON", "SON"]], "in": "0.75"}});
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta08.html\" title=\"\u00d6rnek algoritmalar: tekrar ve s\u0131nav haz\u0131rl\u0131\u011f\u0131\">Hafta 8</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

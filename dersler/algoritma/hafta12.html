@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 12 · Giriş-çıkış işlemleri ve operatörler: Soru 1-4</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 12. haftası için etkileşimli Türkçe slaytlar. C# Windows Forms ile giriş ve çıkış: Convert.ToInt32, ToString, Text özelliği; Soru 1-4: aralıktaki sayılar, Fibonacci dizisi, bölenler ve üç sayının ortancası. Her soruda çalışan form, ipuçları, kod izleme ve Hata nerede? soruları.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 12</p>
+<h1>Giriş-çıkış işlemleri ve operatörler: Soru 1-4</h1>
+<p class="lead">Algoritmasını yazdığımız soruları artık C# formunda çözüyoruz: TextBox’tan oku, hesapla, Label’a yaz.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Giriş ve çıkış</h3><ul class="l sm"><li>TextBox ve Label</li><li>Convert ve ToString</li><li>Soru 1</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Döngüyle liste</h3><ul class="l sm"><li>Soru 2: Fibonacci</li><li>Soru 3: bölenler</li><li>Satır satır izleme</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Karşılaştırma</h3><ul class="l sm"><li>Soru 4: ortanca</li><li>Eşit değerler</li><li>Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Giriş ve çıkış</h2><p>Algoritmadaki OKU ve YAZ’ın formdaki karşılıkları.</p></section>
+
+<section class="s" data-h="1" data-t="OKU ve YAZ’ın C# karşılığı">
+<h2>OKU ve YAZ’ın C# karşılığı</h2>
+<div class="row fill" style="gap:22px"><div class="col" style="flex:1.1;gap:10px">
+<table class="t"><thead><tr><th>Algoritma</th><th>C# Windows Forms</th></tr></thead><tbody>
+<tr><td class="mono">OKU X</td><td class="mono">int x = Convert.ToInt32(txtSay1.Text);</td></tr>
+<tr><td class="mono">OKU X (ondalıklı)</td><td class="mono">double x = Convert.ToDouble(txtSay1.Text);</td></tr>
+<tr><td class="mono">YAZ X</td><td class="mono">lblSonuc.Text = x.ToString();</td></tr>
+<tr><td class="mono">YAZ X (ekleyerek)</td><td class="mono">lblSonuc.Text += x.ToString() + " ";</td></tr></tbody></table>
+<div class="box"><b>Neden dönüşüm?</b>TextBox’ın Text özelliği her zaman metindir (string). “12” + “3” = “123” olur; toplama için önce sayıya çevirmek gerekir.</div></div>
+<div class="col" style="flex:1;gap:12px"><p><code>lblSonuc.Text = 2 + 3 + "a";</code> sonucu?</p><div class="quiz" data-ans="A"><div class="opts g4"><button data-k="A">"5a"</button><button data-k="B">"23a"</button><button data-k="C">"a5"</button><button data-k="D">Derleme hatası</button></div><div class="hid why box"><b>Cevap: A</b>Soldan sağa işlenir: 2 + 3 = 5 (sayı), sonra 5 + "a" = "5a". Tersi <code>"a" + 2 + 3</code> ise "a23" olur.</div></div>
+<p><code>Convert.ToInt32("3,5")</code> ne yapar?</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">3</button><button data-k="B">3,5</button><button data-k="C">FormatException</button><button data-k="D">4</button></div><div class="hid why box"><b>Cevap: C</b>Convert.ToInt32 metindeki ondalıklı sayıyı kabul etmez, FormatException verir. Ondalıklı giriş için Convert.ToDouble kullanılır.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Soru 1" data-note="Formdaki ikinci etiket notlarda “Y değerini giriniz” olarak geçiyor; soru metni N diyor. Öğrencilere sorun.">
+<h2>Soru 1</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m12_1"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">İki TextBox’tan x ve n okunur.</div><div class="st">i = x’ten başlayıp n’ye kadar giden bir for döngüsü kurulur.</div><div class="st">Her turda i ve bir boşluk lblSonuc’a eklenir (+=).</div></div><p>X = 8, N = 3 girilirse?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">3 4 5 6 7 8</button><button data-k="B">Hata verir</button><button data-k="C">Hiçbir şey yazmaz</button><button data-k="D">8 7 6 5 4 3</button></div><div class="hid why box"><b>Cevap: C</b>Döngü i = 8 ile başlar, 8 &lt;= 3 yanlış olduğu için hiç dönmez. Formda da “Y değerini giriniz” yazıyor; soru N diyor. Küçük bir tutarsızlık.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    lblSonuc.Text = &quot;&quot;;
+    int x = Convert.ToInt32(txtSay1.Text);
+    int n = Convert.ToInt32(txtSay2.Text);
+    for (int i = x; i &lt;= n; i++)
+    {
+        lblSonuc.Text += i.ToString()+&quot; &quot;;
+    }
+}</pre></div></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Döngüyle liste üretmek</h2><p>Fibonacci ve bölenler: döngü içinde koşul.</p></section>
+
+<section class="s" data-h="2" data-t="Soru 2" data-note="Soru metnindeki “fibonecci” yazımı notlardan aynen alındı; doğrusu “Fibonacci”.">
+<h2>Soru 2</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m12_2"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">İlk iki terim A = 1, B = 1; yeni terim C = A + B.</div><div class="st">C, N’yi geçmediği sürece yazılır.</div><div class="st">Sonra kaydırma: A = B, B = C, C = A + B.</div></div><p>N = 0 girilirse ne yazar?</p><div class="quiz" data-ans="B"><div class="opts g4"><button data-k="A">Hiçbir şey</button><button data-k="B">1 1</button><button data-k="C">Hata verir</button><button data-k="D">1</button></div><div class="hid why box"><b>Cevap: B</b>Döngüden önce “1 1 ” her durumda yazılıyor; N = 0 iken bile. Ayrıca for döngüsündeki i hiç kullanılmıyor: burada while (C &lt;= N) daha açık olurdu.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    int N = Convert.ToInt32(txtSay2.Text);
+    int A = 1, B = 1, C = A + B;
+    lblSonuc.Text = A.ToString() + &quot; &quot; + B.ToString() + &quot; &quot;;
+
+    for (int i = 0; C &lt;=N; i++)
+    {
+        lblSonuc.Text += C.ToString()+&quot; &quot;;
+        A = B;
+        B = C;
+        C = A + B;
+    }
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 3">
+<h2>Soru 3</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m12_3"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">1’den N’ye kadar her i denenir.</div><div class="st">N % i == 0 ise i bir bölendir.</div><div class="st">Bölen bulundukça lblSonuc’a eklenir.</div></div><p>N = 12 için ekranda ne görünür?</p><div class="quiz" data-ans="D"><div class="opts g2"><button data-k="A">1, 2, 3, 4, 6, 12</button><button data-k="B">1 2 3 4 6 12</button><button data-k="C">12</button><button data-k="D">1234612</button></div><div class="hid why box"><b>Cevap: D</b>Notlardaki kod bölenleri ayraç koymadan ekliyor: “1234612”. Hangi sayıların bölen olduğu okunamıyor. Bir sonraki slayttaki Hata nerede? sorusu bunu ele alıyor.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    lblSonuc.Text = &quot;&quot;;
+    int N = Convert.ToInt32(txtSay2.Text);
+    for (int i = 1; i &lt;=N; i++)
+    {
+        if (N%i==0)
+        {
+            lblSonuc.Text += i.ToString();
+        }
+    }
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 3’ü satır satır izleyin" data-note="İzleme için N en fazla 60 alınır.">
+<h2>Soru 3’ü satır satır izleyin</h2>
+<div class="fill" data-w="ct" data-k="c12_4"></div>
+</section>
+
+<section class="s" data-h="2" data-t="Hata nerede? Soru 3">
+<h2>Hata nerede? Soru 3</h2>
+<div class="fill code-alg" data-w="alg" data-k="a12_5"></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Karşılaştırma: ortanca sayı</h2><p>Üç sayıdan ortadakini bulmak: koşulları dikkatle kurmak.</p></section>
+
+<section class="s" data-h="3" data-t="Soru 4">
+<h2>Soru 4</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m12_6"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">B ortadadır: A &lt; B &lt; C ya da C &lt; B &lt; A.</div><div class="st">A ortadadır: B &lt; A &lt; C ya da C &lt; A &lt; B.</div><div class="st">İkisi de değilse ortadaki C’dir.</div></div><p>5, 5, 7 girilirse program ne yazar?</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">5</button><button data-k="B">6</button><button data-k="C">7</button><button data-k="D">Hata verir</button></div><div class="hid why box"><b>Cevap: C</b>Hiçbir koşul doğru değil (5 &lt; 5 yanlış), program else’e düşer ve C = 7 yazar. Doğru ortanca 5’tir. Formda 5, 5, 7 ile deneyin.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    int A = Convert.ToInt32(txtSay1.Text);
+    int B = Convert.ToInt32(txtSay2.Text);
+    int C = Convert.ToInt32(txtSay3.Text);
+
+    if (A&lt;B &amp;&amp; B&lt;C)
+    {
+        lblSonuc.Text = B.ToString();
+    }
+    else if (C&lt;B &amp;&amp; B&lt;A)
+    {
+        lblSonuc.Text = B.ToString();
+    }
+    else if (C&lt;A &amp;&amp; A&lt;B)
+    {
+        lblSonuc.Text = A.ToString();
+    }
+    else if (B&lt;A &amp;&amp; A&lt;C)
+    {
+        lblSonuc.Text = A.ToString();
+    }
+    else
+    {
+        lblSonuc.Text = C.ToString();
+    }
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Soru 4">
+<h2>Hata nerede? Soru 4</h2>
+<div class="fill code-alg" data-w="alg" data-k="a12_7"></div>
+</section>
+
+<section class="s" data-t="Haftanın özeti">
+<h2>Haftanın özeti</h2>
+<div class="g3"><div class="card"><h3>Giriş</h3><p>Convert.ToInt32 / ToDouble ile TextBox metni sayıya çevrilir.</p></div>
+<div class="card"><h3>Çıkış</h3><p>ToString ve + ile metin kurulur; += önceki yazının sonuna ekler. Ayraç koymayı unutmayın.</p></div>
+<div class="card"><h3>Test</h3><p>Programı yalnızca “güzel” değerlerle değil eşit, sıfır ve ters sıralı değerlerle de deneyin.</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 12, "title": "Giriş-çıkış işlemleri ve operatörler: Soru 1-4", "hours": ["Giriş ve çıkış", "Döngüyle liste üretmek", "Karşılaştırma: ortanca sayı"]};Object.assign(D,{"m12_1": {"title": "Soru1", "q": "Soru1: Klavyeden girilecek X değerinden N değerine kadar tüm doğal sayıları listeleyen programı yazınız.", "rows": [["X değerini giriniz", {"t": "text", "n": "txtSay1", "v": "3"}], ["Y değerini giriniz", {"t": "text", "n": "txtSay2", "v": "9"}], ["", {"t": "btn", "n": "btnGoster", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s1"}, "m12_2": {"title": "Soru2", "q": "Soru2: Klavyeden girilecek bir N değerine kadar fibonecci dizisini bulan programı yazınız.", "rows": [["N değerini giriniz", {"t": "text", "n": "txtSay2", "v": "50"}], ["", {"t": "btn", "n": "btnGoster", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s2"}, "m12_3": {"title": "Soru3", "q": "Soru3: Klavyeden girilen bir sayının tüm tam bölenlerini bulup listeleyen programı yazınız.", "rows": [["Sayıyı giriniz", {"t": "text", "n": "txtSay2", "v": "12"}], ["", {"t": "btn", "n": "btnGoster", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s3"}, "c12_4": {"code": "lblSonuc.Text = \"\";\nint N = Convert.ToInt32(txtSay2.Text);\nfor (int i = 1; i <=N; i++)\n{\n    if (N%i==0)\n    {\n        lblSonuc.Text += i.ToString();\n    }\n}", "h": "t3", "L": {"a": 0, "b": 1, "c": 2, "d": 4, "e": 6}, "in": "12", "inl": "txtSay2.Text"}, "a12_5": {"steps": [["1", "lblSonuc.Text = \"\";", "lblSonuc.Text = \"\";"], ["2", "int N = Convert.ToInt32(txtSay2.Text);", "int N = Convert.ToInt32(txtSay2.Text);"], ["3", "for (int i = 1; i <= N; i++)", "for (int i = 1; i <= N; i++)"], ["4", "{", "{"], ["5", "if (N % i == 0)", "if (N % i == 0)"], ["6", "{", "{"], ["7", "lblSonuc.Text += i.ToString();", "lblSonuc.Text += i.ToString();"], ["8", "}", "}"], ["9", "}", "}"]], "bug": ["7"], "why": "Bölenler bulunuyor ama aralarına ayraç konmuyor: 12 için ekranda “1234612” çıkar ve okunamaz. 1. sorudaki gibi her sayıdan sonra <code>+ \" \"<\/code> eklenmeli. Program derlenir; hata çıktının biçimindedir.", "fix": [["1", "lblSonuc.Text = \"\";", "lblSonuc.Text = \"\";"], ["2", "int N = Convert.ToInt32(txtSay2.Text);", "int N = Convert.ToInt32(txtSay2.Text);"], ["3", "for (int i = 1; i <= N; i++)", "for (int i = 1; i <= N; i++)"], ["4", "{", "{"], ["5", "if (N % i == 0)", "if (N % i == 0)"], ["6", "{", "{"], ["7", "lblSonuc.Text += i.ToString() + \" \";", "lblSonuc.Text += i.ToString() + \" \";"], ["8", "}", "}"], ["9", "}", "}"]], "fixmark": ["7"], "norun": true}, "m12_6": {"title": "Soru4", "q": "Soru4: Klavyeden girilen üç sayıdan büyüklük sıralamasına göre ortadakini bulan programı yazınız.", "rows": [["1. Sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "5"}], ["2. Sayıyı giriniz", {"t": "text", "n": "txtSay2", "v": "5"}], ["3. Sayıyı giriniz", {"t": "text", "n": "txtSay3", "v": "7"}], ["", {"t": "btn", "n": "btnGoster", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s4"}, "a12_7": {"steps": [["1", "int A = Convert.ToInt32(txtSay1.Text);", "int A = Convert.ToInt32(txtSay1.Text);"], ["2", "int B = Convert.ToInt32(txtSay2.Text);", "int B = Convert.ToInt32(txtSay2.Text);"], ["3", "int C = Convert.ToInt32(txtSay3.Text);", "int C = Convert.ToInt32(txtSay3.Text);"], ["4", "if (A<B && B<C)", "if (A<B && B<C)"], ["5", "lblSonuc.Text = B.ToString();", "lblSonuc.Text = B.ToString();"], ["6", "else if (C<B && B<A)", "else if (C<B && B<A)"], ["7", "lblSonuc.Text = B.ToString();", "lblSonuc.Text = B.ToString();"], ["8", "else if (C<A && A<B)", "else if (C<A && A<B)"], ["9", "lblSonuc.Text = A.ToString();", "lblSonuc.Text = A.ToString();"], ["10", "else if (B<A && A<C)", "else if (B<A && A<C)"], ["11", "lblSonuc.Text = A.ToString();", "lblSonuc.Text = A.ToString();"], ["12", "else", "else"], ["13", "lblSonuc.Text = C.ToString();", "lblSonuc.Text = C.ToString();"]], "bug": ["4", "6", "8", "10"], "why": "Koşullarda yalnızca &lt; kullanıldığı için iki sayı eşit olunca hiçbir koşul sağlanmaz ve program her zaman C’yi yazar. 5, 5, 7 için 7 çıkar, ortanca 5’tir. 5, 7, 5 için 5 çıkması ise şanstır. Koşullarda &lt;= kullanılırsa eşit değerler de doğru sonuç verir. Notlardaki süslü parantezler burada kısalık için çıkarıldı.", "fix": [["1", "int A = Convert.ToInt32(txtSay1.Text);", "int A = Convert.ToInt32(txtSay1.Text);"], ["2", "int B = Convert.ToInt32(txtSay2.Text);", "int B = Convert.ToInt32(txtSay2.Text);"], ["3", "int C = Convert.ToInt32(txtSay3.Text);", "int C = Convert.ToInt32(txtSay3.Text);"], ["4", "if (A<=B && B<=C)", "if (A<=B && B<=C)"], ["5", "lblSonuc.Text = B.ToString();", "lblSonuc.Text = B.ToString();"], ["6", "else if (C<=B && B<=A)", "else if (C<=B && B<=A)"], ["7", "lblSonuc.Text = B.ToString();", "lblSonuc.Text = B.ToString();"], ["8", "else if (C<=A && A<=B)", "else if (C<=A && A<=B)"], ["9", "lblSonuc.Text = A.ToString();", "lblSonuc.Text = A.ToString();"], ["10", "else if (B<=A && A<=C)", "else if (B<=A && A<=C)"], ["11", "lblSonuc.Text = A.ToString();", "lblSonuc.Text = A.ToString();"], ["12", "else", "else"], ["13", "lblSonuc.Text = C.ToString();", "lblSonuc.Text = C.ToString();"]], "fixmark": ["4", "6", "8", "10"], "norun": true}});
+
+const LIM=(k,max,msg)=>{if(k>max)throw new Error(msg)};
+const csI=(x)=>Math.trunc(x); /* C# tamsayı bölmesi */
+
+H.s1=(g,s,ib,CS)=>{s('lblSonuc','');const x=CS.toInt(g('txtSay1'),'txtSay1'),n=CS.toInt(g('txtSay2'),'txtSay2');LIM(n-x,5000,'Bu denemede aralık en fazla 5000 sayı olsun.');let o='';for(let i=x;i<=n;i++)o+=i+' ';s('lblSonuc',o)};
+H.s2=(g,s,ib,CS)=>{const N=CS.toInt(g('txtSay2'),'txtSay2');let A=1,B=1,C=A+B,o=A+' '+B+' ';for(let i=0;C<=N;i++){LIM(i,90,'Bu denemede N’yi daha küçük seçin.');o+=C+' ';A=B;B=C;C=A+B}s('lblSonuc',o)};
+H.s3=(g,s,ib,CS)=>{s('lblSonuc','');const N=CS.toInt(g('txtSay2'),'txtSay2');LIM(N,1e6,'Bu denemede N en fazla 1 000 000.');let o='';for(let i=1;i<=N;i++)if(N%i===0)o+=i;s('lblSonuc',o)};
+H.s4=(g,s,ib,CS)=>{const A=CS.toInt(g('txtSay1'),'txtSay1'),B=CS.toInt(g('txtSay2'),'txtSay2'),C=CS.toInt(g('txtSay3'),'txtSay3');let r;
+ if(A<B&&B<C)r=B;else if(C<B&&B<A)r=B;else if(C<A&&A<B)r=A;else if(B<A&&A<C)r=A;else r=C;s('lblSonuc',String(r))};
+H.t3=(I,L)=>{const r=REC(),v={};r.at(L.a,v);v.N=CS.toInt(I[0]===undefined?'':I[0],'txtSay2');if(v.N>60)throw new Error('İzleme için N en fazla 60 olsun.');r.at(L.b,v);v.i=1;
+ while(true){r.at(L.c,v,`i <= N → ${v.i<=v.N}`);if(!(v.i<=v.N))break;const k=v.N%v.i;r.at(L.d,v,`N % i = ${v.N} % ${v.i} = ${k}`);if(k===0){r.o(String(v.i));r.at(L.e,v,`${v.i} bir bölen: lblSonuc’a eklendi`)}v.i++}
+ r.end('Döngü bitti. Bölenler arasında ayraç olmadığına dikkat edin.');return r.t};
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta13.html\" title=\"Karar yap\u0131lar\u0131 ve d\u00f6ng\u00fcler: Soru 5-14\">Hafta 13</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 3 · İfadeler, algoritma çalıştırma ve sayı sistemleri</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 3. haftası için etkileşimli Türkçe slaytlar. Aritmetik operatörler ve öncelik, karşılaştırma ve mantıksal operatörler, doğruluk tabloları, sabit ve değişken türleri, dizi, algoritmanın adım adım çalıştırılması, ikili, sekizli ve onaltılı sayı sistemleri.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 3</p>
+<h1>İfadeler, algoritma çalıştırma ve sayı sistemleri</h1>
+<p class="lead">Bilgisayar nasıl hesap yapar, nasıl karar verir, değerleri nerede tutar ve hepsini neden 0 ile 1 ile anlatır?</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Aritmetik ve mantıksal ifadeler</h3><ul class="l sm"><li>Operatör ve işlem önceliği</li><li>Karşılaştırma operatörleri</li><li>VE, VEYA, DEĞİL</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Değişken, sabit, dizi</h3><ul class="l sm"><li>Sabit türleri</li><li>Dizi ve indis</li><li>Algoritma çalıştırma tablosu</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Sayı sistemleri</h3><ul class="l sm"><li>İkiliden onluya</li><li>Onluktan ikiliye</li><li>Sekizli, onaltılı, veri işleme</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Aritmetik ve mantıksal ifadeler</h2><p>Hesap yapmak ve karar vermek.</p></section>
+
+<section class="s" data-h="1" data-t="Aritmetik operatörler ve öncelik">
+<h2>Aritmetik operatörler ve öncelik</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:12px">
+<table class="t"><thead><tr><th>Operatör</th><th>İşlem</th><th>Öncelik</th></tr></thead><tbody>
+<tr><td class="mono">*  /</td><td>Çarpma, bölme</td><td>Önce (eş öncelikli)</td></tr><tr><td class="mono">+  -</td><td>Toplama, çıkarma</td><td>Sonra (eş öncelikli)</td></tr>
+<tr><td class="mono">( )</td><td>Önceliği değiştirir</td><td>En önce</td></tr><tr><td class="mono">%  MOD</td><td>Bölümden kalan</td><td>Dile göre değişir</td></tr></tbody></table>
+<p class="sm2">Eş öncelikli işlemler <b>soldan sağa</b> yapılır. <code>=</code> değer aktarma deyimidir: sağdaki sonuç soldaki değişkene yazılır.</p></div>
+<div class="col" style="flex:1;gap:10px"><p><b>Örnek:</b> A=3, B=4 için <code>A * B + (12 + B)</code></p>
+<div class="steps "><div class="st">Önce parantez: 12 + B = 16</div><div class="st">Sonra çarpma: A * B = 12</div><div class="st">En son toplama: 12 + 16 = <b>28</b></div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="İşlem önceliği">
+<h2>İşlem önceliği</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1"><p><code>8 + 4 * 2 - 6 / 3</code> ifadesinin sonucu nedir?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">10</button><button data-k="B">22</button><button data-k="C">14</button><button data-k="D">8</button></div><div class="hid why box"><b>Cevap: C</b>4*2=8 ve 6/3=2 önce yapılır: 8+8-2=14.</div></div></div>
+<div style="flex:1"><p><code>13 MOD 4</code> nedir?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">1</button><button data-k="B">4</button><button data-k="C">0</button><button data-k="D">3</button></div><div class="hid why box"><b>Cevap: A</b>13 MOD 4: 13 = 3·4 + 1, kalan 1.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Karşılaştırma operatörleri" data-note="Notlardaki örnek cümle eksik: &gt;= için “büyük veya eşit” denmeli. Kaydırıcıyı 8’e getirip iki ifadeyi karşılaştırın.">
+<h2>Karşılaştırma operatörleri</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:10px">
+<table class="t"><tbody><tr><td class="mono">=</td><td>eşit mi</td></tr><tr><td class="mono">&gt;  &gt;=</td><td>büyük mü, büyük veya eşit mi</td></tr><tr><td class="mono">&lt;  &lt;=</td><td>küçük mü, küçük veya eşit mi</td></tr><tr><td class="mono">&lt;&gt;</td><td>farklı mı</td></tr></tbody></table>
+<div data-w="cmp" data-k="p3_1"></div></div>
+<div style="flex:1"><p>Hata nerede? Hangi cümle doğrudur?</p><div class="quiz" data-ans="B"><div class="opts g1"><button data-k="A">A>=8, A’nın 8’den büyük olup olmadığını sorar</button><button data-k="B">A>=8, A’nın 8’den büyük <b>veya eşit</b> olup olmadığını sorar</button><button data-k="C">A>=8 ile A>8 her zaman aynı sonucu verir</button><button data-k="D">A<>12, A’nın 12’ye eşit olup olmadığını sorar</button></div><div class="hid why box"><b>Cevap: B</b>Kaydırıcıyı A=8’e getirin: A>=8 DOĞRU, A>8 YANLIŞ. <b>Notlarda</b> “A>=8 ifadesi A’yı 8’den büyük mü diye karşılaştırır” yazıyor; doğrusu “büyük veya eşit mi”.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Mantıksal operatörler: VE, VEYA, DEĞİL">
+<h2>Mantıksal operatörler: VE, VEYA, DEĞİL</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1" data-w="logic"></div>
+<div class="col" style="flex:1;gap:10px"><p class="sm2">A ve B düğmelerine tıklayın; tablodaki satır renklenir.</p>
+<div class="box"><b>Kural</b>VE: ikisi de doğruysa doğru. VEYA: en az biri doğruysa doğru. DEĞİL tek işlenen alır ve tersine çevirir.</div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Aralık kontrolü: VE mi, VEYA mı?">
+<h2>Aralık kontrolü: VE mi, VEYA mı?</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1.1"><div data-w="cmp" data-k="p3_2"></div></div>
+<div style="flex:1"><p>Hangisi her zaman DOĞRU sonuç verir?</p><div class="quiz" data-ans="B"><div class="opts g1"><button data-k="A">A>=1 VE A<=10</button><button data-k="B">A>=1 VEYA A<=10</button><button data-k="C">A=3 VE A=8</button></div><div class="hid why box"><b>Cevap: B</b>Kaydırıcıyı uçlara çekin: VEYA’lı ifade hiçbir A için YANLIŞ olmaz. A=3 VE A=8 ise hiçbir zaman DOĞRU olmaz.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Değişken, sabit, dizi ve algoritma çalıştırma</h2><p>Değerler nerede tutulur ve algoritma nasıl elle çalıştırılır?</p></section>
+
+<section class="s" data-h="2" data-t="Sabit türleri: sınıflandırın">
+<h2>Sabit türleri: sınıflandırın</h2>
+<div class="sort" data-cats="Tam sayı sabiti|Kesirli sayı sabiti|Dizgi sabiti"><div class="pool"><span class="chip" data-c="0">12</span><span class="chip" data-c="0">-3422</span><span class="chip" data-c="0">1233</span><span class="chip" data-c="1">3.14</span><span class="chip" data-c="1">2.41</span><span class="chip" data-c="1">-2.11221</span><span class="chip" data-c="2">"Merhaba"</span><span class="chip" data-c="2">"12322"</span><span class="chip" data-c="2">'Malatya'</span></div></div><div class="box"><b>Dikkat</b><code>"12322"</code> tırnak içinde olduğu için sayı değil dizgidir; aritmetik işleme giremez. Notlarda “(3.14, 2.41. -2.11221 gibi)” yazıyor; 2.41’den sonraki nokta virgül olmalı, yoksa “2.41.” geçersiz bir sayı gibi okunur.</div>
+</section>
+
+<section class="s" data-h="2" data-t="Dizi: tek ad, çok değer">
+<h2>Dizi: tek ad, çok değer</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="width:300px;flex:none;gap:10px">
+<p class="sm2">Aynı amaçlı çok sayıda değişken yerine tek ad ve indis kullanılır: <code>A[1]</code>, <code>A[2]</code>, …</p>
+<div class="box"><b>Avantaj</b>İndis bir değişkenle verilebilir; böylece tek bir döngü tüm elemanları doldurur ya da yazar.</div></div>
+<div class="fill" data-w="alg" data-k="a3_3"></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Algoritma çalıştırma: önce tahmin">
+<h2>Algoritma çalıştırma: önce tahmin</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1"><p>Algoritmayı çalıştırmak: adımları sırayla uygulayıp değişkenlerin değerlerini bir tabloda izlemek.</p>
+<pre class="code" data-lang="ps">1. BAŞLA
+2. A OKU
+3. B OKU
+4. C OKU
+5. TOP=0
+6. SAY=A
+7. TOP = TOP+SAY
+8. SAY=SAY+C
+9. EĞER SAY&lt;=B İSE 7. ADIMA GİT
+10. TOP YAZ
+11. SON</pre></div>
+<div style="flex:1"><p>A=3, B=12, C=2 girilirse ekrana ne yazılır?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">25</button><button data-k="B">30</button><button data-k="C">35</button><button data-k="D">42</button></div><div class="hid why box"><b>Cevap: C</b>SAY sırasıyla 3, 5, 7, 9, 11 değerlerini alır; 13 olunca döngü biter. TOP = 3+5+7+9+11 = 35.</div></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Algoritma çalıştırma: tabloyla izleyin" data-note="Notlardaki çalıştırma tablosunun canlı hali. Sonra girişleri 1, 10, 3 yapıp tekrar deneyin: 1+4+7+10=22.">
+<h2>Algoritma çalıştırma: tabloyla izleyin</h2>
+<div class="fill" data-w="alg" data-k="a3_4"></div>
+</section>
+
+<section class="s" data-h="2" data-t="Kendiniz deneyin">
+<h2>Kendiniz deneyin</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1"><p>A=1, B=10, C=3 için sonuç?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">22</button><button data-k="B">18</button><button data-k="C">15</button><button data-k="D">28</button></div><div class="hid why box"><b>Cevap: A</b>SAY: 1, 4, 7, 10; sonraki 13 > 10. TOP = 22. Bir önceki slaytta girişleri değiştirerek doğrulayın.</div></div></div>
+<div style="flex:1"><p>A=5, B=4, C=1 için sonuç?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">5</button><button data-k="B">1</button><button data-k="C">Hiçbir şey</button><button data-k="D">0</button></div><div class="hid why box"><b>Cevap: A</b>TOP=0, SAY=5 ile başlar. 7. adım TOP=5 yapar; SAY=6 olur ve 6<=4 yanlış olduğu için 5 yazılır. Kontrol döngünün sonunda olduğundan A>B olsa bile A bir kez toplanır.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Sayı sistemleri ve veri işleme</h2><p>Bilgisayar yalnızca akımın varlığını (1) ve yokluğunu (0) bilir.</p></section>
+
+<section class="s" data-h="3" data-t="İkiliden onluya">
+<h2>İkiliden onluya</h2>
+<div class="col fill" style="gap:12px"><p>En sağdaki basamak 0. basamaktır. Her basamaktaki rakam 2<sup>basamak</sup> ile çarpılır, sonuçlar toplanır. Hedef: <b>155</b> sayısını bitlere tıklayarak oluşturun.</p>
+<div data-w="bits" data-n="8" data-target="155"></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Onluktan ikiliye: bölme tablosu" data-note="Sonraki bölme düğmesiyle tabloyu adım adım doldurun. Kalanlar aşağıdan yukarı okunur.">
+<h2>Onluktan ikiliye: bölme tablosu</h2>
+<div class="col fill" style="gap:12px"><div data-w="divtab" data-v="156"></div>
+<p>Hata nerede?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">156 = 10011011</button><button data-k="B">156 = 10011100; notlardaki tablo 155 sayısına ait</button><button data-k="C">155 = 10011100</button><button data-k="D">İkisi de doğru</button></div><div class="hid why box"><b>Cevap: B</b>Notlarda “örneğin 156 sayısı” deniyor ama tablo ve sonuç (10011011) 155’e ait. 156 = 128+16+8+4 = 10011100. Yukarıdaki tabloda 156 ve 155’i deneyin.</div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Sekizli ve onaltılı sistem">
+<h2>Sekizli ve onaltılı sistem</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:10px">
+<p>0..X rakamlarını kullanan sistem X+1’li sistemdir. Sekizli: 0..7. Onaltılı: 0..9 ve A=10, B=11, C=12, D=13, E=14, F=15.</p>
+<div data-w="divtab" data-v="255"></div></div>
+<div style="flex:1"><p>255 sayısının onaltılı karşılığı nedir?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">FF</button><button data-k="B">F0</button><button data-k="C">1F</button><button data-k="D">255</button></div><div class="hid why box"><b>Cevap: A</b>255 = 15·16 + 15. Kalanlar 15, 15 → FF. Tabloda hedef tabanı 16 seçerek doğrulayın.</div></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Veri işleme: her şey sayıdır">
+<h2>Veri işleme: her şey sayıdır</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:10px">
+<p>Resim, ses, video bilgisayarda sayılarla saklanır. Bir çizimde (0,0) noktasının rengi bir sayıdır; sayıyı değiştirirseniz rengi değişir.</p>
+<div class="box"><b>Bugün yaygın olan</b>24 bitlik RGB: kırmızı, yeşil ve mavi için 8’er bit. Siyah 0, beyaz 2<sup>24</sup>−1 = 16 777 215 (onaltılı FFFFFF).</div></div>
+<div style="flex:1"><p>Hata nerede? Beyazın sayısal değeri hangisi olabilir?</p><div class="quiz" data-ans="C"><div class="opts g1"><button data-k="A">65555</button><button data-k="B">255</button><button data-k="C">16 777 215 (24 bit) ya da 65 535 (16 bit)</button><button data-k="D">100000</button></div><div class="hid why box"><b>Cevap: C</b>Notlarda “0 ise siyah, 65555 ise beyaz” yazıyor. 65555 ikinin bir kuvvetinin bir eksiği değildir; 16 bitlik renk için en büyük değer 65 535, 24 bitlik renk için 16 777 215’tir.</div></div></div></div>
+</section>
+
+<section class="s" data-t="Haftanın özeti">
+<h2>Haftanın özeti</h2>
+<div class="g3"><div class="card"><h3>İfadeler</h3><p>Öncelik: parantez, çarpma-bölme, toplama-çıkarma. Karşılaştırma ve VE/VEYA/DEĞİL ile karar verilir.</p></div>
+<div class="card"><h3>Çalıştırma</h3><p>Algoritmayı elle çalıştırmak, değişken tablosu tutmaktır. Hata ayıklamanın temeli budur.</p></div><div class="card"><h3>Sayı sistemleri</h3><p>Bölme tablosu ile onluktan ikiliye; basamak değerleriyle ikiliden onluya.</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 3, "title": "İfadeler, algoritma çalıştırma ve sayı sistemleri", "hours": ["Aritmetik ve mantıksal ifadeler", "Değişken, sabit, dizi ve algoritma çalıştırma", "Sayı sistemleri ve veri işleme"]};Object.assign(D,{"p3_1": {"vars": [["A", 0, 20, 8]], "ex": ["A >= 8", "A > 8", "A <> 12", "A = 8"]}, "p3_2": {"vars": [["A", -5, 15, 5]], "ex": ["A >= 1 VE A <= 10", "A >= 1 VEYA A <= 10", "A = 3 VE A = 8"]}, "a3_3": {"steps": [["1", "I=1", "I=1"], ["2", "A[I]=I*I", "A[I]=I*I"], ["3", "I=I+1", "I=I+1"], ["4", "EĞER I<=5 İSE 2. ADIMA GİT", "EĞER I<=5 İSE 2. ADIMA GİT"], ["5", "I=1", "I=1"], ["6", "A[I] YAZ", "A[I] YAZ"], ["7", "I=I+1", "I=I+1"], ["8", "EĞER I<=5 İSE 6. ADIMA GİT", "EĞER I<=5 İSE 6. ADIMA GİT"], ["9", "SON", "SON"]]}, "a3_4": {"steps": [["1", "BAŞLA", "BAŞLA"], ["2", "A OKU", "A OKU"], ["3", "B OKU", "B OKU"], ["4", "C OKU", "C OKU"], ["5", "TOP=0", "TOP=0"], ["6", "SAY=A", "SAY=A"], ["7", "TOP = TOP+SAY", "TOP = TOP+SAY"], ["8", "SAY=SAY+C", "SAY=SAY+C"], ["9", "EĞER SAY<=B İSE 7. ADIMA GİT", "EĞER SAY<=B İSE 7. ADIMA GİT"], ["10", "TOP YAZ", "TOP YAZ"], ["11", "SON", "SON"]], "in": "3, 12, 2"}});
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta04.html\" title=\"Ak\u0131\u015f \u00e7izgeli algoritma \u00f6rnekleri I\">Hafta 4</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

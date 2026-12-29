@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 14 · Döngü kontrolleri: Soru 15-19</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 14. haftası için etkileşimli Türkçe slaytlar. C# döngü kontrolleri: Soru 15-19; iki sayının yer değiştirmesi, ikilik sayı sistemine çevirme, tek-çift, operatöre göre dört işlem ve ondalıklı sayıyı a/b kesrine çevirme. Çalışan formlar, kod izleme ve Hata nerede? soruları; final hazırlığı.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 14</p>
+<h1>Döngü kontrolleri: Soru 15-19</h1>
+<p class="lead">Dönemin son soruları: takas, ikilik sisteme çevirme, operatöre göre işlem ve ondalıklı sayıyı kesre çevirme.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Takas ve ikilik sistem</h3><ul class="l sm"><li>Soru 15: takas</li><li>Soru 16: ikilik</li><li>Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Tek-çift ve dört işlem</h3><ul class="l sm"><li>Soru 17</li><li>Soru 18</li><li>Sıfıra bölme</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Ondalıklı sayıdan kesre</h3><ul class="l sm"><li>Soru 19</li><li>Kayan nokta</li><li>Final hazırlığı</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Değişken takası ve ikilik sistem</h2><p>Üçüncü bir değişkenle takas; bölme ve kalanla taban dönüşümü.</p></section>
+
+<section class="s" data-h="1" data-t="Soru 15">
+<h2>Soru 15</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m14_1"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">tmp = say1 ile ilk değer saklanır.</div><div class="st">say1 = say2, sonra say2 = tmp.</div></div><p>tmp kullanmadan <code>say1 = say2; say2 = say1;</code> yazılsaydı (3, 8)?</p><div class="quiz" data-ans="B"><div class="opts g4"><button data-k="A">8 ve 3</button><button data-k="B">8 ve 8</button><button data-k="C">3 ve 3</button><button data-k="D">3 ve 8</button></div><div class="hid why box"><b>Cevap: B</b>tmp olmadan say1 = say2 yazılınca ilk sayı kaybolur; ikisi de 8 olur. 2. haftadaki takas algoritmasının aynısı.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, EventArgs e)
+{
+    int say1, say2, tmp;
+    say1 =Convert.ToInt32( txtSay1.Text);
+    say2 = Convert.ToInt32(txtSay2.Text);
+    tmp = say1;
+    say1 = say2;
+    say2 = tmp;
+    lblSonuc.Text = &quot;1.Sayı=&quot; + say1.ToString() + &quot;\n2.Sayı=&quot; + say2.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Soru 16">
+<h2>Soru 16</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m14_2"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">Sayı 2’ye bölünür, kalan bir basamaktır.</div><div class="st">Bölme, sayı 1’e inene kadar sürer.</div><div class="st">Basamakların hangi sırayla yazılması gerektiğini düşünün.</div></div><p>6 girilirse ekranda ne çıkar?</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">110</button><button data-k="B">101</button><button data-k="C">011</button><button data-k="D">6</button></div><div class="hid why box"><b>Cevap: C</b>Kalanlar bulundukları sırayla sona ekleniyor: önce 0, sonra 1, en sonda n = 1. Ekranda “011” çıkar; 6’nın ikilik karşılığı 110’dur. Ders notundaki 5 örneği (101) tersten de aynı okunduğu için hata fark edilmez.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, EventArgs e)
+{
+    lblSonuc.Text = &quot;&quot;;
+    int n = Convert.ToInt32(txtSay1.Text),kalan;
+
+    while (n&gt;1)
+    {
+        kalan = n % 2;
+        if (kalan==0)
+        {
+            n = n / 2;
+            lblSonuc.Text += &quot;0&quot;;
+        }
+        else
+        {
+            n = (n - 1) / 2;
+            lblSonuc.Text += &quot;1&quot;;
+        }
+    }
+    lblSonuc.Text += n.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Soru 16’yı satır satır izleyin" data-note="6, 5 ve 12 ile deneyin. Palindrom olan sayılarda (5 → 101) hata görünmez.">
+<h2>Soru 16’yı satır satır izleyin</h2>
+<div class="fill" data-w="ct" data-k="c14_3"></div>
+</section>
+
+<section class="s" data-h="1" data-t="Hata nerede? Soru 16">
+<h2>Hata nerede? Soru 16</h2>
+<div class="fill code-alg" data-w="alg" data-k="a14_4"></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Tek-çift ve dört işlem</h2><p>Kalan işleci ve string karşılaştırma.</p></section>
+
+<section class="s" data-h="2" data-t="Soru 17">
+<h2>Soru 17</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m14_5"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">n % 2 == 0 ise çift.</div><div class="st">Değilse tek.</div></div><p>−7 girilirse?</p><div class="quiz" data-ans="A"><div class="opts g4"><button data-k="A">Tek</button><button data-k="B">Cift</button><button data-k="C">Hata verir</button><button data-k="D">Hiçbir şey</button></div><div class="hid why box"><b>Cevap: A</b>C#’ta −7 % 2 = −1 olur; 0 olmadığı için else çalışır ve “Tek” yazar. Kontrol “== 1” ile yapılsaydı negatif tek sayılar yanlış çıkardı.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, EventArgs e)
+{
+    int n = Convert.ToInt32(txtSay1.Text);
+    if (n%2==0)
+    {
+        lblSonuc.Text = &quot;Cift&quot;;
+    }
+    else
+    {
+        lblSonuc.Text = &quot;Tek&quot;;
+    }
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 18" data-note="Türkçe Windows’ta ondalık ayıracı virgüldür; Convert.ToDouble için 1,5 yazılır. Buradaki form iki yazımı da kabul eder.">
+<h2>Soru 18</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m14_6"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">Sayılar double okunur, operatör string olarak kalır.</div><div class="st">op == "+" … biçiminde else if zinciri.</div><div class="st">Hiçbiri değilse uyarı yazılır ve operatör kutusu temizlenir.</div></div><p>8, 0 ve / girilirse?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">DivideByZeroException</button><button data-k="B">0</button><button data-k="C">Sonsuz (∞)</button><button data-k="D">Yanlış operatör</button></div><div class="hid why box"><b>Cevap: C</b>say1 ve say2 double olduğu için 8 / 0 hata vermez, sonsuz değerini üretir. Program uyarmadan bu değeri yazar; bölen için ayrı bir denetim eklenebilir.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, EventArgs e)
+{
+    double say1 = Convert.ToDouble(txtSay1.Text);
+    double say2 = Convert.ToDouble(txtSay2.Text);
+    string op = txtOp.Text;
+    if (op==&quot;+&quot;)
+    {
+        lblSonuc.Text = (say1 + say2).ToString();
+    }
+    else if (op==&quot;-&quot;)
+    {
+        lblSonuc.Text = (say1 - say2).ToString();
+    }
+    else if (op == &quot;*&quot;)
+    {
+        lblSonuc.Text = (say1 * say2).ToString();
+    }
+    else if (op == &quot;/&quot;)
+    {
+        lblSonuc.Text = (say1 / say2).ToString();
+    }
+    else
+    {
+        lblSonuc.Text = &quot;Yanlış operatör girdiniz, tekrar giriniz.&quot;;
+        txtOp.Text = &quot;&quot;;
+    }
+}</pre></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Ondalıklı sayıyı kesre çevirmek</h2><p>Kayan noktalı sayıların sürprizleri.</p></section>
+
+<section class="s" data-h="3" data-t="Soru 19" data-note="Türkçe Windows’ta ondalık ayıracı virgüldür; Convert.ToDouble için 1,5 yazılır. Buradaki form iki yazımı da kabul eder.">
+<h2>Soru 19</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m14_7"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">pay tam sayı olana kadar pay ve payda 10 ile çarpılır: 0,75 → 75/100.</div><div class="st">İkisi de 2’ye bölündükçe 2’ye bölünür.</div><div class="st">Sonra ikisi de 5’e bölündükçe 5’e bölünür: 3/4.</div></div><p>0,07 girilirse?</p><div class="quiz" data-ans="D"><div class="opts g2"><button data-k="A">7/100</button><button data-k="B">7/10</button><button data-k="C">0,07/1</button><button data-k="D">Çok büyük, anlamsız bir kesir</button></div><div class="hid why box"><b>Cevap: D</b>0,07 bilgisayarda tam olarak saklanamaz; 0,07·100 = 7,000000000000001 olur. Bu yüzden döngü durmaz, sayı çok büyüyene kadar 10 ile çarpar: .NET Framework’te ekranda “7E+15/1E+17” görünür. Formda 0,07 ile deneyin.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, EventArgs e)
+{
+    double say, pay, payda;
+    say = Convert.ToDouble(txtSay1.Text);
+    pay = say;
+    payda = 1;
+    while (pay!=Math.Round(pay))
+    {
+        pay = pay * 10;
+        payda = payda * 10;
+    }
+    while (pay%2==0 &amp;&amp; payda%2==0)
+    {
+        pay = pay / 2;
+        payda = payda / 2;
+    }
+    while (pay % 5 == 0 &amp;&amp; payda % 5 == 0)
+    {
+        pay = pay / 5;
+        payda = payda / 5;
+    }
+    lblSonuc.Text = pay + &quot;/&quot; + payda;
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Soru 19">
+<h2>Hata nerede? Soru 19</h2>
+<div class="fill code-alg" data-w="alg" data-k="a14_8"></div>
+</section>
+
+<section class="s" data-t="Final öncesi">
+<h2>Final öncesi</h2>
+<div class="g3"><div class="card"><h3>Algoritma</h3><p>Önce adımları yazın, sonra elle izleyin: değişken tablosu tutun.</p></div>
+<div class="card"><h3>Kod</h3><p>Her OKU bir Convert, her YAZ bir Text ataması. Döngü koşulunu bozan girişleri deneyin.</p></div>
+<div class="card"><h3>Test listesi</h3><p>Sıfır, negatif, eşit değerler, çok büyük sayı, ondalıklı sayı: her programı bunlarla sınayın.</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 14, "title": "Döngü kontrolleri: Soru 15-19", "hours": ["Değişken takası ve ikilik sistem", "Tek-çift ve dört işlem", "Ondalıklı sayıyı kesre çevirmek"]};Object.assign(D,{"m14_1": {"title": "Soru15", "q": "Soru15: Klavyeden girilen A ve B gibi iki sayının yerlerini değiştiren programı yazınız.", "rows": [["1. Sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "3"}], ["2. sayıyı giriniz", {"t": "text", "n": "txtSay2", "v": "8"}], ["", {"t": "btn", "n": "button1", "v": "Hesapla"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s15"}, "m14_2": {"title": "Soru16", "q": "Soru16: Klavyeden girilen bir sayıyı ikilik sayı sisteminde yazan programı geliştiriniz.", "rows": [["Sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "6"}], ["", {"t": "btn", "n": "button1", "v": "Hesapla"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s16"}, "c14_3": {"code": "lblSonuc.Text = \"\";\nint n = Convert.ToInt32(txtSay1.Text),kalan;\nwhile (n>1)\n{\n    kalan = n % 2;\n    if (kalan==0)\n    {\n        n = n / 2;\n        lblSonuc.Text += \"0\";\n    }\n    else\n    {\n        n = (n - 1) / 2;\n        lblSonuc.Text += \"1\";\n    }\n}\nlblSonuc.Text += n.ToString();", "h": "t16", "L": {"a": 0, "b": 1, "c": 2, "d": 4, "e": 7, "f": 8, "g": 12, "h": 13, "i": 16}, "in": "6", "inl": "txtSay1.Text"}, "a14_4": {"steps": [["1", "lblSonuc.Text = \"\";", "lblSonuc.Text = \"\";"], ["2", "int n = Convert.ToInt32(txtSay1.Text), kalan;", "int n = Convert.ToInt32(txtSay1.Text), kalan;"], ["3", "while (n > 1)", "while (n > 1)"], ["4", "{", "{"], ["5", "kalan = n % 2;", "kalan = n % 2;"], ["6", "if (kalan == 0)", "if (kalan == 0)"], ["7", "{ n = n / 2; lblSonuc.Text += \"0\"; }", "{ n = n / 2; lblSonuc.Text += \"0\"; }"], ["8", "else", "else"], ["9", "{ n = (n - 1) / 2; lblSonuc.Text += \"1\"; }", "{ n = (n - 1) / 2; lblSonuc.Text += \"1\"; }"], ["10", "}", "}"], ["11", "lblSonuc.Text += n.ToString();", "lblSonuc.Text += n.ToString();"]], "bug": ["7", "9", "11"], "why": "İkilik basamaklar kalanların <b>tersten<\/b> okunmasıyla elde edilir; ilk bulunan kalan en sağdaki basamaktır. Kod her kalanı sona eklediği için sonuç ters çıkıyor: 6 → “011”, 12 → “0011”. Her basamak metnin <b>başına<\/b> eklenmeli. 7. haftadaki dizi kullanan algoritmada da sıra sorunu vardı.", "fix": [["1", "lblSonuc.Text = \"\";", "lblSonuc.Text = \"\";"], ["2", "int n = Convert.ToInt32(txtSay1.Text), kalan;", "int n = Convert.ToInt32(txtSay1.Text), kalan;"], ["3", "while (n > 1)", "while (n > 1)"], ["4", "{", "{"], ["5", "kalan = n % 2;", "kalan = n % 2;"], ["6", "if (kalan == 0)", "if (kalan == 0)"], ["7", "{ n = n / 2; lblSonuc.Text = \"0\" + lblSonuc.Text; }", "{ n = n / 2; lblSonuc.Text = \"0\" + lblSonuc.Text; }"], ["8", "else", "else"], ["9", "{ n = (n - 1) / 2; lblSonuc.Text = \"1\" + lblSonuc.Text; }", "{ n = (n - 1) / 2; lblSonuc.Text = \"1\" + lblSonuc.Text; }"], ["10", "}", "}"], ["11", "lblSonuc.Text = n.ToString() + lblSonuc.Text;", "lblSonuc.Text = n.ToString() + lblSonuc.Text;"]], "fixmark": ["7", "9", "11"], "norun": true}, "m14_5": {"title": "Soru17", "q": "Soru17: Klavyeden girilen bir sayının tek yada çift olduğunu bulan programı yazınız.", "rows": [["Sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "7"}], ["", {"t": "btn", "n": "button1", "v": "Hesapla"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s17"}, "m14_6": {"title": "Soru18", "q": "Soru18: Klavyeden girilen operatör bilgisine göre iki sayıya aritmetik işlem yaptıran programı yazınız.", "rows": [["1. Sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "8"}], ["2. sayıyı giriniz", {"t": "text", "n": "txtSay2", "v": "2"}], ["Operatör giriniz", {"t": "text", "n": "txtOp", "v": "/"}], ["", {"t": "btn", "n": "button1", "v": "Hesapla"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s18"}, "m14_7": {"title": "Soru19", "q": "Soru19: Klavyeden girilen ondalıklı bir sayıyı a/b şeklinde rasyonel bir sayıya çeviren programı yazınız.", "rows": [["Sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "0,75"}], ["", {"t": "btn", "n": "button1", "v": "Hesapla"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s19"}, "a14_8": {"steps": [["1", "double say, pay, payda;", "double say, pay, payda;"], ["2", "say = Convert.ToDouble(txtSay1.Text);", "say = Convert.ToDouble(txtSay1.Text);"], ["3", "pay = say; payda = 1;", "pay = say; payda = 1;"], ["4", "while (pay != Math.Round(pay))", "while (pay != Math.Round(pay))"], ["5", "{ pay = pay * 10; payda = payda * 10; }", "{ pay = pay * 10; payda = payda * 10; }"], ["6", "while (pay % 2 == 0 && payda % 2 == 0)", "while (pay % 2 == 0 && payda % 2 == 0)"], ["7", "{ pay = pay / 2; payda = payda / 2; }", "{ pay = pay / 2; payda = payda / 2; }"], ["8", "while (pay % 5 == 0 && payda % 5 == 0)", "while (pay % 5 == 0 && payda % 5 == 0)"], ["9", "{ pay = pay / 5; payda = payda / 5; }", "{ pay = pay / 5; payda = payda / 5; }"], ["10", "lblSonuc.Text = pay + \"/\" + payda;", "lblSonuc.Text = pay + \"/\" + payda;"]], "bug": ["1", "2"], "why": "Algoritma doğru, sorun veri tipinde. double ikilik tabanda saklanır; ondalıklı sayıların çoğu tam olarak gösterilemez. Bazılarında 10 ile çarpma tam sonuç vermez: 0,07·10·10 = 7,000000000000001 olduğu için ilk döngü durmaz. 0,01 ile 0,99 arasındaki iki basamaklı değerlerden 14’ü (0,07, 0,14, 0,23, 0,28 …) bu yüzden yanlış çıkar. Onluk tabanda tam saklayan <b>decimal<\/b> tipi kullanılırsa 0,07 → 7/100 doğru çıkar; diğer satırlar değişmeden çalışır. Ders notundaki 5,75 örneğinde sorun görünmez, çünkü 5,75 ikilik tabanda tam saklanabilir.", "fix": [["1", "decimal say, pay, payda;", "decimal say, pay, payda;"], ["2", "say = Convert.ToDecimal(txtSay1.Text);", "say = Convert.ToDecimal(txtSay1.Text);"], ["3", "pay = say; payda = 1;", "pay = say; payda = 1;"], ["4", "while (pay != Math.Round(pay))", "while (pay != Math.Round(pay))"], ["5", "{ pay = pay * 10; payda = payda * 10; }", "{ pay = pay * 10; payda = payda * 10; }"], ["6", "while (pay % 2 == 0 && payda % 2 == 0)", "while (pay % 2 == 0 && payda % 2 == 0)"], ["7", "{ pay = pay / 2; payda = payda / 2; }", "{ pay = pay / 2; payda = payda / 2; }"], ["8", "while (pay % 5 == 0 && payda % 5 == 0)", "while (pay % 5 == 0 && payda % 5 == 0)"], ["9", "{ pay = pay / 5; payda = payda / 5; }", "{ pay = pay / 5; payda = payda / 5; }"], ["10", "lblSonuc.Text = pay + \"/\" + payda;", "lblSonuc.Text = pay + \"/\" + payda;"]], "fixmark": ["1", "2"], "norun": true}});
+
+const LIM=(k,max,msg)=>{if(k>max)throw new Error(msg)};
+const csI=(x)=>Math.trunc(x); /* C# tamsayı bölmesi */
+
+H.s15=(g,s,ib,CS)=>{let say1=CS.toInt(g('txtSay1'),'txtSay1'),say2=CS.toInt(g('txtSay2'),'txtSay2');const tmp=say1;say1=say2;say2=tmp;s('lblSonuc','1.Sayı='+say1+'\n2.Sayı='+say2)};
+H.s16=(g,s,ib,CS)=>{s('lblSonuc','');let n=CS.toInt(g('txtSay1'),'txtSay1'),o='';while(n>1){const k=n%2;if(k===0){n=csI(n/2);o+='0'}else{n=csI((n-1)/2);o+='1'}}o+=n;s('lblSonuc',o)};
+H.s17=(g,s,ib,CS)=>{const n=CS.toInt(g('txtSay1'),'txtSay1');s('lblSonuc',n%2===0?'Cift':'Tek')};
+H.s18=(g,s,ib,CS)=>{const a=CS.toDbl(g('txtSay1'),'txtSay1'),b=CS.toDbl(g('txtSay2'),'txtSay2'),op=g('txtOp');
+ if(op==='+')s('lblSonuc',CS.str(a+b));else if(op==='-')s('lblSonuc',CS.str(a-b));else if(op==='*')s('lblSonuc',CS.str(a*b));else if(op==='/')s('lblSonuc',CS.str(a/b));else{s('lblSonuc','Yanlış operatör girdiniz, tekrar giriniz.');s('txtOp','')}};
+H.s19=(g,s,ib,CS)=>{let pay=CS.toDbl(g('txtSay1'),'txtSay1'),payda=1;while(pay!==Math.round(pay)){pay=pay*10;payda=payda*10}
+ while(pay%2===0&&payda%2===0){pay=pay/2;payda=payda/2}while(pay%5===0&&payda%5===0){pay=pay/5;payda=payda/5}s('lblSonuc',CS.str(pay)+'/'+CS.str(payda))};
+H.t16=(I,L)=>{const r=REC(),v={};r.at(L.a,v);v.n=CS.toInt(I[0]===undefined?'':I[0],'txtSay1');if(v.n>100000)throw new Error('İzleme için daha küçük bir sayı seçin.');r.at(L.b,v);
+ while(true){r.at(L.c,v,`n > 1 → ${v.n>1}`);if(!(v.n>1))break;v.kalan=v.n%2;r.at(L.d,v,`kalan = ${v.kalan}`);
+  if(v.kalan===0){v.n=v.n/2;r.at(L.e,v);r.o('0');r.at(L.f,v,'"0" sona eklendi')}else{v.n=(v.n-1)/2;r.at(L.g,v);r.o('1');r.at(L.h,v,'"1" sona eklendi')}}
+ r.o(String(v.n));r.at(L.i,v,'n sona eklendi');r.end('Bitti. Ekrandaki basamakları doğru ikilik karşılıkla karşılaştırın.');return r.t};
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

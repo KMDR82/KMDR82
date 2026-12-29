@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 13 · Karar yapıları ve döngüler: Soru 5-14</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 13. haftası için etkileşimli Türkçe slaytlar. C# karar yapıları ve döngüler: Soru 5-14; toplama ve çıkarma ile bölme ve çarpma, InputBox ile ortalama, tek ve çift toplam, seriler, OBEB ve cos açılımı. Çalışan formlar, kod izleme ve Hata nerede? soruları.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 13</p>
+<h1>Karar yapıları ve döngüler: Soru 5-14</h1>
+<p class="lead">Algoritma haftalarında çözdüğümüz soruların C# karşılıkları: bölme, çarpma, ortalama, seriler, OBEB ve cos.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Toplama ve çıkarma ile</h3><ul class="l sm"><li>Soru 5: bölme</li><li>Soru 6: çarpma</li><li>Sonsuz döngü</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>InputBox ve seriler</h3><ul class="l sm"><li>Soru 7-8: InputBox</li><li>Soru 9-10: seri</li><li>Soru 11-12</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>OBEB ve cos</h3><ul class="l sm"><li>Soru 13: OBEB</li><li>Soru 14: cos</li><li>Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Toplama ve çıkarma ile işlemler</h2><p>5. haftadaki bölme ve çarpma algoritmalarının C# hali.</p></section>
+
+<section class="s" data-h="1" data-t="Soru 5">
+<h2>Soru 5</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_1"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">A, B’den küçük olmadıkça A’dan B çıkarılır.</div><div class="st">Her çıkarmada BOLUM bir artar.</div><div class="st">Döngü bitince A’da kalan değer KALAN’dır.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, EventArgs e)
+{
+    lblSonuc.Text = &quot;&quot;;
+    int A = Convert.ToInt32(txtSay1.Text);
+    int B = Convert.ToInt32(txtSay2.Text);
+    int BOLUM = 0, KALAN = 0;
+    while(A&gt;=B) //döngünün başlangıç değeri olmadığı için while kullanılmıştır.
+    {
+        A = A - B;
+        BOLUM++;
+    }
+    KALAN = A;
+    lblSonuc.Text = &quot;Bölüm=&quot; + BOLUM.ToString() + &quot;, KALAN=&quot; + KALAN.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Soru 5’i satır satır izleyin" data-note="B = 0 ile deneyin: izleme 30 turdan sonra durur ve sonsuz döngüyü gösterir.">
+<h2>Soru 5’i satır satır izleyin</h2>
+<div class="fill" data-w="ct" data-k="c13_2"></div>
+</section>
+
+<section class="s" data-h="1" data-t="Hata nerede? Soru 5">
+<h2>Hata nerede? Soru 5</h2>
+<div class="fill code-alg" data-w="alg" data-k="a13_3"></div>
+</section>
+
+<section class="s" data-h="1" data-t="Soru 6">
+<h2>Soru 6</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_4"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">A, B kez toplanır.</div><div class="st">SAY, kaç kez topladığımızı sayar.</div></div><p>A = 7, B = −4 girilirse?</p><div class="quiz" data-ans="B"><div class="opts g4"><button data-k="A">-28</button><button data-k="B">0</button><button data-k="C">Sonsuz döngü</button><button data-k="D">Hata verir</button></div><div class="hid why box"><b>Cevap: B</b>SAY = 0 &lt; −4 yanlış olduğu için döngüye hiç girilmez ve 0 yazılır. Negatif B için çarpım yanlış çıkar; B’nin işareti ayrıca ele alınmalı.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, EventArgs e)
+{
+    lblSonuc.Text = &quot;&quot;;
+    int A = Convert.ToInt32(txtSay1.Text);
+    int B = Convert.ToInt32(txtSay2.Text);
+    int SAY = 0, TOPLA = 0;
+    while (SAY&lt;B)
+    {
+        TOPLA += A;
+        SAY++;
+    }
+    lblSonuc.Text = TOPLA.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>InputBox ve seriler</h2><p>Load olayında InputBox ile değer okumak; seri toplamları.</p></section>
+
+<section class="s" data-h="2" data-t="Soru 7" data-note="Formda InputBox yerine alttaki kutuya virgülle değerler yazılır ve “Formu aç (Load olayı)” düğmesine basılır. Projeye Microsoft.VisualBasic başvurusu eklenmelidir.">
+<h2>Soru 7</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_5"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">İlk sayı döngüden önce okunur.</div><div class="st">Sayı 0 değilse toplama eklenir, sayaç artar, yeni sayı okunur.</div><div class="st">Döngüden sonra ortalama = T / SAY.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void Soru7_Load(object sender, EventArgs e)
+{
+    double ortalama = 0, T = 0, SAY = 0;
+    int X = Convert.ToInt32(Microsoft.VisualBasic.Interaction.InputBox(&quot;Sayı Giriniz&quot;));
+    while (X!=0)
+    {
+        T += X;
+        SAY++;
+        X = Convert.ToInt32(Microsoft.VisualBasic.Interaction.InputBox(&quot;Sayı Giriniz&quot;));
+    }
+    ortalama = T  / SAY;
+    lblSonuc.Text = &quot;Ortalama=&quot; + ortalama.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Hata nerede? Soru 7">
+<h2>Hata nerede? Soru 7</h2>
+<div class="row fill" style="gap:16px"><div class="fill code-alg" data-w="alg" data-k="a13_6"></div>
+<div style="width:280px;flex:none"><p>Yalnızca 0 girilirse?</p><div class="quiz" data-ans="C"><div class="opts g1"><button data-k="A">Ortalama=0</button><button data-k="B">DivideByZeroException</button><button data-k="C">Ortalama=NaN</button><button data-k="D">Sonsuz döngü</button></div><div class="hid why box"><b>Cevap: C</b>T ve SAY double olduğu için 0/0 istisna fırlatmaz; NaN (sayı değil) üretir. int olsaydı DivideByZeroException olurdu.</div></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 8">
+<h2>Soru 8</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_7"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">for döngüsü 5 kez döner; her turda bir sayı okunur.</div><div class="st">X % 2 == 0 ise çift: lblCift’e ekle ve CIFT’e topla.</div><div class="st">Değilse tek: lblTek’e ekle ve TEK’e topla.</div></div><p>Program doğru çalışır mı?</p><div class="quiz" data-ans="A"><div class="opts g1"><button data-k="A">Evet, ama lblSonuc her turda boşuna yeniden yazılıyor</button><button data-k="B">Hayır, toplamlar yanlış</button><button data-k="C">Hayır, negatif tek sayılar çift sayılır</button><button data-k="D">Derlenmez</button></div><div class="hid why box"><b>Cevap: A</b>Son atama döngünün içinde olduğu için her turda yapılıyor; sonuç doğru, ama bu satır döngüden sonra bir kez yazılmalı. −3 % 2 = −1 olduğu için negatif tek sayılar da doğru ayrılır.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void Soru8_Load(object sender, EventArgs e)
+{
+    lblSonuc.Text = &quot;&quot;;
+    int TEK = 0, CIFT = 0, X;
+    for (int i = 0; i &lt; 5; i++)
+    {
+        X = Convert.ToInt32(Microsoft.VisualBasic.Interaction.InputBox(&quot;Sayı Giriniz&quot;));
+        if (X%2==0)
+        {
+            lblCift.Text += X.ToString()+&quot; &quot;;
+            CIFT += X;
+        }
+        else
+        {
+            lblTek.Text += X.ToString()+&quot; &quot;;
+            TEK += X;
+        }
+        lblSonuc.Text = &quot;Tek Sayıların Toplamı=&quot; + TEK.ToString() + &quot;\n&quot; + &quot;Çift Sayıların Toplamı=&quot; + CIFT.ToString();
+    }
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 9">
+<h2>Soru 9</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_8"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">Kod f = 1/1² + 1/2² + … + 1/n² toplamını hesaplıyor (6. hafta Soru 9).</div><div class="st">i double tanımlandığı için 1 / (i * i) ondalıklı bölmedir.</div></div><p>n çok büyük seçilirse toplam hangi değere yaklaşır?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">1,5497…</button><button data-k="B">1,6449…</button><button data-k="C">2</button><button data-k="D">Sonsuz büyür</button></div><div class="hid why box"><b>Cevap: B</b>Toplam n büyüdükçe π²/6 ≈ 1,6449’a yaklaşır ama onu hiç aşmaz. Bu, 10. sorunun neden sonsuz döngüye girebildiğini açıklar.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    int n = Convert.ToInt32(txtSay1.Text);
+    double f = 0;
+    for (double i = 1; i &lt;=n; i++)
+    {
+        f = f + 1 / (i * i);
+    }
+    lblSonuc.Text = &quot;Fonksiyonun Değeri:&quot; + f.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 10" data-note="Türkçe Windows’ta ondalık ayıracı virgüldür; Convert.ToDouble için 1,5 yazılır. Buradaki form iki yazımı da kabul eder.">
+<h2>Soru 10</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_9"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">f &lt; kk olduğu sürece n artırılır ve 1/n² eklenir.</div><div class="st">Döngü bitince n, f ≥ kk yapan en küçük değerdir.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    double kk = Convert.ToDouble(txtSay1.Text);
+    double f = 0,n=0;
+    while (f&lt;kk)
+    {
+        n++;
+        f = f + 1 / (n * n);
+    }
+    lblSonuc.Text = &quot;Şartı sağlaya en küçük n değeri:&quot; + n.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Hata nerede? Soru 10">
+<h2>Hata nerede? Soru 10</h2>
+<div class="row fill" style="gap:16px"><div class="fill code-alg" data-w="alg" data-k="a13_10"></div>
+<div style="width:280px;flex:none"><p>Katsayı 2 girilirse?</p><div class="quiz" data-ans="D"><div class="opts g2"><button data-k="A">1</button><button data-k="B">5</button><button data-k="C">1000</button><button data-k="D">Sonsuz döngü</button></div><div class="hid why box"><b>Cevap: D</b>2 &gt; 1,6449 olduğu için f 2’ye hiç ulaşmaz.</div></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 11" data-note="Soru metnindeki “göstreren” notlardan aynen alındı; doğrusu “gösteren”.">
+<h2>Soru 11</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_11"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">i = 1’den n’ye kadar döngü.</div><div class="st">Her satıra “X(i)=i*i” yazılır, sonuna "\n" ile alt satıra geçilir.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    lblSonuc.Text = &quot;&quot;;
+    int n = Convert.ToInt32(txtSay1.Text);
+    for (int i = 1; i &lt;= n; i++)
+    {
+        lblSonuc.Text += &quot;X(&quot; + i.ToString() + &quot;)=&quot; + (i * i).ToString() + &quot;\n&quot;;
+    }
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 12" data-note="Alttaki InputBox kutusunda değerler virgülle ayrıldığı için ondalıklı değerleri nokta ile yazın (1.5). Gerçek programda Türkçe Windows’ta 1,5 yazılır.">
+<h2>Soru 12</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_12"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">Soru 7’nin aynısı; yalnızca toplama x yerine x*x eklenir.</div><div class="st">Okuma Convert.ToDouble ile yapıldığı için ondalıklı sayılar da girilebilir.</div></div><p>Soru 7’deki hata burada da var mı?</p><div class="quiz" data-ans="B"><div class="opts g1"><button data-k="A">Hayır, burada sorun yok</button><button data-k="B">Evet: ilk değer 0 ise Ortalama=NaN</button><button data-k="C">Evet: negatif sayılar çıkarılır</button><button data-k="D">Evet: derlenmez</button></div><div class="hid why box"><b>Cevap: B</b>Soru 7’deki sorun aynen burada da var: say = 0 iken t / say = NaN. Kareler alındığı için negatif sayılar sorun çıkarmaz.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void Soru12_Load(object sender, EventArgs e)
+{
+    double t = 0, x, ortalama = 0,say=0;
+    x = Convert.ToDouble(Microsoft.VisualBasic.Interaction.InputBox(&quot;Sayı Giriniz&quot;));
+    while (x!=0)
+    {
+        t += x*x;
+        say++;
+        x = Convert.ToDouble(Microsoft.VisualBasic.Interaction.InputBox(&quot;Sayı Giriniz&quot;));
+    }
+    ortalama = t / say;
+    lblSonuc.Text = &quot;Ortalama=&quot; + ortalama.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>OBEB ve cos açılımı</h2><p>Öklid algoritması ve iç içe döngüler.</p></section>
+
+<section class="s" data-h="3" data-t="Soru 13">
+<h2>Soru 13</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_13"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">kalan = a % b.</div><div class="st">kalan 0 olana kadar: a = b, b = kalan, kalan = a % b.</div><div class="st">Döngü bitince OBEB b’dir.</div></div><p>İkinci sayı 0 girilirse?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">OBEB=0</button><button data-k="B">OBEB=48</button><button data-k="C">DivideByZeroException</button><button data-k="D">Sonsuz döngü</button></div><div class="hid why box"><b>Cevap: C</b>a % 0 tamsayılarda sıfıra bölme hatası verir. Soru “pozitif tam sayı” dediği için girişte denetim yapılabilir.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void btnGoster_Click(object sender, EventArgs e)
+{
+    int a = Convert.ToInt32(txtSay1.Text);
+    int b = Convert.ToInt32(txtSay2.Text);
+    int kalan = a % b;
+    while (kalan!=0)
+    {
+        a = b;
+        b = kalan;
+        kalan = a % b;
+    }
+    lblSonuc.Text = &quot;OBEB=&quot; + b.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Soru 14" data-note="Türkçe Windows’ta ondalık ayıracı virgüldür; Convert.ToDouble için 1,5 yazılır. Buradaki form iki yazımı da kabul eder.">
+<h2>Soru 14</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="width:440px;flex:none;gap:8px"><div class="" data-w="form" data-k="m13_14"></div>
+<p class="sm mute">Önce kendi programınızı yazın. Bu form, notlardaki kodun aynısını çalıştırır: değer girip deneyin.</p></div>
+<div class="col" style="flex:1;gap:10px;min-width:0"><div class="steps " data-l="İpucu"><div class="st">cos x = 1 − x²/2! + x⁴/4! − …</div><div class="st">İlk for: ust = x^ks. İkinci for: alt = ks!</div><div class="st">Her terimden sonra işaret değişir, ks 2 artar, ust ve alt 1’e döner.</div></div><p>Kod kaç terimi topluyor?</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">9</button><button data-k="B">10</button><button data-k="C">11</button><button data-k="D">20</button></div><div class="hid why box"><b>Cevap: C</b>f = 1 ile başlıyor (ilk terim), sonra döngü 10 terim daha ekliyor: toplam 11 terim. “İlk 10 terim” isteniyorsa döngü 9 kez dönmeli. Sonuç cos(1) ≈ 0,5403’e çok yakın olduğu için fark görülmez.</div></div><button class="rv">Notlardaki çözümü göster</button><div class="hid"><pre class="code cs " data-lang="cs">private void button1_Click(object sender, EventArgs e)
+{
+    double x, ks = 2, f = 1, alt = 1, ust = 1,isaret=-1;
+    x = Convert.ToDouble(txtSay1.Text);
+    for (int i = 0; i &lt; 10; i++)
+    {
+        for (int y = 0; y &lt; ks; y++)
+        {
+            ust = ust * x;//ust=x*x
+        }
+        for (int z = 1; z &lt;= ks; z++)
+        {
+            alt = alt * z;
+        }
+        f = f + isaret * (ust / alt);
+        isaret *= -1;
+        ks += 2; ust = 1;alt = 1;
+    }
+    lblSonuc.Text = &quot;Cos Açılımı=&quot; + f.ToString();
+}</pre></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Soru 14" data-note="Tartışmalı bir nokta: “10 terim” 1’den sonraki terimler olarak da okunabilir. Öğrencilerle konuşun.">
+<h2>Hata nerede? Soru 14</h2>
+<div class="fill code-alg" data-w="alg" data-k="a13_15"></div>
+</section>
+
+<section class="s" data-t="Haftanın özeti">
+<h2>Haftanın özeti</h2>
+<div class="g3"><div class="card"><h3>Döngü koşulu</h3><p>Koşulu bozan bir değer girilebiliyorsa (B = 0, kk ≥ 1,645) döngüden önce denetleyin.</p></div>
+<div class="card"><h3>Bölme</h3><p>int / 0 hata verir; double / 0 sonsuz ya da NaN üretir, sessizce yanlış sonuç gösterir.</p></div>
+<div class="card"><h3>Sayım</h3><p>Döngüden önce eklenen terimleri de sayın: “ilk 10 terim” kaç tur demek?</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 13, "title": "Karar yapıları ve döngüler: Soru 5-14", "hours": ["Toplama ve çıkarma ile işlemler", "InputBox ve seriler", "OBEB ve cos açılımı"]};Object.assign(D,{"m13_1": {"title": "Soru5", "q": "Soru5: Klavyeden girilen A ve B gibi iki sayının bölme işlemi kullanmadan sadece toplama ve çıkarma kullanarak kalanlı bölme yapan programı geliştiriniz.", "rows": [["Bölünecek sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "17"}], ["Bölen sayıyı giriniz", {"t": "text", "n": "txtSay2", "v": "5"}], ["", {"t": "btn", "n": "button1", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s5"}, "c13_2": {"code": "int A = Convert.ToInt32(txtSay1.Text);\nint B = Convert.ToInt32(txtSay2.Text);\nint BOLUM = 0, KALAN = 0;\nwhile(A>=B)\n{\n    A = A - B;\n    BOLUM++;\n}\nKALAN = A;\nlblSonuc.Text = \"Bölüm=\" + BOLUM.ToString() + \", KALAN=\" + KALAN.ToString();", "h": "t5", "L": {"a": 0, "b": 1, "c": 2, "d": 3, "e": 5, "f": 6, "g": 8, "h": 9}, "in": "17, 5", "inl": "txtSay1, txtSay2"}, "a13_3": {"steps": [["1", "int A = Convert.ToInt32(txtSay1.Text);", "int A = Convert.ToInt32(txtSay1.Text);"], ["2", "int B = Convert.ToInt32(txtSay2.Text);", "int B = Convert.ToInt32(txtSay2.Text);"], ["3", "int BOLUM = 0, KALAN = 0;", "int BOLUM = 0, KALAN = 0;"], ["4", "while (A >= B)", "while (A >= B)"], ["5", "{", "{"], ["6", "A = A - B;", "A = A - B;"], ["7", "BOLUM++;", "BOLUM++;"], ["8", "}", "}"], ["9", "KALAN = A;", "KALAN = A;"], ["10", "lblSonuc.Text = \"Bölüm=\" + BOLUM + \", KALAN=\" + KALAN;", "lblSonuc.Text = \"Bölüm=\" + BOLUM + \", KALAN=\" + KALAN;"]], "bug": ["4"], "why": "B = 0 girilirse A − 0 = A olur, A &gt;= 0 hep doğrudur: döngü bitmez ve form donar. B negatifse A her turda büyür, yine sonsuz döngü. 5. haftadaki algoritmada da aynı eksik vardı. Döngüden önce bölenin pozitif olduğu denetlenmeli.", "fix": [["1", "int A = Convert.ToInt32(txtSay1.Text);", "int A = Convert.ToInt32(txtSay1.Text);"], ["2", "int B = Convert.ToInt32(txtSay2.Text);", "int B = Convert.ToInt32(txtSay2.Text);"], ["3", "int BOLUM = 0, KALAN = 0;", "int BOLUM = 0, KALAN = 0;"], ["4", "if (B <= 0) { lblSonuc.Text = \"Bölen pozitif olmalı\"; return; }", "if (B <= 0) { lblSonuc.Text = \"Bölen pozitif olmalı\"; return; }"], ["5", "while (A >= B)", "while (A >= B)"], ["6", "{", "{"], ["7", "A = A - B;", "A = A - B;"], ["8", "BOLUM++;", "BOLUM++;"], ["9", "}", "}"], ["10", "KALAN = A;", "KALAN = A;"], ["11", "lblSonuc.Text = \"Bölüm=\" + BOLUM + \", KALAN=\" + KALAN;", "lblSonuc.Text = \"Bölüm=\" + BOLUM + \", KALAN=\" + KALAN;"]], "fixmark": ["4"], "norun": true}, "m13_4": {"title": "Soru6", "q": "Soru6: Klavyeden girilen A ve B gibi iki sayıyı, çarpma işlemi kullanmadan sadece toplama ve çıkarma kullanarak çarpma yapan programı geliştiriniz.", "rows": [["1. sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "7"}], ["2. sayıyı giriniz", {"t": "text", "n": "txtSay2", "v": "4"}], ["", {"t": "btn", "n": "button1", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s6"}, "m13_5": {"title": "Soru7", "q": "Soru7: Sıfır -0 girilinceye kadar klavyeden okutulan değerlerin ortalamasını hesaplayan programı geliştiriniz.", "rows": [["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s7", "ib": "4, 8, 6, 0"}, "a13_6": {"steps": [["1", "double ortalama = 0, T = 0, SAY = 0;", "double ortalama = 0, T = 0, SAY = 0;"], ["2", "int X = Convert.ToInt32(InputBox(\"Sayı Giriniz\"));", "int X = Convert.ToInt32(InputBox(\"Sayı Giriniz\"));"], ["3", "while (X != 0)", "while (X != 0)"], ["4", "{", "{"], ["5", "T += X;", "T += X;"], ["6", "SAY++;", "SAY++;"], ["7", "X = Convert.ToInt32(InputBox(\"Sayı Giriniz\"));", "X = Convert.ToInt32(InputBox(\"Sayı Giriniz\"));"], ["8", "}", "}"], ["9", "ortalama = T / SAY;", "ortalama = T / SAY;"], ["10", "lblSonuc.Text = \"Ortalama=\" + ortalama.ToString();", "lblSonuc.Text = \"Ortalama=\" + ortalama.ToString();"]], "bug": ["9"], "why": "İlk sayı 0 girilirse döngüye hiç girilmez, SAY = 0 kalır. T / SAY = 0 / 0; double bölmede bu hata vermez, sonuç <b>NaN<\/b> olur ve ekranda “Ortalama=NaN” görünür. 6. haftadaki algoritmada da aynı durum vardı. Bölmeden önce SAY &gt; 0 denetlenmeli. (InputBox çağrıları kısalık için kısaltıldı.)", "fix": [["1", "double ortalama = 0, T = 0, SAY = 0;", "double ortalama = 0, T = 0, SAY = 0;"], ["2", "int X = Convert.ToInt32(InputBox(\"Sayı Giriniz\"));", "int X = Convert.ToInt32(InputBox(\"Sayı Giriniz\"));"], ["3", "while (X != 0)", "while (X != 0)"], ["4", "{", "{"], ["5", "T += X;", "T += X;"], ["6", "SAY++;", "SAY++;"], ["7", "X = Convert.ToInt32(InputBox(\"Sayı Giriniz\"));", "X = Convert.ToInt32(InputBox(\"Sayı Giriniz\"));"], ["8", "}", "}"], ["9", "if (SAY > 0) ortalama = T / SAY;", "if (SAY > 0) ortalama = T / SAY;"], ["10", "lblSonuc.Text = SAY > 0 ? \"Ortalama=\" + ortalama : \"Hiç sayı girilmedi\";", "lblSonuc.Text = SAY > 0 ? \"Ortalama=\" + ortalama : \"Hiç sayı girilmedi\";"]], "fixmark": ["9", "10"], "norun": true}, "m13_7": {"title": "Soru8", "q": "Soru8: Klavyeden girilecek 5 sayının tek olanlarını ayrı çift olanlarını ayrı toplayıp ekranda gösteren programı geliştiriniz.", "rows": [["", {"t": "out", "n": "lblTek", "v": "Tek Sayılar: "}], ["", {"t": "out", "n": "lblCift", "v": "Çift Sayılar: "}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s8", "ib": "3, 8, 5, 10, 7"}, "m13_8": {"title": "Soru9", "q": "Soru9: Ders notunda bulunan Soru9da verilen fonksiyonun değerini hesaplatıp ekrana yazan programı geliştiriniz.", "rows": [["n değerini giriniz", {"t": "text", "n": "txtSay1", "v": "10"}], ["", {"t": "btn", "n": "btnGoster", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s9"}, "m13_9": {"title": "Soru10", "q": "Soru10: Ders notunda bulunan Soru9da verilen fonksiyonun girilen katsayı değerine göre en küçük n değerini hesaplatıp ekrana yazan programı geliştiriniz.", "rows": [["Katsayı değerini giriniz", {"t": "text", "n": "txtSay1", "v": "1,5"}], ["", {"t": "btn", "n": "btnGoster", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s10"}, "a13_10": {"steps": [["1", "double kk = Convert.ToDouble(txtSay1.Text);", "double kk = Convert.ToDouble(txtSay1.Text);"], ["2", "double f = 0, n = 0;", "double f = 0, n = 0;"], ["3", "while (f < kk)", "while (f < kk)"], ["4", "{", "{"], ["5", "n++;", "n++;"], ["6", "f = f + 1 / (n * n);", "f = f + 1 / (n * n);"], ["7", "}", "}"], ["8", "lblSonuc.Text = \"Şartı sağlayan en küçük n değeri:\" + n;", "lblSonuc.Text = \"Şartı sağlayan en küçük n değeri:\" + n;"]], "bug": ["3"], "why": "Toplam hiçbir zaman π²/6 ≈ 1,6449’u aşamaz. Katsayı 1,645 ya da daha büyük girilirse while koşulu hep doğru kalır, program sonsuz döngüye girer ve form yanıt vermez. 6. haftadaki algoritmada da aynı durum vardı. Döngüden önce katsayı sınırlanmalı.", "fix": [["1", "double kk = Convert.ToDouble(txtSay1.Text);", "double kk = Convert.ToDouble(txtSay1.Text);"], ["2", "double f = 0, n = 0;", "double f = 0, n = 0;"], ["3", "if (kk >= Math.PI * Math.PI / 6) { lblSonuc.Text = \"kk, 1,6449’dan küçük olmalı\"; return; }", "if (kk >= Math.PI * Math.PI / 6) { lblSonuc.Text = \"kk, 1,6449’dan küçük olmalı\"; return; }"], ["4", "while (f < kk)", "while (f < kk)"], ["5", "{", "{"], ["6", "n++;", "n++;"], ["7", "f = f + 1 / (n * n);", "f = f + 1 / (n * n);"], ["8", "}", "}"], ["9", "lblSonuc.Text = \"Şartı sağlayan en küçük n değeri:\" + n;", "lblSonuc.Text = \"Şartı sağlayan en küçük n değeri:\" + n;"]], "fixmark": ["3"], "norun": true}, "m13_11": {"title": "Soru11", "q": "Soru11: Genel Gösterimi Xn=n*n şeklinde olan bir dizinin n. Elemanına kadar tüm sayıları ekranda göstreren programı yazınız.", "rows": [["n değerini giriniz", {"t": "text", "n": "txtSay1", "v": "5"}], ["", {"t": "btn", "n": "btnGoster", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s11"}, "m13_12": {"title": "Soru12", "q": "Soru12: Sıfır -0 girilinceye kadar klavyeden okutulan değerlerin karelerinin ortalamasını hesaplayan programı yazınız.", "rows": [["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s12", "ib": "1, 2, 3, 0"}, "m13_13": {"title": "Soru13", "q": "Soru13: Klavyeden girilecek iki pozitif tam sayının OBEB (Ortak Bölenlerin En Büyüğünü) bulan programı yazınız.", "rows": [["1. sayıyı giriniz", {"t": "text", "n": "txtSay1", "v": "48"}], ["2. sayıyı giriniz", {"t": "text", "n": "txtSay2", "v": "18"}], ["", {"t": "btn", "n": "btnGoster", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s13"}, "m13_14": {"title": "Soru14", "q": "Soru14: Ders notunda verilen soru14deki cos açılımını ilk 10 terim için hesaplayan programı yazınız.", "rows": [["x sayısını giriniz", {"t": "text", "n": "txtSay1", "v": "1"}], ["", {"t": "btn", "n": "button1", "v": "GÖSTER"}], ["", {"t": "out", "n": "lblSonuc", "v": ""}]], "h": "s14"}, "a13_15": {"steps": [["1", "double x, ks = 2, f = 1, alt = 1, ust = 1, isaret = -1;", "double x, ks = 2, f = 1, alt = 1, ust = 1, isaret = -1;"], ["2", "x = Convert.ToDouble(txtSay1.Text);", "x = Convert.ToDouble(txtSay1.Text);"], ["3", "for (int i = 0; i < 10; i++)", "for (int i = 0; i < 10; i++)"], ["4", "{", "{"], ["5", "for (int y = 0; y < ks; y++) ust = ust * x;", "for (int y = 0; y < ks; y++) ust = ust * x;"], ["6", "for (int z = 1; z <= ks; z++) alt = alt * z;", "for (int z = 1; z <= ks; z++) alt = alt * z;"], ["7", "f = f + isaret * (ust / alt);", "f = f + isaret * (ust / alt);"], ["8", "isaret *= -1;", "isaret *= -1;"], ["9", "ks += 2; ust = 1; alt = 1;", "ks += 2; ust = 1; alt = 1;"], ["10", "}", "}"], ["11", "lblSonuc.Text = \"Cos Açılımı=\" + f.ToString();", "lblSonuc.Text = \"Cos Açılımı=\" + f.ToString();"]], "bug": ["3"], "why": "İlk terim (1) f’nin başlangıç değeri olarak zaten eklenmiş; döngü 10 kez daha döndüğü için 11 terim toplanıyor. Soru “ilk 10 terim” dediği için döngü 9 kez dönmeli: <code>i &lt; 9<\/code>. 7. haftadaki algoritmada da aynı sayım farkı vardı. Sonuç sayısal olarak çok az değişir; hata, sorunun koşuluna uymamaktır.", "fix": [["1", "double x, ks = 2, f = 1, alt = 1, ust = 1, isaret = -1;", "double x, ks = 2, f = 1, alt = 1, ust = 1, isaret = -1;"], ["2", "x = Convert.ToDouble(txtSay1.Text);", "x = Convert.ToDouble(txtSay1.Text);"], ["3", "for (int i = 0; i < 9; i++)", "for (int i = 0; i < 9; i++)"], ["4", "{", "{"], ["5", "for (int y = 0; y < ks; y++) ust = ust * x;", "for (int y = 0; y < ks; y++) ust = ust * x;"], ["6", "for (int z = 1; z <= ks; z++) alt = alt * z;", "for (int z = 1; z <= ks; z++) alt = alt * z;"], ["7", "f = f + isaret * (ust / alt);", "f = f + isaret * (ust / alt);"], ["8", "isaret *= -1;", "isaret *= -1;"], ["9", "ks += 2; ust = 1; alt = 1;", "ks += 2; ust = 1; alt = 1;"], ["10", "}", "}"], ["11", "lblSonuc.Text = \"Cos Açılımı=\" + f.ToString();", "lblSonuc.Text = \"Cos Açılımı=\" + f.ToString();"]], "fixmark": ["3"], "norun": true}});
+
+const LIM=(k,max,msg)=>{if(k>max)throw new Error(msg)};
+const csI=(x)=>Math.trunc(x); /* C# tamsayı bölmesi */
+
+H.s5=(g,s,ib,CS)=>{s('lblSonuc','');let A=CS.toInt(g('txtSay1'),'txtSay1');const B=CS.toInt(g('txtSay2'),'txtSay2');let BOLUM=0,KALAN=0;
+ while(A>=B){A=A-B;BOLUM++;if(BOLUM>1e6)throw new Error('Program yanıt vermiyor: döngü bitmiyor (sonsuz döngü). B = '+B+' iken A >= B hep doğru kalıyor.')}KALAN=A;s('lblSonuc','Bölüm='+BOLUM+', KALAN='+KALAN)};
+H.s6=(g,s,ib,CS)=>{s('lblSonuc','');const A=CS.toInt(g('txtSay1'),'txtSay1'),B=CS.toInt(g('txtSay2'),'txtSay2');LIM(B,1e6,'Bu denemede B en fazla 1 000 000.');let SAY=0,T=0;while(SAY<B){T+=A;SAY++}s('lblSonuc',String(T))};
+H.s7=(g,s,ib,CS)=>{let T=0,SAY=0;let X=CS.toInt(ib(),'InputBox');while(X!==0){T+=X;SAY++;X=CS.toInt(ib(),'InputBox')}s('lblSonuc','Ortalama='+CS.str(T/SAY))};
+H.s8=(g,s,ib,CS)=>{s('lblSonuc','');s('lblTek','Tek Sayılar: ');s('lblCift','Çift Sayılar: ');let TEK=0,CIFT=0;
+ for(let i=0;i<5;i++){const X=CS.toInt(ib(),'InputBox');if(X%2===0){s('lblCift',g('lblCift')+X+' ');CIFT+=X}else{s('lblTek',g('lblTek')+X+' ');TEK+=X}s('lblSonuc','Tek Sayıların Toplamı='+TEK+'\nÇift Sayıların Toplamı='+CIFT)}};
+H.s9=(g,s,ib,CS)=>{const n=CS.toInt(g('txtSay1'),'txtSay1');LIM(n,1e7,'Bu denemede n en fazla 10 000 000.');let f=0;for(let i=1;i<=n;i++)f=f+1/(i*i);s('lblSonuc','Fonksiyonun Değeri:'+CS.str(f))};
+H.s10=(g,s,ib,CS)=>{const kk=CS.toDbl(g('txtSay1'),'txtSay1');let f=0,n=0;while(f<kk){n++;f=f+1/(n*n);if(n>5e6)throw new Error('Program yanıt vermiyor: f hiçbir zaman '+CS.str(kk)+' değerine ulaşamıyor (sonsuz döngü). Toplam en fazla π²/6 ≈ 1,6449 olabilir.')}s('lblSonuc','Şartı sağlaya en küçük n değeri:'+CS.str(n))};
+H.s11=(g,s,ib,CS)=>{s('lblSonuc','');const n=CS.toInt(g('txtSay1'),'txtSay1');LIM(n,500,'Bu denemede n en fazla 500.');let o='';for(let i=1;i<=n;i++)o+='X('+i+')='+(i*i)+'\n';s('lblSonuc',o)};
+H.s12=(g,s,ib,CS)=>{let t=0,say=0;let x=CS.toDbl(ib(),'InputBox');while(x!==0){t+=x*x;say++;x=CS.toDbl(ib(),'InputBox')}s('lblSonuc','Ortalama='+CS.str(t/say))};
+H.s13=(g,s,ib,CS)=>{let a=CS.toInt(g('txtSay1'),'txtSay1'),b=CS.toInt(g('txtSay2'),'txtSay2');const md=(x,y)=>{if(y===0)throw new Error('DivideByZeroException: Sıfıra bölme girişiminde bulunuldu.');return x%y};
+ let kalan=md(a,b);while(kalan!==0){a=b;b=kalan;kalan=md(a,b)}s('lblSonuc','OBEB='+b)};
+H.s14=(g,s,ib,CS)=>{let x=CS.toDbl(g('txtSay1'),'txtSay1'),ks=2,f=1,alt=1,ust=1,isaret=-1;for(let i=0;i<10;i++){for(let y=0;y<ks;y++)ust=ust*x;for(let z=1;z<=ks;z++)alt=alt*z;f=f+isaret*(ust/alt);isaret*=-1;ks+=2;ust=1;alt=1}
+ s('lblSonuc','Cos Açılımı='+CS.str(f)+'\n(Math.Cos ile: '+CS.str(Math.cos(x))+')')};
+H.t5=(I,L)=>{const r=REC(),v={};v.A=CS.toInt(I[0]===undefined?'':I[0],'txtSay1');r.at(L.a,v);v.B=CS.toInt(I[1]===undefined?'':I[1],'txtSay2');r.at(L.b,v);v.BOLUM=0;v.KALAN=0;r.at(L.c,v);let k=0;
+ while(true){r.at(L.d,v,`A >= B → ${v.A>=v.B}`);if(!(v.A>=v.B))break;if(++k>30){r.t.push({l:L.d,v:JSON.parse(JSON.stringify(v)),o:'',err:'30 tur oldu, koşul hâlâ doğru: bu girişlerle döngü hiç bitmez (sonsuz döngü).'});return r.t}
+  v.A=v.A-v.B;r.at(L.e,v);v.BOLUM++;r.at(L.f,v)}v.KALAN=v.A;r.at(L.g,v);r.set('Bölüm='+v.BOLUM+', KALAN='+v.KALAN);r.at(L.h,v);r.end('Bölüm '+v.BOLUM+', kalan '+v.KALAN);return r.t};
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta14.html\" title=\"D\u00f6ng\u00fc kontrolleri: Soru 15-19\">Hafta 14</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

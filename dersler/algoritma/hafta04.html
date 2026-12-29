@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 4 · Akış çizgeli algoritma örnekleri I</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 4. haftası için etkileşimli Türkçe slaytlar. X’ten N’e kadar sayıları yazdırma, N’e kadar Fibonacci dizisi ve bir sayının bölenleri algoritmaları ile akış çizgeleri adım adım çalıştırılır; adım numarası hataları Hata nerede? sorusu olarak sorulur.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 4</p>
+<h1>Akış çizgeli algoritma örnekleri I</h1>
+<p class="lead">Döngü kuran ilk algoritmalar: sayaç, koşul ve geri dönüş. Her örneği önce elle, sonra adım adım çalıştırıyoruz.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Sayıları sırayla yazdırma</h3><ul class="l sm"><li>Soru 1: X’ten N’e</li><li>Sayaç ve koşul</li><li>Akış çizgesi</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Fibonacci dizisi</h3><ul class="l sm"><li>Soru 2</li><li>Hata nerede? GİT numaraları</li><li>Akış çizgesi</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Bir sayının bölenleri</h3><ul class="l sm"><li>Soru 3</li><li>MOD ile bölünebilme</li><li>Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Sayıları sırayla yazdırma</h2><p>Klavyeden girilen X sayısından N sayısına kadar olan sayıları ekrana yazdıran algoritma.</p></section>
+
+<section class="s" data-h="1" data-t="Soru 1: X’ten N’e kadar yazdır">
+<h2>Soru 1: X’ten N’e kadar yazdır</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a4_1"></div>
+<div class="col" style="width:290px;flex:none;gap:10px"><div class="box"><b>Döngünün üç parçası</b>Başlangıç (X okunur), gövde (X yazılır, bir artırılır), koşul (X&lt;=N ise geri dön).</div>
+<p>X=9, N=5 girilirse ne yazılır?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">Hiçbir şey</button><button data-k="B">9</button><button data-k="C">9 ve 5</button><button data-k="D">Sonsuz döngü</button></div><div class="hid why box"><b>Cevap: B</b>Koşul döngünün sonunda olduğu için X bir kez yazılır, sonra 10&lt;=5 yanlış olur. Giriş kutusuna 9, 5 yazıp deneyin.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Soru 1: akış çizgesi" data-note="Algoritmadaki 5. adımın geri dönüşü, çizgede karar kutusunun Evet okudur.">
+<h2>Soru 1: akış çizgesi</h2>
+<div class="fill" data-w="flow" data-k="f4_2"></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Fibonacci dizisi</h2><p>Her terim kendinden önceki iki terimin toplamıdır: 1 1 2 3 5 8 13 …</p></section>
+
+<section class="s" data-h="2" data-t="Hata nerede? Soru 2: N’e kadar Fibonacci" data-note="Önce Oynat: 16. adımda “5. adım listede yok” hatası çıkar. Öğrenci hatalı adımı tıklasın. Sonra Düzeltilmiş hali ile N=20 için 1 1 2 3 5 8 13 çıktısını görün.">
+<h2>Hata nerede? Soru 2: N’e kadar Fibonacci</h2>
+<div class="row" style="flex:none"><div class="box warn"><b>Adım numaraları hakkında</b>Notlarda 4-7. haftanın soruları <b>sürekli</b> numaralanmış (Soru 2: 7-17, Soru 3: 18-23 …), ama GİT komutları <b>sorunun kendi içindeki</b> numarayı kullanıyor. Çalıştırıcı adımları üzerindeki numaraya göre bulur; bu yüzden böyle bir GİT ya yanlış adıma gider ya da “listede yok” hatası verir.</div></div>
+<div class="fill" data-w="alg" data-k="a4_3"></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 2: akış çizgesi">
+<h2>Soru 2: akış çizgesi</h2>
+<div class="row fill" style="gap:16px"><div class="fill" style="flex:1.6"><div class="fill" data-w="flow" data-k="f4_4"></div></div>
+<div class="col" style="width:250px;flex:none;gap:10px"><p>N=0 girilirse ne yazılır?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">Hiçbir şey</button><button data-k="B">1</button><button data-k="C">1 1</button><button data-k="D">1 1 2</button></div><div class="hid why box"><b>Cevap: C</b>A ve B koşula bakılmadan yazılır. N=0 için de ekranda 1 1 görünür. Giriş kutusuna 0 yazarak deneyin.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Bir sayının bölenleri</h2><p>X, N’i kalansız bölüyorsa X bir bölendir: N MOD X = 0.</p></section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Soru 3: bölenler" data-note="% işareti MOD ile aynıdır. Notlarda “Cdilinde” (C dilinde) ve “örektir” (örnektir) yazım hataları da var.">
+<h2>Hata nerede? Soru 3: bölenler</h2>
+<div class="fill" data-w="alg" data-k="a4_5"></div>
+</section>
+
+<section class="s" data-h="3" data-t="Soru 3: akış çizgesi">
+<h2>Soru 3: akış çizgesi</h2>
+<div class="row fill" style="gap:16px"><div class="fill" style="flex:1.6"><div class="fill" data-w="flow" data-k="f4_6"></div></div>
+<div class="col" style="width:260px;flex:none;gap:10px"><p>N=12 için Evet yoluna kaç kez gidilir?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">3</button><button data-k="B">4</button><button data-k="C">6</button><button data-k="D">12</button></div><div class="hid why box"><b>Cevap: C</b>N=12 için KALAN=0 kutusundan Evet yoluna 6 kez gidilir: 1, 2, 3, 4, 6, 12. Çizgeyi çalıştırıp çıktıdaki sayıları sayarak doğrulayın.</div></div></div></div>
+</section>
+
+<section class="s" data-t="Haftanın özeti">
+<h2>Haftanın özeti</h2>
+<div class="g3"><div class="card"><h3>Sayaç</h3><p>Bir değişkeni her turda bir artırıp koşulla karşılaştırmak döngü kurmanın temel yoludur.</p></div>
+<div class="card"><h3>Geri dönüş</h3><p>GİT komutunun hedefi doğru adım olmalı. Numaralar değişirse hedefleri de güncelleyin.</p></div><div class="card"><h3>Kalan</h3><p>N MOD X = 0 ise X, N’i tam böler. Tek-çift ve bölünebilme sorularının hepsi buna dayanır.</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 4, "title": "Akış çizgeli algoritma örnekleri I", "hours": ["Sayıları sırayla yazdırma", "Fibonacci dizisi", "Bir sayının bölenleri"]};Object.assign(D,{"a4_1": {"steps": [["1", "X OKU", "X OKU"], ["2", "N OKU", "N OKU"], ["3", "X YAZ", "X YAZ"], ["4", "X=X+1", "X=X+1"], ["5", "EĞER X<=N İSE 3. ADIMA GİT", "EĞER X<=N İSE 3. ADIMA GİT"], ["6", "SON", "SON"]], "in": "3, 7"}, "f4_2": {"nodes": [{"id": "a", "ty": "start", "t": "BAŞLA", "x": 0, "y": 0}, {"id": "b", "ty": "io", "t": "X", "x": 0, "y": 1, "r": "X OKU"}, {"id": "c", "ty": "io", "t": "N", "x": 0, "y": 2, "r": "N OKU"}, {"id": "d", "ty": "disp", "t": "X", "x": 0, "y": 3, "r": "X YAZ"}, {"id": "e", "ty": "proc", "t": "X = X + 1", "x": 0, "y": 4, "r": "X=X+1"}, {"id": "f", "ty": "dec", "t": "X <= N", "x": 0, "y": 5, "r": "X<=N"}, {"id": "g", "ty": "end", "t": "DUR", "x": 0, "y": 6}], "edges": [{"f": "a", "t": "b"}, {"f": "b", "t": "c"}, {"f": "c", "t": "d"}, {"f": "d", "t": "e"}, {"f": "e", "t": "f"}, {"f": "f", "t": "d", "l": "Evet", "fp": "l", "tp": "l", "v": [[-0.62, 5], [-0.62, 3]]}, {"f": "f", "t": "g", "l": "Hayır"}], "in": "3, 7"}, "a4_3": {"steps": [["7", "N OKU", "N OKU"], ["8", "A=1", "A=1"], ["9", "B=1", "B=1"], ["10", "A,B YAZ", "A,B YAZ"], ["11", "C=A+B", "C=A+B"], ["12", "EĞER C>N İSE 11. GİT", "EĞER C>N İSE 11. ADIMA GİT"], ["13", "C YAZ", "C YAZ"], ["14", "A=B", "A=B"], ["15", "B=C", "B=C"], ["16", "5. ADIMA GİT", "5. ADIMA GİT"], ["17", "SON", "SON"]], "in": "20", "bug": ["12", "16"], "why": "Notlarda bu soru 7-17 diye numaralanmış, GİT komutları ise 1-11 numaralarını kullanıyor. <b>12. adım<\/b> “11. GİT” derken SON’u kastediyor, ama 11 numaralı adım C=A+B’dir. <b>16. adım<\/b> “5. ADIMA GİT” derken C=A+B’yi kastediyor, ama 5 numaralı adım yok. Düzeltmede adımlar 1’den numaralandı.", "fix": [["1", "N OKU", "N OKU"], ["2", "A=1", "A=1"], ["3", "B=1", "B=1"], ["4", "A,B YAZ", "A,B YAZ"], ["5", "C=A+B", "C=A+B"], ["6", "EĞER C>N İSE 11. ADIMA GİT", "EĞER C>N İSE 11. ADIMA GİT"], ["7", "C YAZ", "C YAZ"], ["8", "A=B", "A=B"], ["9", "B=C", "B=C"], ["10", "5. ADIMA GİT", "5. ADIMA GİT"], ["11", "SON", "SON"]], "fixmark": ["1", "6", "10", "11"]}, "f4_4": {"nodes": [{"id": "a", "ty": "start", "t": "BAŞLA", "x": 0, "y": 0}, {"id": "b", "ty": "io", "t": "N", "x": 0, "y": 1, "r": "N OKU"}, {"id": "c", "ty": "proc", "t": "A = 1 , B = 1", "x": 0, "y": 2, "r": "A=1;B=1"}, {"id": "d", "ty": "disp", "t": "A , B", "x": 0, "y": 3, "r": "A, B YAZ"}, {"id": "e", "ty": "proc", "t": "C = A + B", "x": 0, "y": 4, "r": "C=A+B"}, {"id": "f", "ty": "dec", "t": "C > N", "x": 0, "y": 5, "r": "C>N"}, {"id": "g", "ty": "end", "t": "DUR", "x": 1, "y": 5}, {"id": "h", "ty": "disp", "t": "C", "x": 0, "y": 6, "r": "C YAZ"}, {"id": "i", "ty": "proc", "t": "A = B", "x": 0, "y": 7, "r": "A=B"}, {"id": "j", "ty": "proc", "t": "B = C", "x": 0, "y": 8, "r": "B=C"}], "edges": [{"f": "a", "t": "b"}, {"f": "b", "t": "c"}, {"f": "c", "t": "d"}, {"f": "d", "t": "e"}, {"f": "e", "t": "f"}, {"f": "f", "t": "g", "l": "Evet", "fp": "r", "tp": "l"}, {"f": "f", "t": "h", "l": "Hayır"}, {"f": "h", "t": "i"}, {"f": "i", "t": "j"}, {"f": "j", "t": "e", "fp": "l", "tp": "l", "v": [[-0.62, 8], [-0.62, 4]]}], "in": "20"}, "a4_5": {"steps": [["18", "N OKU", "N OKU"], ["19", "X=1", "X=1"], ["20", "EĞER N%X=0 İSE X YAZ", "EĞER N%X=0 İSE X YAZ"], ["21", "X=X+1", "X=X+1"], ["22", "EĞER X<=N İSE 3. ADIMA GİT", "EĞER X<=N İSE 3. ADIMA GİT"], ["23", "SON", "SON"]], "in": "12", "bug": ["22"], "why": "Aynı numaralama sorunu: 22. adım “3. ADIMA GİT” diyor, kastedilen 20. adımdır (soru içinde 3. adım). Bu haliyle algoritma 1’i yazar ve durur. Düzeltilmiş halde N=12 için 1 2 3 4 6 12 yazılır.", "fix": [["1", "N OKU", "N OKU"], ["2", "X=1", "X=1"], ["3", "EĞER N%X=0 İSE X YAZ", "EĞER N%X=0 İSE X YAZ"], ["4", "X=X+1", "X=X+1"], ["5", "EĞER X<=N İSE 3. ADIMA GİT", "EĞER X<=N İSE 3. ADIMA GİT"], ["6", "SON", "SON"]], "fixmark": ["3", "5"]}, "f4_6": {"nodes": [{"id": "a", "ty": "start", "t": "BAŞLA", "x": 0, "y": 0}, {"id": "b", "ty": "io", "t": "N", "x": 0, "y": 1, "r": "N OKU"}, {"id": "c", "ty": "proc", "t": "X = 1", "x": 0, "y": 2, "r": "X=1"}, {"id": "d", "ty": "proc", "t": "KALAN = N MOD X", "x": 0, "y": 3, "r": "KALAN=N MOD X"}, {"id": "e", "ty": "dec", "t": "KALAN = 0", "x": 0, "y": 4, "r": "KALAN=0"}, {"id": "f", "ty": "disp", "t": "X", "x": 1, "y": 4, "r": "X YAZ"}, {"id": "g", "ty": "proc", "t": "X = X + 1", "x": 0, "y": 5, "r": "X=X+1"}, {"id": "h", "ty": "dec", "t": "X <= N", "x": 0, "y": 6, "r": "X<=N"}, {"id": "i", "ty": "end", "t": "DUR", "x": 0, "y": 7}], "edges": [{"f": "a", "t": "b"}, {"f": "b", "t": "c"}, {"f": "c", "t": "d"}, {"f": "d", "t": "e"}, {"f": "e", "t": "f", "l": "Evet", "fp": "r", "tp": "l"}, {"f": "e", "t": "g", "l": "Hayır"}, {"f": "f", "t": "g", "fp": "b", "tp": "r", "v": [[1, 5]]}, {"f": "g", "t": "h"}, {"f": "h", "t": "d", "l": "Evet", "fp": "l", "tp": "l", "v": [[-0.62, 6], [-0.62, 3]]}, {"f": "h", "t": "i", "l": "Hayır"}], "in": "12"}});
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta05.html\" title=\"Ak\u0131\u015f \u00e7izgeli algoritma \u00f6rnekleri II\">Hafta 5</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

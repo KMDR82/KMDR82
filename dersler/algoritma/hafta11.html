@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 11 · C#: karar yapıları ve döngüler</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 11. haftası için etkileşimli Türkçe slaytlar. C# if, else, else if, koşul operatörleri &amp;&amp;, ||, !, for ve while döngüleri, sonsuz döngüler; kodlar satır satır izlenir, hatalı satırlar Hata nerede? sorusu olarak sorulur.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 11</p>
+<h1>C#: karar yapıları ve döngüler</h1>
+<p class="lead">Algoritmalardaki EĞER ve GİT komutlarının C# karşılıkları: if, else, for ve while.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Karar yapıları</h3><ul class="l sm"><li>if ile geçme notu</li><li>&&, ||, !</li><li>else ve else if</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Döngüler</h3><ul class="l sm"><li>for</li><li>while ile toplam</li><li>Satır satır izleme</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Sonsuz döngüler ve hata bulma</h3><ul class="l sm"><li>Mantık hatası</li><li>Sayaç hatası</li><li>Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>if, else, else if ve koşul operatörleri</h2><p>Algoritmadaki “EĞER … İSE” C#’ta if’tir.</p></section>
+
+<section class="s" data-h="1" data-t="if: geçme notu">
+<h2>if: geçme notu</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="flex:1.1;gap:10px"><pre class="code cs " data-lang="cs">double gecmeNotu;
+short finalNotu = short.Parse(textBox1.Text);
+short vizeNotu = short.Parse(textBox2.Text);
+gecmeNotu = finalNotu * 0.7 + vizeNotu * 0.3;
+if (gecmeNotu &gt; 50)
+{
+    MessageBox.Show(&quot;Geçtiniz tebrikler...&quot;);
+}</pre>
+<p>Final 50, vize 50 girilirse?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">Geçtiniz mesajı çıkar</button><button data-k="B">Mesaj çıkmaz</button><button data-k="C">Derleme hatası</button><button data-k="D">Programın sonucu tanımsız</button></div><div class="hid why box"><b>Cevap: B</b>Final 50, vize 50 → 50. Koşul &gt; 50 olduğu için mesaj çıkmaz. Geçme sınırı 50 dahilse &gt;= yazılmalı.</div></div></div>
+<div style="width:330px;flex:none"><div class="" data-w="form" data-k="m11_1"></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Hata nerede? &amp;&amp; doğruluk tablosu">
+<h2>Hata nerede? &amp;&amp; doğruluk tablosu</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:10px">
+<table class="t"><thead><tr><th>Koşul 1</th><th>Koşul 2</th><th>Koşul 1 &amp;&amp; Koşul 2</th></tr></thead><tbody><tr><td>true</td><td>true</td><td>true</td></tr><tr><td>true</td><td>false</td><td>false</td></tr><tr><td>false</td><td>true</td><td>false</td></tr></tbody></table>
+<p class="sm mute">Notlardaki tablo</p></div>
+<div class="col" style="flex:1;gap:10px"><p>Tabloda ne eksik?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">İlk satır false olmalı</button><button data-k="B">Başlık || olmalı</button><button data-k="C">false-false satırı eksik</button><button data-k="D">Tablo doğru</button></div><div class="hid why box"><b>Cevap: C</b>İki koşul için 2² = 4 satır olmalı; false &amp;&amp; false = false satırı yok. Ayrıca bölüm başlığı “&amp; (And)” iken tablo başlığı &amp;&amp; kullanıyor.</div></div>
+<div data-w="logic"></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Hata nerede? &amp;&amp; ve || örnekleri" data-note="Satır 4’teki “||” işareti satır numarasından sonra gelen kodun başıdır.">
+<h2>Hata nerede? &amp;&amp; ve || örnekleri</h2>
+<div class="row fill" style="gap:16px">
+<div class="fill code-alg" data-w="alg" data-k="a11_2"></div>
+<div class="fill code-alg" data-w="alg" data-k="a11_3"></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="else ve else if: saate göre karşılama">
+<h2>else ve else if: saate göre karşılama</h2>
+<div class="row fill" style="gap:18px"><div style="flex:1.2"><pre class="code cs " data-lang="cs">string karsilamaMesaji = &quot; BilgeAdama hoşgeldiniz!&quot;;
+int saat = DateTime.Now.Hour;
+if ((9 &lt;= saat &amp;&amp; saat &lt; 12))
+    karsilamaMesaji = karsilamaMesaji.Insert(0, &quot;Günaydın,&quot;);
+else if (12 &lt;= saat &amp;&amp; saat &lt; 16)
+    karsilamaMesaji = karsilamaMesaji.Insert(0, &quot;İyi günler,&quot;);
+else if (16 &lt;= saat &amp;&amp; saat &lt; 18)
+    karsilamaMesaji = karsilamaMesaji.Insert(0, &quot;İyi akşamlar,&quot;);
+this.Text = karsilamaMesaji;</pre></div>
+<div class="col" style="width:330px;flex:none;gap:10px"><div data-w="saat"></div>
+<p>Saat 20 iken form başlığı?</p><div class="quiz" data-ans="C"><div class="opts g1"><button data-k="A">Günaydın, BilgeAdama hoşgeldiniz!</button><button data-k="B">İyi akşamlar, BilgeAdama hoşgeldiniz!</button><button data-k="C">Yalnızca “ BilgeAdama hoşgeldiniz!”</button><button data-k="D">Hata verir</button></div><div class="hid why box"><b>Cevap: C</b>Saat 20 hiçbir aralıkta değil ve son bir else yok; mesajın başına bir şey eklenmez. 0-9 ve 18-24 saatleri açıkta kalıyor.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>for ve while döngüleri</h2><p>Algoritmadaki sayaç ve GİT ile kurduğumuz döngünün C# karşılıkları.</p></section>
+
+<section class="s" data-h="2" data-t="for döngüsü">
+<h2>for döngüsü</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="flex:1;gap:10px"><pre class="code cs " data-lang="cs">for (int i = 0; i &lt; 10; i++)
+{
+    MessageBox.Show(&quot;Merhaba&quot;);
+}
+
+int [] dizi = new int[10];
+Random r = new Random();
+for (int i = 0; i &lt; dizi.Length ; i++)
+{
+    dizi[i] = r.Next(100);
+}</pre></div>
+<div class="col" style="flex:1;gap:10px"><div class="steps "><div class="st"><b>Başlangıç:</b> int i = 0 bir kez çalışır.</div><div class="st"><b>Koşul:</b> i &lt; 10 her turdan önce denetlenir.</div><div class="st"><b>Artırma:</b> i++ her turdan sonra çalışır.</div><div class="st">Mesaj kutusu <b>10 kez</b> açılır (i = 0 … 9).</div></div>
+<div class="box warn"><b>Hata nerede? (küçük)</b>Notlarda <code>MessageBox.Show(“Merhaba”);</code> akıllı tırnakla yazılmış; Visual Studio’ya kopyalanırsa derlenmez. Düz tırnak " kullanın.</div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="while: satır satır izleyin" data-note="Girişi değiştirip Baştan’a basın. 0 ya da negatif girilirse döngüye hiç girilmez; sayı olmayan bir değer FormatException verir.">
+<h2>while: satır satır izleyin</h2>
+<div class="fill" data-w="ct" data-k="c11_4"></div>
+</section>
+
+<section class="s" data-h="2" data-t="İç içe döngüler: sıralama" data-note="Ders notlarında yok; for döngüsüne ek etkinlik. Sayfadaki “C#” sekmesi aynı kodu takas kontrolüyle (takasOldu) gösterir.">
+<h2>İç içe döngüler: sıralama</h2>
+<div class="row fill" style="gap:20px"><div class="col" style="flex:1.25;gap:10px"><pre class="code cs " data-lang="cs">for (int i = 0; i &lt; n - 1; i++)
+{
+    for (int j = 0; j &lt; n - 1 - i; j++)
+    {
+        if (a[j] &gt; a[j + 1])
+        {
+            int tmp = a[j];
+            a[j] = a[j + 1];
+            a[j + 1] = tmp;
+        }
+    }
+}</pre>
+<a href="siralama.html#bubble" style="align-self:flex-start;font:600 20px/1.2 Inter,sans-serif;background:var(--hc);color:var(--paper);text-decoration:none;border-radius:10px;padding:12px 18px">Sıralama sayfasında izle →</a></div>
+<div class="col" style="flex:1;gap:10px"><p class="sm">Dış döngü turları, iç döngü komşu karşılaştırmalarını sayar. Kabarcık sıralamanın C# hali: iki for, bir if ve 7. haftadaki takas.</p>
+<p>n elemanlı dizide bu kod kaç karşılaştırma (if) yapar?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">n</button><button data-k="B">n − 1</button><button data-k="C">n(n − 1) / 2</button><button data-k="D">n²</button></div><div class="hid why box"><b>Cevap: C</b>İç döngü ilk turda n − 1, sonra n − 2, …, en son 1 kez karşılaştırır: toplam n(n − 1)/2. 10 eleman için 45. Sayfada “Ters sıralı” dizi seçip karşılaştırma sayacıyla doğrulayın.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Sonsuz döngüler ve hata bulma</h2><p>Sayaç değişmezse ya da koşul hep doğruysa döngü bitmez.</p></section>
+
+<section class="s" data-h="3" data-t="Mantık hatası: neden sonsuz?">
+<h2>Mantık hatası: neden sonsuz?</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1"><pre class="code cs " data-lang="cs">int i = 0;
+while (i &lt; 10 | i &gt; 5)
+{
+    label1.Text = &quot;Sonsuz döngüye girildi&quot;;
+    i += 1;
+}</pre></div>
+<div class="col" style="flex:1;gap:10px"><p>Döngü neden bitmez?</p><div class="quiz" data-ans="B"><div class="opts g1"><button data-k="A">i hiç artmıyor</button><button data-k="B">Her tamsayı ya 10’dan küçük ya da 5’ten büyüktür</button><button data-k="C">| yerine & yazılmalı, o zaman da sonsuzdur</button><button data-k="D">label1 yüzünden</button></div><div class="hid why box"><b>Cevap: B</b>i artıyor, ama koşul her i için doğru. 5 ile 10 arasındaki sayılar iki koşulu birden sağlar, diğerleri en az birini. <code>i &lt; 10 &amp; i &gt; 5</code> yazılsaydı i=0 için hiç girilmezdi.</div></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Sayaç hatası: for döngüsü">
+<h2>Sayaç hatası: for döngüsü</h2>
+<div class="row fill" style="gap:16px"><div class="fill" style="flex:1.5"><div class="fill" data-w="ct" data-k="c11_5"></div></div>
+<div class="col" style="width:300px;flex:none;gap:10px"><p>Notlara göre değil, C#’ın gerçek davranışına göre ne olur?</p><div class="quiz" data-ans="C"><div class="opts g1"><button data-k="A">Hata ile sonlanır</button><button data-k="B">Hiç başlamaz</button><button data-k="C">i taşınca sessizce biter</button><button data-k="D">3 tur döner</button></div><div class="hid why box"><b>Cevap: C</b>Her turda i önce 4 azalır, sonra 3 artar: net −1. Notlar “int’in minimum değerine ulaşınca hata ile sonlanır” diyor. C#’ta varsayılan derleme ayarı <b>unchecked</b>’tir: i, int.MinValue’dan sonra int.MaxValue’ya döner, i&lt;=9 yanlış olur ve döngü hata vermeden biter. Yaklaşık 2 milyar mesaj kutusundan sonra.</div></div></div></div>
+</section>
+
+<section class="s" data-t="Haftanın özeti">
+<h2>Haftanın özeti</h2>
+<div class="g3"><div class="card"><h3>Karar</h3><p>if, else, else if. Karşılaştırma == ile, atama = ile yapılır.</p></div>
+<div class="card"><h3>Koşul</h3><p>&amp;&amp; ve || kısa devre yapar: sonuç belliyse ikinci koşula bakılmaz.</p></div><div class="card"><h3>Döngü</h3><p>Belirli sayıda tekrar için for, koşul sürdükçe while. Sayaç her turda hedefe yaklaşmalı.</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 11, "title": "C#: karar yapıları ve döngüler", "hours": ["if, else, else if ve koşul operatörleri", "for ve while döngüleri", "Sonsuz döngüler ve hata bulma"]};Object.assign(D,{"m11_1": {"title": "Not hesaplama", "rows": [["Final (textBox1)", {"t": "text", "n": "textBox1", "v": "70"}], ["Vize (textBox2)", {"t": "text", "n": "textBox2", "v": "40"}], ["", {"t": "btn", "n": "b", "v": "Hesapla"}], ["", {"t": "out", "n": "sonuc"}]], "h": "gecme"}, "a11_2": {"steps": [["1", "string [] dizi;", "string [] dizi;"], ["2", "// Diziye eleman ekleme işlemleri", "// Diziye eleman ekleme işlemleri"], ["3", "if (dizi.Length > 0 && dizi[1].EndsWith(\".\"))", "if (dizi.Length > 0 && dizi[1].EndsWith(\".\"))"], ["4", "{", "{"], ["5", "label1.Text = \"Cümle sonundaki kelime: \" + dizi[1];", "label1.Text = \"Cümle sonundaki kelime: \" + dizi[1];"], ["6", "}", "}"]], "bug": ["3", "5"], "why": "Metin “dizinin <b>ilk<\/b> elemanı üzerinde kontrol” diyor; C#’ta ilk eleman <code>dizi[0]<\/code>’dır. <code>dizi[1]<\/code> ikinci elemandır ve dizide tek eleman varsa Length&gt;0 doğru olduğu halde IndexOutOfRangeException oluşur.", "fix": [["1", "string [] dizi;", "string [] dizi;"], ["2", "// Diziye eleman ekleme işlemleri", "// Diziye eleman ekleme işlemleri"], ["3", "if (dizi.Length > 0 && dizi[0].EndsWith(\".\"))", "if (dizi.Length > 0 && dizi[0].EndsWith(\".\"))"], ["4", "{", "{"], ["5", "label1.Text = \"Cümle sonundaki kelime: \" + dizi[0];", "label1.Text = \"Cümle sonundaki kelime: \" + dizi[0];"], ["6", "}", "}"]], "fixmark": ["3", "5"], "norun": true}, "a11_3": {"steps": [["1", "string Rol;", "string Rol;"], ["2", "// Veritabanından, kullanıcının rolü alınır.", "// Veritabanından, kullanıcının rolü alınır."], ["3", "if (Rol == \"Administrator\" || Rol == \"Moderator\"", "if (Rol == \"Administrator\" || Rol == \"Moderator\""], ["4", "|| Rol = \"Power User\")", "|| Rol = \"Power User\")"], ["5", "{", "{"], ["6", "// Dosya silme işlemleri", "// Dosya silme işlemleri"], ["7", "}", "}"]], "bug": ["4"], "why": "<code>Rol = \"Power User\"<\/code> karşılaştırma değil <b>atamadır<\/b>; sonucu string olduğu için || ile kullanılamaz, derleme hatası verir. <code>==<\/code> yazılmalı.", "fix": [["1", "string Rol;", "string Rol;"], ["2", "// Veritabanından, kullanıcının rolü alınır.", "// Veritabanından, kullanıcının rolü alınır."], ["3", "if (Rol == \"Administrator\" || Rol == \"Moderator\"", "if (Rol == \"Administrator\" || Rol == \"Moderator\""], ["4", "|| Rol == \"Power User\")", "|| Rol == \"Power User\")"], ["5", "{", "{"], ["6", "// Dosya silme işlemleri", "// Dosya silme işlemleri"], ["7", "}", "}"]], "fixmark": ["4"], "norun": true}, "c11_4": {"code": "int toplam = 0;\nint sayac = int.Parse(txtSayiGirisi.Text);\nwhile (sayac > 0)\n{\n    toplam += sayac;\n    sayac -= 1;\n}\nlabel1.Text = toplam.ToString();  // sonucu göstermek için eklendi", "h": "wsum", "L": {"a": 0, "b": 1, "c": 2, "d": 4, "e": 5, "f": 7}, "in": "4", "inl": "txtSayiGirisi.Text"}, "c11_5": {"code": "for (int i = 0; i <= 9; i += 3)\n{\n    MessageBox.Show(\"Sonsuz döngü\");\n    i -= 4;\n}", "h": "inf", "L": {"a": 0, "b": 2, "c": 3}}});
+
+H.gecme=(g,s,ib,CS)=>{const f=CS.toInt(g('textBox1'),'textBox1'),v=CS.toInt(g('textBox2'),'textBox2');if(f>32767||v>32767)throw new Error('OverflowException: short en fazla 32767');const n=f*0.7+v*0.3;s('sonuc','gecmeNotu = '+CS.str(+n.toFixed(10))+(n>50?'\nMessageBox: Geçtiniz tebrikler...':'\n(mesaj yok)'))};
+H.wsum=(I,L)=>{const r=REC(),v={};v.toplam=0;r.at(L.a,v);v.sayac=CS.toInt(I[0]===undefined?'':I[0],'txtSayiGirisi');r.at(L.b,v);
+ while(true){r.at(L.c,v,`sayac > 0 → ${v.sayac>0}`);if(!(v.sayac>0))break;v.toplam+=v.sayac;r.at(L.d,v);v.sayac-=1;r.at(L.e,v)}r.set(String(v.toplam));r.at(L.f,v,'label1.Text = '+v.toplam);r.end('Döngü bitti: toplam = '+v.toplam);return r.t};
+H.inf=(I,L)=>{const r=REC(),v={i:0};let k=0;r.at(L.a,v,'i = 0; i <= 9 → true');
+ for(let t=0;t<10;t++){k++;r.set(`MessageBox ${k} kez açıldı`);r.at(L.b,v,'MessageBox: Sonsuz döngü');v.i-=4;r.at(L.c,v,'i -= 4');v.i+=3;r.at(L.a,v,`i += 3 → i = ${v.i}; i <= 9 → true`)}
+ r.end('10 tur gösterildi: i her turda 1 azalıyor, koşul hep doğru.');return r.t};
+W.saat=(el)=>{el.innerHTML=`<label class="sl"><span class="lb"><span>saat</span><output>10</output></span><input type="range" min="0" max="23" value="10"></label><div class="win" style="margin-top:8px"><div class="tb"><span class="ic"></span><span class="tt"></span><span class="x">✕</span></div><div class="bd sm mute">this.Text</div></div>`;
+ const i=A.$('input',el),o=A.$('output',el),t=A.$('.tt',el);const f=()=>{const h=+i.value;o.textContent=h;let m=' BilgeAdama hoşgeldiniz!';if(9<=h&&h<12)m='Günaydın,'+m;else if(12<=h&&h<16)m='İyi günler,'+m;else if(16<=h&&h<18)m='İyi akşamlar,'+m;t.textContent=m};i.oninput=f;f()};
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta12.html\" title=\"Giri\u015f-\u00e7\u0131k\u0131\u015f i\u015flemleri ve operat\u00f6rler: Soru 1-4\">Hafta 12</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

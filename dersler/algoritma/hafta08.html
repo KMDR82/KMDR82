@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 8 · Örnek algoritmalar: tekrar ve sınav hazırlığı</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 8. haftası için ara sınav tekrar slaytları. İşlem önceliği, mantıksal ifadeler, sayı sistemleri, algoritma çalıştırma ve hatalı algoritmaları bulma soruları.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Bu hafta için not gelmedi. İzlencedeki “Örnek Algoritmalar” konusu, 1-7. haftaların tekrarı ve ara sınav hazırlığı olarak kuruldu.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 8</p>
+<h1>Örnek algoritmalar: tekrar ve sınav hazırlığı</h1>
+<p class="lead">1-7. haftaların kısa bir tekrarı: ifadeler, sayı sistemleri, algoritma çalıştırma ve hata bulma.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>İfadeler ve sayı sistemleri</h3><ul class="l sm"><li>Öncelik</li><li>VE, VEYA</li><li>İkili, onaltılı</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Algoritma çalıştırma</h3><ul class="l sm"><li>Çıktıyı tahmin</li><li>Döngü sayısı</li><li>Değişken tablosu</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Hata bulma</h3><ul class="l sm"><li>Karışık Hata nerede?</li><li>Akış çizgesi</li><li>Sınav ipuçları</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>İfadeler ve sayı sistemleri</h2><p>Her soruyu önce kâğıtta çözün, sonra seçeneğe tıklayın.</p></section>
+
+<section class="s" data-h="1" data-t="Öncelik ve kalan">
+<h2>Öncelik ve kalan</h2>
+<div class="g2" style="flex:none">
+<div class="card"><p><code>5 + 3 * 4 - 12 / 4</code> = ?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">20</button><button data-k="B">14</button><button data-k="C">11</button><button data-k="D">17</button></div><div class="hid why box"><b>Cevap: B</b>Önce 3*4 = 12 ve 12/4 = 3 yapılır: 5 + 12 − 3 = 14.</div></div></div>
+<div class="card"><p><code>23 MOD 5</code> = ?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">2</button><button data-k="B">0</button><button data-k="C">3</button><button data-k="D">7</button></div><div class="hid why box"><b>Cevap: C</b>23 = 4·5 + 3.</div></div></div>
+<div class="card"><p><code>(2 + 4) * 3</code> = ?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">18</button><button data-k="B">30</button><button data-k="C">6</button><button data-k="D">12</button></div><div class="hid why box"><b>Cevap: A</b>Parantez önce: (2+4)=6, 6*3=18.</div></div></div>
+<div class="card"><p><code>TAM(9 / 2)</code> = ?</p><div class="quiz" data-ans="D"><div class="opts g2"><button data-k="A">5</button><button data-k="B">4,5</button><button data-k="C">9</button><button data-k="D">4</button></div><div class="hid why box"><b>Cevap: D</b>TAM(9/2) = TAM(4,5) = 4.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Mantıksal ifadeler">
+<h2>Mantıksal ifadeler</h2>
+<div class="g2" style="flex:none">
+<div class="card"><p>A = 12 iken <code>A &gt;= 1 VE A &lt;= 10</code></p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">DOĞRU</button><button data-k="B">YANLIŞ</button></div><div class="hid why box"><b>Cevap: B</b>A=12 için A&lt;=10 yanlış; VE’de bir yanlış yeterli.</div></div></div>
+<div class="card"><p>A = 12 iken <code>A &gt;= 1 VEYA A &lt;= 10</code></p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">DOĞRU</button><button data-k="B">YANLIŞ</button></div><div class="hid why box"><b>Cevap: A</b>A&gt;=1 doğru; VEYA’da bir doğru yeterli.</div></div></div>
+<div class="card"><p>A = 3, B = 5 iken <code>DEĞİL (A = B)</code></p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">DOĞRU</button><button data-k="B">YANLIŞ</button></div><div class="hid why box"><b>Cevap: A</b>A=B yanlış, DEĞİL onu doğru yapar.</div></div></div>
+<div class="card"><p>X = 7 iken <code>X MOD 2 = 0</code></p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">DOĞRU</button><button data-k="B">YANLIŞ</button></div><div class="hid why box"><b>Cevap: B</b>7 MOD 2 = 1, koşul yanlış.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Sayı sistemleri">
+<h2>Sayı sistemleri</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="flex:1;gap:12px">
+<p>(101101)₂ = ? (onluk)</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">26</button><button data-k="B">13</button><button data-k="C">45</button><button data-k="D">41</button></div><div class="hid why box"><b>Cevap: C</b>101101 = 32+8+4+1 = 45.</div></div>
+<p>100 sayısının ikilik karşılığı?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">1100100</button><button data-k="B">1010100</button><button data-k="C">1100010</button><button data-k="D">1001100</button></div><div class="hid why box"><b>Cevap: A</b>100 = 64+32+4.</div></div>
+<p>60 sayısının onaltılık karşılığı?</p><div class="quiz" data-ans="B"><div class="opts g4"><button data-k="A">2A</button><button data-k="B">3C</button><button data-k="C">C3</button><button data-k="D">36</button></div><div class="hid why box"><b>Cevap: B</b>60 = 3·16 + 12 → 3C.</div></div></div>
+<div style="flex:1" data-w="divtab" data-v="100"></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Algoritma okuma ve çalıştırma</h2><p>Değişken tablosu tutmadan cevap vermeyin.</p></section>
+
+<section class="s" data-h="2" data-t="Çıktıyı tahmin edin">
+<h2>Çıktıyı tahmin edin</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="flex:1;gap:10px">
+<pre class="code" data-lang="ps">1. N OKU
+2. S=0
+3. I=1
+4. EĞER I MOD 3=0 İSE S=S+I
+5. I=I+1
+6. EĞER I&lt;=N İSE 4. ADIMA GİT
+7. S YAZ
+8. SON</pre>
+<p>N = 10 için ekrana ne yazılır?</p><div class="quiz" data-ans="C"><div class="opts g4"><button data-k="A">30</button><button data-k="B">45</button><button data-k="C">18</button><button data-k="D">12</button></div><div class="hid why box"><b>Cevap: C</b>3, 6, 9 toplanır: 18.</div></div>
+<button class="rv">Çalıştırıcıyla doğrula</button><div class="hid"><div class="" data-w="alg" data-k="a8_1"></div></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Döngü kaç kez döner?">
+<h2>Döngü kaç kez döner?</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="flex:1;gap:10px">
+<pre class="code" data-lang="ps">1. A, B OKU
+2. EĞER A&gt;B İSE 5. ADIMA GİT
+3. A=A+3
+4. 2. ADIMA GİT
+5. A, B YAZ
+6. SON</pre>
+<p>A = 2, B = 12 için 3. adım kaç kez çalışır?</p><div class="quiz" data-ans="B"><div class="opts g4"><button data-k="A">3</button><button data-k="B">4</button><button data-k="C">5</button><button data-k="D">6</button></div><div class="hid why box"><b>Cevap: B</b>A: 2 → 5 → 8 → 11 → 14. 3. adım 4 kez çalışır, 14 &gt; 12 olunca durur.</div></div>
+<p>Ekrana ne yazılır?</p><div class="quiz" data-ans="D"><div class="opts g4"><button data-k="A">2 12</button><button data-k="B">11 12</button><button data-k="C">12 12</button><button data-k="D">14 12</button></div><div class="hid why box"><b>Cevap: D</b>Son değer A=14.</div></div></div>
+<div style="flex:1"><div class="fill" data-w="alg" data-k="a8_2"></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Hata bulma ve akış çizgesi</h2><p>Sınavda en çok kaybedilen puan: sayaç, sınır ve bitiş koşulu.</p></section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Faktöriyel" data-note="Bu soru notlarda yok; tekrar için eklendi.">
+<h2>Hata nerede? Faktöriyel</h2>
+<div class="fill" data-w="alg" data-k="a8_3"></div>
+</section>
+
+<section class="s" data-h="3" data-t="Hata nerede? En büyük sayı" data-note="Bu soru notlarda yok; tekrar için eklendi.">
+<h2>Hata nerede? En büyük sayı</h2>
+<div class="fill" data-w="alg" data-k="a8_4"></div>
+</section>
+
+<section class="s" data-t="Sınav ipuçları">
+<h2>Sınav ipuçları</h2>
+<div class="g3"><div class="card"><h3>Sınırlar</h3><p>Döngüyü en küçük ve en büyük girişle deneyin: 0, 1, N, negatif sayı.</p></div>
+<div class="card"><h3>Sayaçlar</h3><p>Her sayaç bir kez ve doğru yerde artırılmalı. İlk değeri döngünün dışında verilir.</p></div><div class="card"><h3>Bitiş</h3><p>Her algoritma SON ile biter; GİT hedeflerinin numarası doğru olmalı.</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 8, "title": "Örnek algoritmalar: tekrar ve sınav hazırlığı", "hours": ["İfadeler ve sayı sistemleri", "Algoritma okuma ve çalıştırma", "Hata bulma ve akış çizgesi"]};Object.assign(D,{"a8_1": {"steps": [["1", "N OKU", "N OKU"], ["2", "S=0", "S=0"], ["3", "I=1", "I=1"], ["4", "EĞER I MOD 3=0 İSE S=S+I", "EĞER I MOD 3=0 İSE S=S+I"], ["5", "I=I+1", "I=I+1"], ["6", "EĞER I<=N İSE 4. ADIMA GİT", "EĞER I<=N İSE 4. ADIMA GİT"], ["7", "S YAZ", "S YAZ"], ["8", "SON", "SON"]], "in": "10"}, "a8_2": {"steps": [["1", "A, B OKU", "A, B OKU"], ["2", "EĞER A>B İSE 5. ADIMA GİT", "EĞER A>B İSE 5. ADIMA GİT"], ["3", "A=A+3", "A=A+3"], ["4", "2. ADIMA GİT", "2. ADIMA GİT"], ["5", "A, B YAZ", "A, B YAZ"], ["6", "SON", "SON"]], "in": "2, 12"}, "a8_3": {"steps": [["1", "N OKU", "N OKU"], ["2", "F=1", "F=1"], ["3", "I=1", "I=1"], ["4", "F=F*I", "F=F*I"], ["5", "I=I+1", "I=I+1"], ["6", "EĞER I<N İSE 4. ADIMA GİT", "EĞER I<N İSE 4. ADIMA GİT"], ["7", "F YAZ", "F YAZ"], ["8", "SON", "SON"]], "in": "5", "bug": ["6"], "why": "Koşul I&lt;N olduğu için son çarpan (N) atlanır: 5 için 24 çıkar, doğrusu 120. Sınır karşılaştırması I&lt;=N olmalı.", "fix": [["1", "N OKU", "N OKU"], ["2", "F=1", "F=1"], ["3", "I=1", "I=1"], ["4", "F=F*I", "F=F*I"], ["5", "I=I+1", "I=I+1"], ["6", "EĞER I<=N İSE 4. ADIMA GİT", "EĞER I<=N İSE 4. ADIMA GİT"], ["7", "F YAZ", "F YAZ"], ["8", "SON", "SON"]], "fixmark": ["6"]}, "a8_4": {"steps": [["1", "EN=0", "EN=0"], ["2", "SAY=0", "SAY=0"], ["3", "X OKU", "X OKU"], ["4", "EĞER X>EN İSE EN=X", "EĞER X>EN İSE EN=X"], ["5", "SAY=SAY+1", "SAY=SAY+1"], ["6", "EĞER SAY<5 İSE 3. ADIMA GİT", "EĞER SAY<5 İSE 3. ADIMA GİT"], ["7", "EN YAZ", "EN YAZ"], ["8", "SON", "SON"]], "in": "-4, -9, -2, -7, -5", "bug": ["1"], "why": "EN başlangıçta 0 yapılmış. Hepsi negatif sayılar girilirse hiçbiri 0’dan büyük olmaz ve 0 yazılır. EN’e ilk okunan sayı verilmeli.", "fix": [["1", "SAY=1", "SAY=1"], ["2", "X OKU", "X OKU"], ["3", "EN=X", "EN=X"], ["4", "X OKU", "X OKU"], ["5", "EĞER X>EN İSE EN=X", "EĞER X>EN İSE EN=X"], ["6", "SAY=SAY+1", "SAY=SAY+1"], ["7", "EĞER SAY<5 İSE 4. ADIMA GİT", "EĞER SAY<5 İSE 4. ADIMA GİT"], ["8", "EN YAZ", "EN YAZ"], ["9", "SON", "SON"]], "fixmark": ["1", "2", "3"]}});
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta09.html\" title=\"Visual Studio \u00e7al\u0131\u015fma ortam\u0131\">Hafta 9</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

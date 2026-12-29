@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 1 · Temel kavramlar ve yazılım geliştirme</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 1. haftası için etkileşimli Türkçe slaytlar. Program, algoritma, akış çizgesi, programlama dili, derleyici ve yorumlayıcı tanımları, bilgisayarın birimleri, tarihçe ve yazılım geliştirme adımları sıralama ve eşleştirme etkinlikleriyle.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 1</p>
+<h1>Temel kavramlar ve yazılım geliştirme</h1>
+<p class="lead">Program yazmadan önce düşünmeyi öğreniyoruz: problem, algoritma, akış çizgesi, program ve bunları bilgisayara aktaran araçlar.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Programlama mantığı ve temel tanımlar</h3><ul class="l sm"><li>Neden önce mantık?</li><li>Program, algoritma, akış çizgesi</li><li>Derleyici ve yorumlayıcı</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Bilgisayar organizasyonu</h3><ul class="l sm"><li>Giriş, bellek, ALU, denetim, çıkış</li><li>Kısa tarihçe</li><li>Bilgisayar türleri</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Problem çözme ve yazılım geliştirme</h3><ul class="l sm"><li>Problem ve çözüm</li><li>Analizden teste adımlar</li><li>Programlama stili</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Programlama mantığı ve temel tanımlar</h2><p>Programlama bir dil öğrenmekten önce bir düşünme biçimidir.</p></section>
+
+<section class="s" data-h="1" data-t="Neden önce mantık, sonra dil?">
+<h2>Neden önce mantık, sonra dil?</h2>
+<div class="row fill" style="gap:24px">
+<div class="col" style="flex:1.2;gap:14px">
+<div class="row" style="align-items:center;gap:16px;flex:none"><span class="num">1</span><p>Programlama bir <b>süreçtir</b>: program yazılıp bitince bitmez, yaşadığı süre boyunca değişir ve bakım ister.</p></div>
+<div class="row" style="align-items:center;gap:16px;flex:none"><span class="num">2</span><p>Yazmadan önce <b>kâğıt üzerinde</b> çalışılır: problem anlaşılır, adımlar çıkarılır, sonra kod yazılır.</p></div>
+<div class="row" style="align-items:center;gap:16px;flex:none"><span class="num">3</span><p>Diller gelişir, değişir, kaybolur. <b>Programlama mantığı</b> kalıcıdır; bir dili orta düzeyde birkaç haftada öğrenebilirsiniz.</p></div>
+</div>
+<div class="col" style="flex:1;gap:14px"><div class="box"><b>Bu dersin yolu</b>İlk 8 hafta dilden bağımsız çalışıyoruz: algoritma ve akış çizgesi. 9. haftadan sonra aynı algoritmaları C# ile Windows Forms uygulamasına dönüştüreceğiz.</div>
+<div class="box"><b>Alternatif yok</b>Programlama dilinin alternatifleri vardır, programlamanın yoktur. Program yazılacaksa programlamanın kurallarına göre yazılır.</div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Temel tanımları eşleştirin" data-note="Kartlar notlardaki tanımlardan alındı. Öğrencilere önce tahmin ettirin, sonra Kontrol et ile doğrulayın.">
+<h2>Temel tanımları eşleştirin</h2>
+<div class="sort" data-cats="Program|Algoritma|Akış çizgesi|Programlama dili"><div class="pool"><span class="chip" data-c="0">Sorunu bilgisayarda çözen ürün; yazılım da denir</span><span class="chip" data-c="1">Sorunu çözen sıralı mantıksal adımların tümü</span><span class="chip" data-c="1">Doğal dille yazılabilir, fazla formal değildir</span><span class="chip" data-c="2">Algoritmanın şekillerle görsel gösterimi</span><span class="chip" data-c="2">Dörtgen, eşkenar dörtgen, oval ve oklar kullanır</span><span class="chip" data-c="3">Sıkı kuralları olan, çözümü bilgisayara anlatan kurallar dizisi</span><span class="chip" data-c="3">C#, Python, C gibi</span><span class="chip" data-c="0">Analiz, algoritma, kodlama ve testin sonunda ortaya çıkar</span></div></div><p class="sm mute">Bir karta tıklayın, sonra ait olduğu kutuya tıklayın. Bitince Kontrol et.</p>
+</section>
+
+<section class="s" data-h="1" data-t="Derleyici ve yorumlayıcı">
+<h2>Derleyici ve yorumlayıcı</h2>
+<div class="g2" style="flex:none">
+<div class="card"><h3>Derleyici</h3><ul class="l"><li>Programın tamamını makine diline çevirir</li><li>Söz dizimi (yazım) hatalarını bulur</li><li>Makine dili hali saklanır, sonra tekrar tekrar çalıştırılır</li></ul></div>
+<div class="card"><h3>Yorumlayıcı</h3><ul class="l"><li>Programı çalıştırırken satır satır çevirir</li><li>Makine dili hali saklanmaz</li><li>Her çalıştırmada çeviri yeniden yapılır</li></ul></div></div>
+<p>Hangisi doğrudur?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">Derleyici her çalıştırmada yeniden çevirir</button><button data-k="B">Yorumlayıcıda makine dili karşılığı saklanmaz</button><button data-k="C">Yorumlayıcı yazım hatası bulamaz</button><button data-k="D">Her dil için derleyici gerekmez</button></div><div class="hid why box"><b>Cevap: B</b>Yorumlayıcı her çalıştırmada her adımın makine dili karşılığını o anda üretir ve saklamaz. Derleyici ise bir kez çevirir.</div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Hata nerede? Bir algoritmada olması gerekenler" data-note="Her kartta algoritmanın hangi koşulu bozduğunu sorun. Bu kalıp ilerideki Hata nerede? slaytlarının hazırlığıdır.">
+<h2>Hata nerede? Bir algoritmada olması gerekenler</h2>
+<p>Notlara göre her algoritma üç koşulu sağlamalıdır: <b>belirleyicilik</b> (hiçbir şey şansa bağlı değil), <b>sonluluk</b> (belirli sayıda adımda biter), <b>genellik</b> (tüm ihtimalleri ele alır).</p>
+<div class="g3" style="flex:none">
+<div class="card"><h3>Algoritma 1</h3><p class="mono sm2">1. Bir zar at<br>2. Gelen sayıyı yaz<br>3. SON</p><div class="quiz" data-ans="A"><div class="opts g1"><button data-k="A">Belirleyicilik</button><button data-k="B">Sonluluk</button><button data-k="C">Genellik</button></div><div class="hid why box"><b>Cevap: A</b>Sonuç zara, yani şansa bağlıdır. Aynı girişle her çalıştırmada aynı sonuç çıkmaz.</div></div></div>
+<div class="card"><h3>Algoritma 2</h3><p class="mono sm2">1. X=1<br>2. X YAZ<br>3. X=X+1<br>4. 2. ADIMA GİT</p><div class="quiz" data-ans="B"><div class="opts g1"><button data-k="A">Belirleyicilik</button><button data-k="B">Sonluluk</button><button data-k="C">Genellik</button></div><div class="hid why box"><b>Cevap: B</b>Durma koşulu yok; algoritma hiç bitmez.</div></div></div>
+<div class="card"><h3>Algoritma 3</h3><p class="mono sm2">1. A, B OKU<br>2. C=A/B<br>3. C YAZ<br>4. SON</p><div class="quiz" data-ans="C"><div class="opts g1"><button data-k="A">Belirleyicilik</button><button data-k="B">Sonluluk</button><button data-k="C">Genellik</button></div><div class="hid why box"><b>Cevap: C</b>B=0 girilirse bölme tanımsız olur. Algoritma bu ihtimali ele almıyor.</div></div></div>
+</div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Bilgisayar organizasyonu, tarihçe ve türler</h2><p>Bilgisayarın birimleri ve kısa bir tarih yolculuğu.</p></section>
+
+<section class="s" data-h="2" data-t="Bilgisayar organizasyonu" data-note="ALU tüm aritmetik ve mantıksal işlemleri yapar. Denetim birimi komutları sırayla getirip yorumlar. Bu ikisi bilgisayarın beynidir.">
+<h2>Bilgisayar organizasyonu</h2>
+<div class="row fill" style="gap:22px">
+<div style="flex:1.1"><svg viewBox="0 0 560 360" style="width:100%;height:100%" aria-label="Bilgisayarın birimleri şeması">
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--ink)" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="20" y="140" width="120" height="70" rx="10" fill="var(--card)"/><rect x="220" y="40" width="130" height="70" rx="10" fill="var(--card)"/>
+<rect x="220" y="140" width="130" height="70" rx="10" fill="color-mix(in srgb,var(--h2) 14%,var(--paper))"/><rect x="220" y="250" width="130" height="70" rx="10" fill="color-mix(in srgb,var(--h1) 14%,var(--paper))"/>
+<rect x="420" y="140" width="120" height="70" rx="10" fill="var(--card)"/>
+<path d="M140 175H218" marker-end="url(#ar1)"/><path d="M350 175H418" marker-end="url(#ar1)"/><path d="M285 110V138" marker-end="url(#ar1)"/><path d="M285 140V112" marker-end="url(#ar1)"/>
+<path d="M285 248V212" marker-end="url(#ar1)" stroke-dasharray="5 4"/><path d="M220 285H80V212" marker-end="url(#ar1)" stroke-dasharray="5 4"/><path d="M350 285H480V212" marker-end="url(#ar1)" stroke-dasharray="5 4"/></g>
+<g fill="var(--ink)" font-family="Inter" font-size="17" font-weight="600" text-anchor="middle"><text x="80" y="181">Giriş</text><text x="285" y="81">Bellek</text><text x="285" y="171">Aritmetik-</text><text x="285" y="192">Mantık (ALU)</text><text x="285" y="291">Denetim</text><text x="480" y="181">Çıkış</text></g>
+<text x="20" y="345" font-family="Inter" font-size="13" fill="var(--mute)">Kesikli oklar: denetim birimi diğer birimleri yönetir</text></svg></div>
+<div style="flex:1"><div class="sort" data-cats="Giriş|Bellek|Çıkış"><div class="pool"><span class="chip" data-c="0">Klavye</span><span class="chip" data-c="0">Fare</span><span class="chip" data-c="0">Mikrofon</span><span class="chip" data-c="0">Kamera</span><span class="chip" data-c="1">RAM</span><span class="chip" data-c="1">Sabit disk</span><span class="chip" data-c="2">Ekran</span><span class="chip" data-c="2">Yazıcı</span></div></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Kısa tarihçe: sıraya koyun">
+<h2>Kısa tarihçe: sıraya koyun</h2>
+<div class="order"><div class="sm mute">Adımlara tıklayarak aşağıdaki kutuya doğru sırayla taşıyın.</div><div class="pool"><span class="chip" data-o="7">3. kuşak: tümleşik devreler (1965-71)</span><span class="chip" data-o="3">Babbage’in makinesi (1827)</span><span class="chip" data-o="6">2. kuşak: transistörler (1955-64)</span><span class="chip" data-o="2">Pascal’ın mekanik toplama makinesi (1642)</span><span class="chip" data-o="4">Zuse’nin ikili mekanik hesaplayıcısı (1941)</span><span class="chip" data-o="8">4. kuşak: VLSI devreler (1971-90)</span><span class="chip" data-o="1">Abaküs (M.Ö. 500)</span><span class="chip" data-o="5">1. kuşak: vakum tüpler (1945-54)</span></div><div class="dst"></div></div><div class="box"><b>Notlarda devamı</b>IBM PC ve MS-DOS (1982), Macintosh (1984), 1990’larda paralel işlemciler, yapay zekâ, İnternet ve WWW.</div>
+</section>
+
+<section class="s" data-h="2" data-t="Bilgisayar türleri">
+<h2>Bilgisayar türleri</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1"><ul class="l"><li>Süper bilgisayarlar</li><li>Mainframe tipi bilgisayarlar</li><li>İş istasyonları (workstation)</li><li>Mikro bilgisayarlar</li><li>Kişisel bilgisayarlar</li></ul>
+<div class="box"><b>Sınıflandırma ölçütü</b>Kullanım amacı, büyüklük ve kapasite.</div></div>
+<div style="flex:1"><p>Hangisi notlardaki bilgisayar tanımıyla uyumludur?</p><div class="quiz" data-ans="C"><div class="opts g1"><button data-k="A">Bilgisayar yalnızca donanımdır</button><button data-k="B">Yazılım olmadan da veri işler</button><button data-k="C">Asıl işi yazılım yapar; donanım yazılımın komutlarını yürütür</button><button data-k="D">Bilgisayar tekrarlı işlerde yavaşlar</button></div><div class="hid why box"><b>Cevap: C</b>Notlardaki tanım: bilgisayar verileri işleyip saklayan ve ileten elektronik cihazdır; ancak bu işleri asıl gerçekleştiren yazılımdır.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Problem çözme ve yazılım geliştirme adımları</h2><p>Bir fikirden çalışan programa giden yol.</p></section>
+
+<section class="s" data-h="3" data-t="Problem ve problem çözümü">
+<h2>Problem ve problem çözümü</h2>
+<div class="steps "><div class="st"><b>Problem:</b> bir işin, otomasyonun ya da hesaplamanın bilgisayarla çözülmesi fikri.</div><div class="st"><b>Anlama:</b> sorun programcı tarafından çok net anlaşılmalı; ihtiyaçlar ve istekler belirlenmeli, gerekirse görüşmeler yapılmalı.</div><div class="st"><b>Çözüm seçme:</b> bir sorunun birden fazla çözümü olabilir; bilgisayar için en uygunu seçilir.</div><div class="st"><b>Algoritma ve akış çizgesi:</b> çözüm adımlarla ve şekillerle ifade edilir.</div><div class="st"><b>Kodlama:</b> uygun bir programlama dili seçilip çözüm bilgisayara aktarılır.</div><div class="st"><b>Test:</b> program verilerle denenir; sorun çıkarsa ilgili adıma dönülür. Bu döngü defalarca tekrarlanabilir.</div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Yazılım geliştirme adımlarını sıralayın" data-note="Derleme: yazım hatalarını denetler ve obje kod üretir. Bağlama: obje kodu kütüphanelerle birleştirip makine dilinde program oluşturur. Birçok IDE bu ikisini birlikte yapar.">
+<h2>Yazılım geliştirme adımlarını sıralayın</h2>
+<div class="order"><div class="sm mute">Adımlara tıklayarak aşağıdaki kutuya doğru sırayla taşıyın.</div><div class="pool"><span class="chip" data-o="7">Derleme</span><span class="chip" data-o="6">Programın yazılması</span><span class="chip" data-o="4">Akış çizgesi</span><span class="chip" data-o="2">Tasarım</span><span class="chip" data-o="3">Algoritma</span><span class="chip" data-o="10">Test</span><span class="chip" data-o="9">Çalıştırma</span><span class="chip" data-o="8">Bağlama</span><span class="chip" data-o="1">Sistem analizi</span><span class="chip" data-o="5">Programlama dili seçimi</span></div><div class="dst"></div></div><p class="sm mute">Bir adımda sorun çıkarsa bir veya birkaç önceki adıma geri dönülür.</p>
+</section>
+
+<section class="s" data-h="3" data-t="Programlama stili">
+<h2>Programlama stili</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:12px">
+<p>“Her yiğidin yoğurt yiyişi farklıdır”: her programcının kendi stili vardır. Yine de herkesin uyması gereken kurallar var:</p>
+<ul class="l"><li>Kodlar açık ve okunur olmalı</li><li>Değişken adları amacını anlatmalı</li><li>Program içi açıklamalara (dokümantasyon) önem verilmeli</li></ul></div>
+<div class="col" style="flex:1;gap:10px"><p class="sm mute">Hangi değişken adı daha iyi?</p>
+<div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A"><code>x1</code></button><button data-k="B"><code>toplamNot</code></button><button data-k="C"><code>aaa</code></button><button data-k="D"><code>t</code></button></div><div class="hid why box"><b>Cevap: B</b>Adı okuyan kişi değişkenin ne tuttuğunu hemen anlar. Ders boyunca C# kodlarında <code>txtAdSoyad</code>, <code>lblSonuc</code> gibi adlar kullanacağız.</div></div></div></div>
+</section>
+
+<section class="s" data-h="3" data-t="Kontrol sorusu">
+<h2>Kontrol sorusu</h2>
+<p>Programdaki yazım (söz dizimi) hatalarını bulan ve obje kod üreten adım hangisidir?</p><div class="quiz" data-ans="D"><div class="opts g2"><button data-k="A">Bağlama</button><button data-k="B">Test</button><button data-k="C">Sistem analizi</button><button data-k="D">Derleme</button></div><div class="hid why box"><b>Cevap: D</b>Derleme adımı yazım hatalarını denetler ve ara kod (obje kod) üretir.</div></div>
+</section>
+
+<section class="s" data-t="Gelecek hafta">
+<h2>Gelecek hafta</h2>
+<p class="lead">Algoritma kavramını günlük hayattan bir örnekle derinleştirip ilk akış çizgelerimizi çizeceğiz.</p>
+<div class="g3"><div class="card"><h3>Okuma</h3><p>Ders notu: Algoritmalar ve akış çizgeleri</p></div><div class="card"><h3>Alıştırma</h3><p>Sabah hazırlanma işinizi 8-10 adımlık bir algoritma olarak yazın.</p></div><div class="card"><h3>Düşünün</h3><p>Yazdığınız adımların yeri değişebilir mi? Hangileri değişemez?</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 1, "title": "Temel kavramlar ve yazılım geliştirme", "hours": ["Programlama mantığı ve temel tanımlar", "Bilgisayar organizasyonu, tarihçe ve türler", "Problem çözme ve yazılım geliştirme adımları"]};Object.assign(D,{});
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta02.html\" title=\"Algoritma kavram\u0131 ve ak\u0131\u015f \u00e7izgeleri\">Hafta 2</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

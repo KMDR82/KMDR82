@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 9 · Visual Studio çalışma ortamı</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 9. haftası için etkileşimli Türkçe slaytlar. Visual Studio çalışma ortamı, paneller, menüler, Solution Explorer, Toolbox, Properties, proje ve solution dosyaları, F5 ile çalıştırma ve Build ile derleme; eşleştirme ve sıralama etkinlikleri.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 9</p>
+<h1>Visual Studio çalışma ortamı</h1>
+<p class="lead">Algoritmaları programa dönüştüreceğimiz araç: Visual Studio. Pencereler, menüler, proje dosyaları ve çalıştırma.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Çalışma ortamını tanıma</h3><ul class="l sm"><li>Pencere düzeni</li><li>Panel özellikleri</li><li>Menüler</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Proje, Solution ve dosyalar</h3><ul class="l sm"><li>Yeni proje</li><li>Dosya türleri</li><li>Main ve Program.cs</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Çalıştırma ve derleme</h3><ul class="l sm"><li>F5 ve Ctrl+F5</li><li>Debug ve Release</li><li>Build ve Clean</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Çalışma ortamını tanıma</h2><p>Visual Studio dört ana bileşenden oluşur: çalışma sayfaları, araç çubukları, menüler ve paneller.</p></section>
+
+<section class="s" data-h="1" data-t="Visual Studio penceresi" data-note="Bölgelere tıklayarak açıklamaları gösterin. Ekrandaki yerleşim kurulumdan sonra farklı olabilir; paneller taşınabilir.">
+<h2>Visual Studio penceresi</h2>
+<div class="vs" data-w="vs">
+<button type="button" class="vsr " style="grid-area:m" data-d="File, Edit, View, Project, Build, Debug, Tools, Window, Help. Menüler sabittir, özelleştirilemez.">Menüler</button>
+<button type="button" class="vsr " style="grid-area:t" data-d="Menü komutlarının görsel kısayolları. Taşınabilir, gizlenebilir; kendi araç çubuğunuzu oluşturabilirsiniz (Customize).">Araç çubukları (Toolbars)</button>
+<button type="button" class="vsr " style="grid-area:x" data-d="Forma eklenecek kontroller: Label, Button, TextBox … Kısayol: CTRL+ALT+X.">Toolbox</button>
+<button type="button" class="vsr big" style="grid-area:f" data-d="Dosyalar sekme olarak açılır; sekmeler arasında CTRL+TAB ile geçilir. Tasarım ve kod görünümü buradadır.">Form Designer / Code Editor<br><span class="sm mute">çalışma sayfaları (sekmeler)</span></button>
+<button type="button" class="vsr " style="grid-area:s" data-d="Çözüm içindeki projeler, dosyalar ve klasörler. Kalın yazılan proje başlangıç projesidir. Kısayol: CTRL+ALT+L.">Solution Explorer</button>
+<button type="button" class="vsr " style="grid-area:p" data-d="Seçili öğenin özellikleri: Text, Name, BackColor … Tasarım anında buradan değiştirilir.">Properties</button>
+<button type="button" class="vsr " style="grid-area:o" data-d="Derleme çıktısı ve hata listesi. Derleme hataları burada görünür.">Output / Error List</button>
+<div class="vsd box" style="grid-area:d"><b>Bir bölgeye tıklayın</b>Açıklaması burada görünür.</div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Panel özellikleri">
+<h2>Panel özellikleri</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:10px">
+<div class="sort" data-cats="Auto Hide|Dockable|Floating"><div class="pool"><span class="chip" data-c="0">Fare üzerindeyken görünür, çekilince gizlenir</span><span class="chip" data-c="0">Kenardaki küçük sekmeye dönüşür</span><span class="chip" data-c="1">Ortamda bir yere sabitlenebilir</span><span class="chip" data-c="1">Kenara yapışıp yer kaplar</span><span class="chip" data-c="2">Sabitlenemez ama her sayfanın üstünde durur</span><span class="chip" data-c="2">Serbestçe taşınan küçük pencere</span></div></div></div>
+<div class="col" style="width:300px;flex:none;gap:10px"><div class="box"><b>Nereden?</b>Panellerin bu özelliklerine Window menüsünden ulaşılır.</div>
+<p>Tüm açık sayfaları kapatan komut hangi menüdedir?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">Toolbars</button><button data-k="B">Window</button><button data-k="C">Tools</button><button data-k="D">Project</button></div><div class="hid why box"><b>Cevap: B</b>Window menüsü sayfa ve panellerin görünümünü yönetir; Close All Documents ve Auto Hide All da buradadır.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Menüler: komutu doğru menüye yerleştirin" data-note="Tools menüsündeki Options ile tüm ortam ayarları (yazı tipi, renk, satır numaraları) yapılır.">
+<h2>Menüler: komutu doğru menüye yerleştirin</h2>
+<div class="sort" data-cats="File|Edit|View|Build|Debug"><div class="pool"><span class="chip" data-c="0">Yeni proje oluşturmak</span><span class="chip" data-c="0">Son kullanılan dosyalar (Recent Files)</span><span class="chip" data-c="1">Find and Replace</span><span class="chip" data-c="1">Satırı yorum satırı yapmak</span><span class="chip" data-c="2">Panelleri göstermek</span><span class="chip" data-c="2">Navigate Backward</span><span class="chip" data-c="3">Projeyi derlemek</span><span class="chip" data-c="3">Clean</span><span class="chip" data-c="4">BreakPoint koymak</span><span class="chip" data-c="4">Start Debugging</span></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Hata nerede? Kısayollar">
+<h2>Hata nerede? Kısayollar</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:10px">
+<table class="t"><thead><tr><th>Kısayol</th><th>Notlardaki karşılığı</th></tr></thead><tbody>
+<tr><td class="mono">CTRL+TAB</td><td>Çalışma sayfaları arasında geçiş</td></tr><tr><td class="mono">CTRL+R</td><td>Solution Explorer panelini açar</td></tr>
+<tr><td class="mono">CTRL+ALT+L</td><td>Solution Explorer panelini açar</td></tr><tr><td class="mono">CTRL+ALT+X</td><td>Toolbox paneli</td></tr>
+<tr><td class="mono">F5</td><td>Start Debugging</td></tr><tr><td class="mono">CTRL+F5</td><td>Debugger olmadan çalıştır</td></tr><tr><td class="mono">CTRL+S</td><td>Kaydet</td></tr></tbody></table></div>
+<div style="flex:1"><p>Tabloda notlar arasında çelişen satır hangisi?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">CTRL+TAB</button><button data-k="B">CTRL+R</button><button data-k="C">CTRL+ALT+X</button><button data-k="D">CTRL+F5</button></div><div class="hid why box"><b>Cevap: B</b>Notların bir yerinde “Solution Explorer paneli CTRL+R kısayolu ile açılır”, ileride ise “CTRL+ALT+L” deniyor. Varsayılan klavye ayarında Solution Explorer CTRL+ALT+L ile açılır; CTRL+R tek başına bir komut değildir, başka kısayolların ilk tuşudur (ör. CTRL+R, CTRL+R yeniden adlandırma).</div></div></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Proje, Solution ve dosyalar</h2><p>Visual Studio her proje için bir klasör ve bir çözüm (solution) hazırlar.</p></section>
+
+<section class="s" data-h="2" data-t="Yeni bir Windows Forms projesi">
+<h2>Yeni bir Windows Forms projesi</h2>
+<div class="order"><div class="sm mute">Adımlara tıklayarak aşağıdaki kutuya doğru sırayla taşıyın.</div><div class="pool"><span class="chip" data-o="5">Form1 tasarım görünümünde açılır</span><span class="chip" data-o="2">Visual C# ve Windows Forms Application şablonunu seç</span><span class="chip" data-o="3">Name (ad) ve Location (konum) gir</span><span class="chip" data-o="1">File menüsünden New → Project</span><span class="chip" data-o="4">OK ile onayla</span></div><div class="dst"></div></div><div class="box"><b>Create directory for solution</b>İşaretli değilse solution dosyası proje klasöründe tutulur; ayrı bir klasör açılmaz.</div>
+</section>
+
+<section class="s" data-h="2" data-t="Dosya türleri">
+<h2>Dosya türleri</h2>
+<div class="sort" data-cats="Çözüm ve proje|Form dosyaları|Program ve assembly"><div class="pool"><span class="chip" data-c="0">.sln: çözüm (solution) bilgisi</span><span class="chip" data-c="0">.csproj: projedeki form ve class bilgisi</span><span class="chip" data-c="1">Form1.cs: programcının yazdığı kod</span><span class="chip" data-c="1">Form1.Designer.cs: formun görsel yapısı</span><span class="chip" data-c="1">Form1.resx: formun kaynakları</span><span class="chip" data-c="2">Program.cs: Main() metodu</span><span class="chip" data-c="2">AssemblyInfo.cs: assembly bilgisi</span></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Program.cs ve Main()" data-note="Kod Visual Studio’nun ürettiği tipik Program.cs’nin sadeleştirilmiş halidir; notlarda ekran görüntüsü olarak geçiyor.">
+<h2>Program.cs ve Main()</h2>
+<div class="row fill" style="gap:22px"><div style="flex:1.2"><pre class="code cs " data-lang="cs">static class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        Application.EnableVisualStyles();
+        Application.Run(new Form1());
+    }
+}</pre></div>
+<div class="col" style="flex:1;gap:10px"><ul class="l"><li>C# projeleri Main() metodundan çalışmaya başlar</li><li>Main() <b>static</b> olmalıdır; değer döndürmediği için <b>void</b></li><li>Application.Run başlangıç formunu açar</li></ul>
+<p>Bir Windows Forms projesi hangi dosyadan çalışmaya başlar?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">Form1.cs</button><button data-k="B">Form1.Designer.cs</button><button data-k="C">Program.cs</button><button data-k="D">.sln</button></div><div class="hid why box"><b>Cevap: C</b>Main() metodu Program.cs içindedir; proje buradan başlar.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Çalıştırma ve derleme</h2><p>Test ederken Debug, dağıtırken Release.</p></section>
+
+<section class="s" data-h="3" data-t="Çalıştırma ve derleme komutları">
+<h2>Çalıştırma ve derleme komutları</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:10px">
+<table class="t"><tbody><tr><td class="mono">F5</td><td>Start Debugging: derler, EXE’yi bin\Debug’a koyar, hata ayıklayıcıyla çalıştırır</td></tr>
+<tr><td class="mono">CTRL+F5</td><td>Hata ayıklayıcı olmadan çalıştırır</td></tr><tr><td class="mono">Build</td><td>Yalnızca derler, çalıştırmaz</td></tr><tr><td class="mono">Clean</td><td>obj\Debug ve bin\Debug’daki derleme çıktılarını siler</td></tr></tbody></table>
+<div class="box"><b>Klasörler</b>Ara dosyalar <code>obj\Debug</code>, çalışan EXE <code>bin\Debug</code>. Release sürümü <code>bin\Release</code> klasörüne gider.</div></div>
+<div class="col" style="flex:1;gap:12px"><p>Kullanıcılara verilecek EXE hangi klasörden alınmalı?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">bin\Debug</button><button data-k="B">bin\Release</button><button data-k="C">obj\Debug</button><button data-k="D">Properties</button></div><div class="hid why box"><b>Cevap: B</b>Debug modunda üretilen EXE’nin dağıtılması önerilmez; testler bitince Release sürümü hazırlanır.</div></div>
+<p>Daha önce derlenmiş projede Build yeniden verilirse?</p><div class="quiz" data-ans="A"><div class="opts g1"><button data-k="A">Yalnızca değişen kısımlar derlenir</button><button data-k="B">Proje sıfırdan derlenir</button><button data-k="C">EXE silinir</button><button data-k="D">Solution kapanır</button></div><div class="hid why box"><b>Cevap: A</b>Notlara göre daha önce derlenen proje Build ile yeniden derlenince yalnızca değişen kısımlar derlenir.</div></div></div></div>
+</section>
+
+<section class="s" data-t="Haftanın özeti">
+<h2>Haftanın özeti</h2>
+<div class="g3"><div class="card"><h3>Ortam</h3><p>Toolbox’tan kontrol al, Properties’ten özelliğini ayarla, Solution Explorer’dan dosyaları yönet.</p></div>
+<div class="card"><h3>Proje</h3><p>.sln çözüm, .csproj proje, Form1.cs kod, Designer.cs görsel yapı, Program.cs Main().</p></div><div class="card"><h3>Çalıştırma</h3><p>F5 test için; dağıtım için Release sürümü.</p></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 9, "title": "Visual Studio çalışma ortamı", "hours": ["Çalışma ortamını tanıma", "Proje, Solution ve dosyalar", "Çalıştırma ve derleme"]};Object.assign(D,{});
+
+W.vs=(el)=>{const d=A.$('.vsd',el);A.$$('.vsr',el).forEach(b=>b.onclick=()=>{A.$$('.vsr',el).forEach(x=>x.classList.toggle('on',x===b));d.innerHTML='<b>'+b.innerHTML.replace(/<br>.*$/,'')+'</b>'+b.dataset.d})};
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta10.html\" title=\"C# ile Windows Forms programlama\">Hafta 10</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

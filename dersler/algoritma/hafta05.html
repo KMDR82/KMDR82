@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 5 · Akış çizgeli algoritma örnekleri II</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 5. haftası için etkileşimli Türkçe slaytlar. Üç sayının ortancasını bulma, bölme işlemini çıkarma ile, çarpmayı toplama ile yapan algoritmalar adım adım çalıştırılır; eşit değerler, sıfıra bölme ve numaralama hataları Hata nerede? sorusu olarak sorulur.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 5</p>
+<h1>Akış çizgeli algoritma örnekleri II</h1>
+<p class="lead">Karar kutularıyla sıralama yapmak, bölmeyi çıkarmayla, çarpmayı toplamayla gerçekleştirmek.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Üç sayının ortancası</h3><ul class="l sm"><li>Soru 4</li><li>VE ile birleşik koşul</li><li>Eşit değerler</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Çıkarma ile bölme</h3><ul class="l sm"><li>Soru 5</li><li>Hata nerede?</li><li>B=0 olursa</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Toplama ile çarpma</h3><ul class="l sm"><li>Soru 6</li><li>Akış çizgesi</li><li>Negatif çarpan</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Üç sayının ortancası</h2><p>Üç sayıdan büyüklük olarak ortada olanı bulan algoritma.</p></section>
+
+<section class="s" data-h="1" data-t="Soru 4: ortanca sayı">
+<h2>Soru 4: ortanca sayı</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a5_1"></div>
+<div class="col" style="width:290px;flex:none;gap:10px"><div class="box"><b>Altı sıralama</b>Üç farklı sayı 3! = 6 farklı sırada gelebilir; her EĞER adımı bir sıralamayı yakalar.</div>
+<p>Hangi girişte ekrana hiçbir şey yazılmaz?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">9, 5, 7</button><button data-k="B">1, 2, 3</button><button data-k="C">5, 5, 7</button><button data-k="D">8, 3, 4</button></div><div class="hid why box"><b>Cevap: C</b>A=B olduğunda koşulların hiçbiri doğru olmaz, çünkü hepsi kesin büyüklük (&gt;) ister. Ekrana hiçbir şey yazılmaz. Girişi 5, 5, 7 yapıp deneyin.</div></div></div></div>
+</section>
+
+<section class="s" data-h="1" data-t="Eşit değerleri de kapsayan bir çözüm">
+<h2>Eşit değerleri de kapsayan bir çözüm</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a5_2"></div>
+<div class="col" style="width:290px;flex:none;gap:10px"><p class="sm2">&gt; yerine &gt;= kullanıp sonucu bir değişkende toplayınca eşit değerler de çözülür. Birden fazla koşul doğru olsa bile ORTA aynı değeri alır, ekrana tek satır yazılır.</p>
+<div class="box"><b>Algoritmanın genelliği</b>Bu, 1. haftadaki “tüm ihtimalleri ele alma” koşuludur. Test ederken eşit değerleri mutlaka deneyin.</div></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Çıkarma ile bölme</h2><p>Bölüneni, bölenden küçük kalıncaya kadar azaltın; kaç kez çıkardığınız bölümdür, kalan da kalandır.</p></section>
+
+<section class="s" data-h="2" data-t="Hata nerede? Soru 5: bölüm ve kalan" data-note="17, 5 için doğru çıktı: 3 2. Önce hatalı hali çalıştırın, sonra düzeltilmiş hali.">
+<h2>Hata nerede? Soru 5: bölüm ve kalan</h2>
+<div class="fill" data-w="alg" data-k="a5_3"></div>
+</section>
+
+<section class="s" data-h="2" data-t="Soru 5: akış çizgesi">
+<h2>Soru 5: akış çizgesi</h2>
+<div class="row fill" style="gap:16px"><div class="fill" style="flex:1.6"><div class="fill" data-w="flow" data-k="f5_4"></div></div>
+<div class="col" style="width:260px;flex:none;gap:10px"><p>Bölen 0 girilirse ne olur?</p><div class="quiz" data-ans="D"><div class="opts g1"><button data-k="A">0 0</button><button data-k="B">Sıfıra bölme hatası</button><button data-k="C">Bölüm 17, kalan 0</button><button data-k="D">Sonsuz döngü</button></div><div class="hid why box"><b>Cevap: D</b>Bölen 0 ise Bolunen hiç azalmaz, Bolunen&lt;Bolen hiç doğru olmaz. Bölme işlemi kullanılmadığı için hata da çıkmaz: döngü sonsuza kadar sürer. Girişi 17, 0 yapıp deneyin.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Toplama ile çarpma</h2><p>A·B, A’nın B kez kendisiyle toplanmasıdır.</p></section>
+
+<section class="s" data-h="3" data-t="Hata nerede? Soru 6: bu kez siz bulun">
+<h2>Hata nerede? Soru 6: bu kez siz bulun</h2>
+<div class="fill" data-w="alg" data-k="a5_5"></div>
+</section>
+
+<section class="s" data-h="3" data-t="Soru 6: akış çizgesi ve negatif çarpan">
+<h2>Soru 6: akış çizgesi ve negatif çarpan</h2>
+<div class="row fill" style="gap:16px"><div class="fill" style="flex:1.5"><div class="fill" data-w="flow" data-k="f5_6"></div></div>
+<div class="col" style="width:270px;flex:none;gap:10px"><p>A=6, B=-3 girilirse sonuç ne olur?</p><div class="quiz" data-ans="A"><div class="opts g2"><button data-k="A">0</button><button data-k="B">-18</button><button data-k="C">18</button><button data-k="D">Sonsuz döngü</button></div><div class="hid why box"><b>Cevap: A</b>SAY=0 başta B=-3’ten büyük olduğu için döngüye hiç girilmez: sonuç 0. Doğrusu -18. Girişi 6, -3 yapıp deneyin.</div></div>
+<div class="box"><b>Düzeltme fikri</b>B negatifse önce A ve B’nin işaretlerini değiştirin: A=-A, B=-B. Sonuç değişmez, döngü çalışır.</div></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 5, "title": "Akış çizgeli algoritma örnekleri II", "hours": ["Üç sayının ortancası", "Çıkarma ile bölme", "Toplama ile çarpma"]};Object.assign(D,{"a5_1": {"steps": [["24", "A,B,C OKU", "A,B,C OKU"], ["25", "EĞER A>B VE B>C İSE B YAZ", "EĞER A>B VE B>C İSE B YAZ"], ["26", "EĞER C>B VE B>A İSE B YAZ", "EĞER C>B VE B>A İSE B YAZ"], ["27", "EĞER B>A VE A>C İSE A YAZ", "EĞER B>A VE A>C İSE A YAZ"], ["28", "EĞER C>A VE A>B İSE A YAZ", "EĞER C>A VE A>B İSE A YAZ"], ["29", "EĞER A>C VE C>B İSE C YAZ", "EĞER A>C VE C>B İSE C YAZ"], ["30", "EĞER B>C VE C>A İSE C YAZ", "EĞER B>C VE C>A İSE C YAZ"], ["31", "SON", "SON"]], "in": "5, 9, 7"}, "a5_2": {"steps": [["1", "A,B,C OKU", "A,B,C OKU"], ["2", "EĞER (A>=B VE B>=C) VEYA (C>=B VE B>=A) İSE ORTA=B", "EĞER (A>=B VE B>=C) VEYA (C>=B VE B>=A) İSE ORTA=B"], ["3", "EĞER (B>=A VE A>=C) VEYA (C>=A VE A>=B) İSE ORTA=A", "EĞER (B>=A VE A>=C) VEYA (C>=A VE A>=B) İSE ORTA=A"], ["4", "EĞER (A>=C VE C>=B) VEYA (B>=C VE C>=A) İSE ORTA=C", "EĞER (A>=C VE C>=B) VEYA (B>=C VE C>=A) İSE ORTA=C"], ["5", "ORTA YAZ", "ORTA YAZ"], ["6", "SON", "SON"]], "in": "5, 5, 7"}, "a5_3": {"steps": [["32", "A,B OKU", "A,B OKU"], ["33", "BOLUM=0", "BOLUM=0"], ["34", "KALAN=0", "KALAN=0"], ["35", "EĞER A<B İSE KALAN=A, 8. ADIMA GİT", "EĞER A<B İSE KALAN=A, 8. ADIMA GİT"], ["36", "A=A-B", "A=A-B"], ["37", "BOLUM=BOLUM+1", "BOLUM=BOLUM+1"], ["38", "4. ADIMA GİT", "4. ADIMA GİT"], ["39", "BOLUM, KALAN YAZ", "BOLUM, KALAN YAZ"]], "in": "17, 5", "bug": ["35", "38"], "why": "<b>35. adım<\/b> “8. ADIMA GİT” ile sonuç yazma adımını (soru içinde 8), <b>38. adım<\/b> “4. ADIMA GİT” ile karşılaştırmayı (soru içinde 4) kastediyor. Sürekli numaralama yüzünden ikisi de yanlış yere gidiyor. Ayrıca algoritmanın SON adımı yok.", "fix": [["1", "A,B OKU", "A,B OKU"], ["2", "BOLUM=0", "BOLUM=0"], ["3", "KALAN=0", "KALAN=0"], ["4", "EĞER A<B İSE KALAN=A, 8. ADIMA GİT", "EĞER A<B İSE KALAN=A, 8. ADIMA GİT"], ["5", "A=A-B", "A=A-B"], ["6", "BOLUM=BOLUM+1", "BOLUM=BOLUM+1"], ["7", "4. ADIMA GİT", "4. ADIMA GİT"], ["8", "BOLUM, KALAN YAZ", "BOLUM, KALAN YAZ"], ["9", "SON", "SON"]], "fixmark": ["4", "7", "9"]}, "f5_4": {"nodes": [{"id": "a", "ty": "start", "t": "BAŞLA", "x": 0, "y": 0}, {"id": "b", "ty": "proc", "t": "Bolum = 0 , Kalan = 0", "x": 0, "y": 1, "r": "BOLUM=0;KALAN=0"}, {"id": "c", "ty": "io", "t": "Bolunen , Bolen", "x": 0, "y": 2, "r": "BOLUNEN, BOLEN OKU"}, {"id": "d", "ty": "dec", "t": "Bolunen < Bolen", "x": 0, "y": 3, "r": "BOLUNEN<BOLEN"}, {"id": "e", "ty": "proc", "t": "Kalan = Bolunen", "x": 1, "y": 3, "r": "KALAN=BOLUNEN"}, {"id": "f", "ty": "disp", "t": "\"Kalan=\" , Kalan", "x": 1, "y": 4, "r": "\"Kalan=\", KALAN YAZ"}, {"id": "g", "ty": "disp", "t": "\"Bölüm=\" , Bolum", "x": 1, "y": 5, "r": "\"Bölüm=\", BOLUM YAZ"}, {"id": "h", "ty": "end", "t": "DUR", "x": 1, "y": 6}, {"id": "i", "ty": "proc", "t": "Bolunen = Bolunen - Bolen", "x": 0, "y": 4, "r": "BOLUNEN=BOLUNEN-BOLEN"}, {"id": "j", "ty": "proc", "t": "Bolum = Bolum + 1", "x": 0, "y": 5, "r": "BOLUM=BOLUM+1"}], "edges": [{"f": "a", "t": "b"}, {"f": "b", "t": "c"}, {"f": "c", "t": "d"}, {"f": "d", "t": "e", "l": "Evet", "fp": "r", "tp": "l"}, {"f": "e", "t": "f"}, {"f": "f", "t": "g"}, {"f": "g", "t": "h"}, {"f": "d", "t": "i", "l": "Hayır"}, {"f": "i", "t": "j"}, {"f": "j", "t": "d", "fp": "l", "tp": "l", "v": [[-0.62, 5], [-0.62, 3]]}], "in": "17, 5", "lim": 300}, "a5_5": {"steps": [["40", "A,B OKU", "A,B OKU"], ["41", "SAY=0", "SAY=0"], ["42", "TOPLA=0", "TOPLA=0"], ["43", "EĞER SAY>=B İSE 8. ADIMA GİT", "EĞER SAY>=B İSE 8. ADIMA GİT"], ["44", "TOPLA=TOPLA+A", "TOPLA=TOPLA+A"], ["45", "SAY=SAY+1", "SAY=SAY+1"], ["46", "4. ADIMA GİT", "4. ADIMA GİT"], ["47", "TOPLA YAZ", "TOPLA YAZ"]], "in": "6, 4", "bug": ["43", "46"], "why": "Soru 5 ile aynı sorun: 43 ve 46. adımlardaki GİT hedefleri soru içi numaralar (8 ve 4). Ayrıca SON adımı yok.", "fix": [["1", "A,B OKU", "A,B OKU"], ["2", "SAY=0", "SAY=0"], ["3", "TOPLA=0", "TOPLA=0"], ["4", "EĞER SAY>=B İSE 8. ADIMA GİT", "EĞER SAY>=B İSE 8. ADIMA GİT"], ["5", "TOPLA=TOPLA+A", "TOPLA=TOPLA+A"], ["6", "SAY=SAY+1", "SAY=SAY+1"], ["7", "4. ADIMA GİT", "4. ADIMA GİT"], ["8", "TOPLA YAZ", "TOPLA YAZ"], ["9", "SON", "SON"]], "fixmark": ["4", "7", "9"]}, "f5_6": {"nodes": [{"id": "a", "ty": "start", "t": "BAŞLA", "x": 0, "y": 0}, {"id": "b", "ty": "io", "t": "A , B", "x": 0, "y": 1, "r": "A, B OKU"}, {"id": "c", "ty": "proc", "t": "Say = 0 , Topla = 0", "x": 0, "y": 2, "r": "SAY=0;TOPLA=0"}, {"id": "d", "ty": "dec", "t": "Say >= B", "x": 0, "y": 3, "r": "SAY>=B"}, {"id": "e", "ty": "disp", "t": "\"Sonuç=\" , Topla", "x": 1, "y": 3, "r": "\"Sonuç=\", TOPLA YAZ"}, {"id": "f", "ty": "end", "t": "DUR", "x": 1, "y": 4}, {"id": "g", "ty": "proc", "t": "Topla = Topla + A", "x": 0, "y": 4, "r": "TOPLA=TOPLA+A"}, {"id": "h", "ty": "proc", "t": "Say = Say + 1", "x": 0, "y": 5, "r": "SAY=SAY+1"}], "edges": [{"f": "a", "t": "b"}, {"f": "b", "t": "c"}, {"f": "c", "t": "d"}, {"f": "d", "t": "e", "l": "Evet", "fp": "r", "tp": "l"}, {"f": "e", "t": "f"}, {"f": "d", "t": "g", "l": "Hayır"}, {"f": "g", "t": "h"}, {"f": "h", "t": "d", "fp": "l", "tp": "l", "v": [[-0.62, 5], [-0.62, 3]]}], "in": "6, 4"}});
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta06.html\" title=\"Algoritma \u00f6rnekleri: ortalama, tek-\u00e7ift, seriler\">Hafta 6</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>

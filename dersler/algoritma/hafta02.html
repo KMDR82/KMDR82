@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritma ve Programlamaya Giriş · Hafta 2 · Algoritma kavramı ve akış çizgeleri</title>
+<meta name="claude:search" content="Algoritma ve Programlamaya Giriş dersinin 2. haftası için etkileşimli Türkçe slaytlar. Pasta algoritması, iki sayıyı toplama, 1’den N’e toplam algoritması adım adım çalıştırılır; akış çizgesi şekilleri ve çalışan akış çizgeleri. Hatalı adımlar Hata nerede? sorusu olarak sorulur.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ders.css">
+</head><body>
+<div id="app"><div id="stage"><div id="deck">
+<section class="s cover" data-t="Kapak" data-note="Kapaktaki akış çizgesi 1’den N’e kadar toplamı hesaplar; parlayan kutu o anda çalışan adımdır.">
+<div class="hero" data-w="hero" data-k="hero"></div>
+<p class="code">Algoritma ve Programlamaya Giriş · Hafta 2</p>
+<h1>Algoritma kavramı ve akış çizgeleri</h1>
+<p class="lead">Bir pasta tarifinden bilgisayarın anlayacağı adımlara, oradan da herkesin aynı biçimde okuduğu şekillere.</p>
+<p class="who">Dr. Öğr. Üyesi Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi · Gönen MYO</p>
+</section>
+
+<section class="s" data-t="Bugünün planı">
+<h2>Bugünün planı: üç ders saati</h2>
+<div class="plan fill"><div class="card" data-go="1" style="--hc:var(--h1)"><span class="k">1</span><h3>Günlük hayattan bir algoritma</h3><ul class="l sm"><li>Pasta algoritması</li><li>Algoritmanın özellikleri</li><li>Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="2" style="--hc:var(--h2)"><span class="k">2</span><h3>Bilgisayar sorunları için algoritma</h3><ul class="l sm"><li>İki sayıyı toplama</li><li>Büyükten küçüğü çıkarma</li><li>1’den N’e toplam</li></ul><span class="mins mt">≈ 45 dk</span></div><div class="card" data-go="3" style="--hc:var(--h3)"><span class="k">3</span><h3>Akış çizgeleri</h3><ul class="l sm"><li>Standart şekiller</li><li>Çalışan akış çizgesi</li><li>Fibonacci: Hata nerede?</li></ul><span class="mins mt">≈ 45 dk</span></div></div>
+</section>
+
+<section class="s div" data-h="1" data-t="1. saat"><div class="big">1</div><h2>Günlük hayattan bir algoritma</h2><p>Her işimizi farkında olmadan algoritmik olarak yaparız.</p></section>
+
+<section class="s" data-h="1" data-t="Hata nerede? Pasta algoritması" data-note="Öğrenciler önce kendileri arasın. Doğru cevap 13 ya da 17. adım: fırını açan adım eksik. Düzeltilmiş halde değişen adımlar yeşil.">
+<h2>Hata nerede? Pasta algoritması</h2>
+<div class="fill" data-w="alg" data-k="a2_1"></div>
+</section>
+
+<section class="s" data-h="1" data-t="Algoritmanın özellikleri">
+<h2>Algoritmanın özellikleri</h2>
+<div class="row fill" style="gap:24px"><div class="col" style="flex:1;gap:12px">
+<ul class="l"><li>Her adım belirleyici olmalı; hiçbir şey şansa bağlı olmamalı</li><li>Belirli sayıda adım sonunda sonlanmalı</li><li>Karşılaşılabilecek tüm ihtimalleri ele alacak kadar genel olmalı</li><li>Genel işleyişi etkileyen belirsizlik olmamalı</li><li>Bazı adımların yeri değişebilir, birçoğunun değişemez</li></ul></div>
+<div style="flex:1"><p>Pasta algoritmasında hangi iki adımın yeri sonucu değiştirmeden değişebilir?</p><div class="quiz" data-ans="A"><div class="opts g1"><button data-k="A">9 ve 10. adımlar</button><button data-k="B">2 ve 3. adımlar</button><button data-k="C">13 ve 16. adımlar</button><button data-k="D">7 ve 8. adımlar</button></div><div class="hid why box"><b>Cevap: A</b>Un ile vanilyanın hangisinin önce konduğu sonucu değiştirmez. <b>Dikkat:</b> notlarda 2-3. adımların da yer değiştirebileceği yazıyor; ama 3. adım “şekeri yağın <i>üzerine</i> koy” dediği için 2. adımdan önce yapılamaz. Bu bir çelişkidir: ya 3. adım “şekeri kaba koy” diye yazılmalı ya da 2-3 örneği çıkarılmalı.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="2" data-t="2. saat"><div class="big">2</div><h2>Bilgisayar sorunları için algoritma</h2><p>Önce belirsizlikleri gider, sonra adımları yaz.</p></section>
+
+<section class="s" data-h="2" data-t="İki sayıyı toplama" data-note="Adım düğmesiyle her satırı çalıştırın. Değişken tablosunda yeni değer alan satır renklenir.">
+<h2>İki sayıyı toplama</h2>
+<div class="row fill" style="gap:18px"><div class="col" style="width:300px;flex:none;gap:10px">
+<p class="sm2">Sayılar nereden gelecek: klavye mi, dosya mı? Böyle belirsizlikler önce sorun sahibine sorulur (sistem analizi).</p>
+<div class="box"><b>Okuma kuralı</b>Notlarda “A sayısını oku” gibi doğal dil kullanılıyor. Çalıştırırken bunu <code>A OKU</code> biçiminde yazıyoruz.</div></div>
+<div class="fill" data-w="alg" data-k="a2_2"></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Büyükten küçüğü çıkarma">
+<h2>Büyükten küçüğü çıkarma</h2>
+<div class="row fill" style="gap:18px"><div class="fill" data-w="alg" data-k="a2_3"></div>
+<div class="col" style="width:300px;flex:none;gap:10px"><div class="box warn"><b>Dikkat: harfler</b>Notlarda adımlar A-F harfleriyle, değişkenler de A ve B ile adlandırılmış. “A adımı” ile “A değişkeni” karışabilir. Adımları rakamla numaralamak daha güvenli.</div>
+<p>Hangi durumu ayrıca test etmeliyiz?</p><div class="quiz" data-ans="B"><div class="opts g3"><button data-k="A">A>B</button><button data-k="B">A=B</button><button data-k="C">A<B</button></div><div class="hid why box"><b>Cevap: B</b>A=B ise SONUC=B-A=0 olur, yine doğru. Bu durum ayrıca denenmeli.</div></div></div></div>
+</section>
+
+<section class="s" data-h="2" data-t="Hata nerede? 1’den N’e kadar toplam" data-note="Önce hatasız gibi görünür: N=5 için 15 çıkar. Liste sonunda SON olmadığı uyarısı gelir. Sonra giriş kutusuna 0 yazıp Baştan deyin: 1 çıkar.">
+<h2>Hata nerede? 1’den N’e kadar toplam</h2>
+<div class="row" style="gap:14px;flex:none;align-items:center"><p class="sm2" style="flex:1">Algoritmanın üç bölümü: <b>giriş ve ilk işlemler</b> (2-4), <b>döngü</b> (5-7), <b>sonuç</b> (8). Önce N=5 ile çalıştırın, sonra N=0 deneyin.</p></div>
+<div class="fill" data-w="alg" data-k="a2_4"></div>
+</section>
+
+<section class="s" data-h="2" data-t="Tahmin edin, sonra çalıştırın">
+<h2>Tahmin edin, sonra çalıştırın</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1"><p>Düzeltilmiş toplam algoritmasına N=4 girilirse ekrana ne yazılır?</p><div class="quiz" data-ans="C"><div class="opts g2"><button data-k="A">4</button><button data-k="B">6</button><button data-k="C">10</button><button data-k="D">15</button></div><div class="hid why box"><b>Cevap: C</b>1+2+3+4=10. Döngü X=1,2,3,4 için çalışır; X=5 olunca 7. adımdaki koşul yanlış olur.</div></div></div>
+<div style="flex:1"><p>Aynı girişte 5. adımdaki koşul kaç kez kontrol edilir?</p><div class="quiz" data-ans="B"><div class="opts g2"><button data-k="A">4 kez</button><button data-k="B">5 kez</button><button data-k="C">6 kez</button><button data-k="D">1 kez</button></div><div class="hid why box"><b>Cevap: B</b>Koşul X=1,2,3,4 için doğru, X=5 için yanlış: toplam 5 kez kontrol edilir.</div></div></div></div>
+</section>
+
+<section class="s div" data-h="3" data-t="3. saat"><div class="big">3</div><h2>Akış çizgeleri</h2><p>Doğal dil farklı yorumlanabilir; standart şekiller herkes için aynı anlamı taşır.</p></section>
+
+<section class="s" data-h="3" data-t="Akış çizgesi şekilleri" data-note="Notlardaki “OKU mamı YAZ mı” ifadesi “OKU mu YAZ mı” olmalı (yazım).">
+<h2>Akış çizgesi şekilleri</h2>
+<div class="symg">
+<div class="card"><div class="sym"><svg viewBox="0 0 120 62"><rect class="sh" x="8" y="12" width="104" height="38" rx="19"/></svg></div><b class="sm2">Başla / Bitir</b><span class="sm mute">Başlangıç tek çıkışlı, bitiş tek girişli</span></div>
+<div class="card"><div class="sym"><svg viewBox="0 0 120 62"><rect class="sh" x="8" y="12" width="104" height="38"/></svg></div><b class="sm2">İşlem</b><span class="sm mute">Aritmetik işlem, değer aktarma</span></div>
+<div class="card"><div class="sym"><svg viewBox="0 0 120 62"><polygon class="sh" points="60,4 116,31 60,58 4,31"/></svg></div><b class="sm2">Karar</b><span class="sm mute">Tek giriş, Evet ve Hayır çıkışı</span></div>
+<div class="card"><div class="sym"><svg viewBox="0 0 120 62"><polygon class="sh" points="22,12 112,12 98,50 8,50"/></svg></div><b class="sm2">Giriş / Çıkış</b><span class="sm mute">Okunacak ya da yazılacak değişken</span></div>
+<div class="card"><div class="sym"><svg viewBox="0 0 120 62"><path class="sh" d="M6 31 L26 10 L92 10 Q118 31 92 52 L26 52 Z"/></svg></div><b class="sm2">Ekrana yaz</b><span class="sm mute">Ekranda gösterilecek bilgi</span></div>
+<div class="card"><div class="sym"><svg viewBox="0 0 120 62"><path class="sh" d="M8 10 H112 V44 Q86 34 60 44 T8 46 Z"/></svg></div><b class="sm2">Yazıcıya yaz</b><span class="sm mute">Kâğıda çıktı</span></div>
+<div class="card"><div class="sym"><svg viewBox="0 0 120 62"><rect class="sh" x="8" y="12" width="104" height="38"/><path class="sh" d="M20 12V50M100 12V50"/></svg></div><b class="sm2">Alt program</b><span class="sm mute">Başka yerde tanımlı blok</span></div>
+<div class="card"><div class="sym"><svg viewBox="0 0 120 62"><polygon class="sh" points="24,10 96,10 114,31 96,52 24,52 6,31"/></svg></div><b class="sm2">Döngü</b><span class="sm mute">Koşul ya da başlangıç, adım, bitiş</span></div>
+</div>
+<p class="sm mute">Bağlantı noktası küçük bir dairedir: çizge birden fazla alana yayılırsa parçaları birleştirir.</p>
+</section>
+
+<section class="s" data-h="3" data-t="Toplam algoritmasının akış çizgesi" data-note="Notlardaki toplam algoritmasının akış çizgesi. Evet oku döngüyü kurar. Adım düğmesi parlayan kutuyu ilerletir.">
+<h2>Toplam algoritmasının akış çizgesi</h2>
+<div class="fill" data-w="flow" data-k="f2_5"></div>
+</section>
+
+<section class="s" data-h="3" data-t="Hata nerede? 100’e kadar Fibonacci" data-note="Notlardaki çizge: “100’e kadar sayılardan Fibonacci dizisinin elemanlarını listeleyen akış çizgesi”. Önce Oynat ile çalıştırın: ekrana hep 2 yazılır. Öğrenci hatalı oku bulsun. Notta “fibonecci” yazımı da “Fibonacci” olmalı.">
+<h2>Hata nerede? 100’e kadar Fibonacci</h2>
+<div class="fill" data-w="flow" data-k="f2_6"></div>
+</section>
+
+<section class="s" data-h="3" data-t="Kontrol sorusu">
+<h2>Kontrol sorusu</h2>
+<div class="row fill" style="gap:24px"><div style="flex:1"><p>Tek girişli ve iki çıkışlı şekil hangisidir?</p><div class="quiz" data-ans="C"><div class="opts g1"><button data-k="A">İşlem kutusu</button><button data-k="B">Giriş/çıkış kutusu</button><button data-k="C">Karar kutusu</button><button data-k="D">Bağlantı noktası</button></div><div class="hid why box"><b>Cevap: C</b>Karar kutusu tek girişli, çift çıkışlıdır: koşul doğruysa Evet, yanlışsa Hayır yoluna gidilir.</div></div></div>
+<div style="flex:1"><p>Düzeltilmiş Fibonacci çizgesi ekrana ne yazar?</p><div class="quiz" data-ans="B"><div class="opts g1"><button data-k="A">1 1 2 3 5 8 13 21 34 55 89</button><button data-k="B">1 1 2 3 5 8 13 21 34 55 89 144</button><button data-k="C">2 3 5 8 13 21 34 55 89</button><button data-k="D">1 2 3 5 8 13 21 34 55 89</button></div><div class="hid why box"><b>Cevap: B</b>C>100 kontrolü C yazılmadan önce yapıldığı için 144 yazılmaz.</div></div></div></div>
+</section>
+</div></div></div>
+<nav id="bar" aria-label="Slayt gezintisi"></nav><div id="notes" aria-live="polite"></div><div id="ov"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ders.js"></script>
+<script>window.WEEK={"n": 2, "title": "Algoritma kavramı ve akış çizgeleri", "hours": ["Günlük hayattan bir algoritma", "Bilgisayar sorunları için algoritma", "Akış çizgeleri"]};Object.assign(D,{"a2_1": {"steps": [["1", "Pastanın yapımı için gerekli malzemeleri hazırla", "Pastanın yapımı için gerekli malzemeleri hazırla"], ["2", "Yağı bir kaba koy", "Yağı bir kaba koy"], ["3", "Şekeri aynı kaba yağın üzerine koy", "Şekeri aynı kaba yağın üzerine koy"], ["4", "Yağ ve şekeri çırp", "Yağ ve şekeri çırp"], ["5", "Karışımın üzerine yumurtayı kır", "Karışımın üzerine yumurtayı kır"], ["6", "Tekrar çırp", "Tekrar çırp"], ["7", "Kıvama geldi mi diye kontrol et", "Kıvama geldi mi diye kontrol et"], ["8a", "Kıvamlı ise 9. adıma devam et", "Kıvamlı ise 9. adıma devam et"], ["8b", "Değilse 6. adıma dön", "Değilse 6. adıma dön"], ["9", "Karışıma un koy", "Karışıma un koy"], ["10", "Karışıma vanilya, kabartma tozu vb. koy", "Karışıma vanilya, kabartma tozu vb. koy"], ["11", "Karışımı kıvama gelinceye kadar çırp", "Karışımı kıvama gelinceye kadar çırp"], ["12", "Pastayı kek kalıbına koy", "Pastayı kek kalıbına koy"], ["13", "Yeteri kadar ısınan fırına pastayı koy", "Yeteri kadar ısınan fırına pastayı koy"], ["14", "Pişimi diye kontrol et", "Pişimi diye kontrol et"], ["15a", "Pişmiş ise 16. adıma devam et", "Pişmiş ise 16. adıma devam et"], ["15b", "Değilse 14. adıma dön", "Değilse 14. adıma dön"], ["16", "Keki fırından çıkart", "Keki fırından çıkart"], ["17", "Fırını kapat", "Fırını kapat"], ["18", "Kekin soğumasını bekle", "Kekin soğumasını bekle"], ["19", "Keki servis edebilirsin", "Keki servis edebilirsin"]], "bug": ["13", "17"], "why": "<b>Fırın hiç açılmıyor.<\/b> 13. adım “yeteri kadar ısınan fırın” diyor, 17. adım fırını kapatıyor; ama fırını açan bir adım yok. Ayrıca “yeteri kadar” belirsizdir: kaç derece, ne zamandan beri açık? Notlar da bu belirsizliğe dikkat çekiyor.<br><b>Diğer küçük sorunlar:<\/b> 14. adımda “Pişimi” yerine “Pişti mi” olmalı; 15b’de beklemeden tekrar kontrol etmek anlamsız bir döngüdür. Düzeltilmiş hali için düğmeye basın.", "fix": [["1", "Malzemeleri hazırla", "Malzemeleri hazırla"], ["1b", "Fırını 180 dereceye ayarlayıp aç", "Fırını 180 dereceye ayarlayıp aç"], ["2", "Yağı bir kaba koy", "Yağı bir kaba koy"], ["3", "Şekeri aynı kaba yağın üzerine koy", "Şekeri aynı kaba yağın üzerine koy"], ["4", "Yağ ve şekeri çırp", "Yağ ve şekeri çırp"], ["5", "Karışımın üzerine yumurtayı kır", "Karışımın üzerine yumurtayı kır"], ["6", "Tekrar çırp", "Tekrar çırp"], ["7", "Kıvama geldi mi diye kontrol et", "Kıvama geldi mi diye kontrol et"], ["8a", "Kıvamlı ise 9. adıma devam et", "Kıvamlı ise 9. adıma devam et"], ["8b", "Değilse 6. adıma dön", "Değilse 6. adıma dön"], ["9", "Karışıma un koy", "Karışıma un koy"], ["10", "Karışıma vanilya, kabartma tozu vb. koy", "Karışıma vanilya, kabartma tozu vb. koy"], ["11", "Karışımı kıvama gelinceye kadar çırp", "Karışımı kıvama gelinceye kadar çırp"], ["12", "Pastayı kek kalıbına koy", "Pastayı kek kalıbına koy"], ["13", "Fırın 180 dereceye ulaşınca pastayı fırına koy", "Fırın 180 dereceye ulaşınca pastayı fırına koy"], ["14", "Pişti mi diye kontrol et", "Pişti mi diye kontrol et"], ["15a", "Pişmiş ise 16. adıma devam et", "Pişmiş ise 16. adıma devam et"], ["15b", "Değilse 5 dakika bekle, 14. adıma dön", "Değilse 5 dakika bekle, 14. adıma dön"], ["16", "Keki fırından çıkart", "Keki fırından çıkart"], ["17", "Fırını kapat", "Fırını kapat"], ["18", "Kekin soğumasını bekle", "Kekin soğumasını bekle"], ["19", "Keki servis edebilirsin", "Keki servis edebilirsin"]], "fixmark": ["1b", "13", "14", "15b"], "norun": true}, "a2_2": {"steps": [["1", "BAŞLA", "BAŞLA"], ["2", "A sayısını oku", "A OKU"], ["3", "B sayısını oku", "B OKU"], ["4", "TOPLAM=A + B işlemini yap", "TOPLAM=A+B"], ["5", "TOPLAM değerini ekrana yaz", "TOPLAM YAZ"], ["6", "SON", "SON"]], "in": "7, 5"}, "a2_3": {"steps": [["A", "BAŞLA", "BAŞLA"], ["B", "A sayısını oku", "A OKU"], ["C", "B sayısını oku", "B OKU"], ["D", "Eğer A büyüktür B SONUC=A-B Değilse SONUC=B-A", "EĞER A>B İSE SONUC=A-B DEĞİLSE SONUC=B-A"], ["E", "SONUC değerini ekrana yaz", "SONUC YAZ"], ["F", "SON", "SON"]], "in": "4, 9"}, "a2_4": {"steps": [["1", "BAŞLA", "BAŞLA"], ["2", "N OKU", "N OKU"], ["3", "T=0", "T=0"], ["4", "X=1", "X=1"], ["5", "T=T+X", "T=T+X"], ["6", "X=X+1", "X=X+1"], ["7", "EĞER X<=N İSE 5. ADIMA GİT", "EĞER X<=N İSE 5. ADIMA GİT"], ["8", "T YAZ", "T YAZ"]], "in": "5", "bug": ["8", "7"], "why": "<b>1)<\/b> Algoritmanın SON adımı yok; nerede bittiği yazmıyor. <b>2)<\/b> Kontrol döngünün sonunda yapıldığı için N=0 (veya negatif) girildiğinde de 1 eklenir ve ekrana 1 yazılır; doğrusu 0’dır. Düzeltmede koşul döngünün başına alındı ve SON eklendi.", "fix": [["1", "BAŞLA", "BAŞLA"], ["2", "N OKU", "N OKU"], ["3", "T=0", "T=0"], ["4", "X=1", "X=1"], ["5", "EĞER X>N İSE 9. ADIMA GİT", "EĞER X>N İSE 9. ADIMA GİT"], ["6", "T=T+X", "T=T+X"], ["7", "X=X+1", "X=X+1"], ["8", "5. ADIMA GİT", "5. ADIMA GİT"], ["9", "T YAZ", "T YAZ"], ["10", "SON", "SON"]], "fixmark": ["5", "8", "10"]}, "f2_5": {"nodes": [{"id": "a", "ty": "start", "t": "BAŞLA", "x": 0, "y": 0}, {"id": "b", "ty": "io", "t": "N OKU", "x": 0, "y": 1, "r": "N OKU"}, {"id": "c", "ty": "proc", "t": "T = 0 , X = 1", "x": 0, "y": 2, "r": "T=0;X=1"}, {"id": "d", "ty": "proc", "t": "T = T + X", "x": 0, "y": 3, "r": "T=T+X"}, {"id": "e", "ty": "proc", "t": "X = X + 1", "x": 0, "y": 4, "r": "X=X+1"}, {"id": "f", "ty": "dec", "t": "X <= N ?", "x": 0, "y": 5, "r": "X<=N"}, {"id": "g", "ty": "disp", "t": "T", "x": 1, "y": 5, "r": "T YAZ"}, {"id": "h", "ty": "end", "t": "SON", "x": 1, "y": 6}], "edges": [{"f": "a", "t": "b"}, {"f": "b", "t": "c"}, {"f": "c", "t": "d"}, {"f": "d", "t": "e"}, {"f": "e", "t": "f"}, {"f": "f", "t": "d", "l": "Evet", "fp": "l", "tp": "l", "v": [[-0.62, 5], [-0.62, 3]]}, {"f": "f", "t": "g", "l": "Hayır", "fp": "r", "tp": "l"}, {"f": "g", "t": "h"}], "in": "5"}, "f2_6": {"nodes": [{"id": "a", "ty": "start", "t": "BAŞLA", "x": 0, "y": 0}, {"id": "b", "ty": "proc", "t": "A = 1", "x": 0, "y": 1, "r": "A=1"}, {"id": "c", "ty": "proc", "t": "B = 1", "x": 0, "y": 2, "r": "B=1"}, {"id": "d", "ty": "proc", "t": "C = A + B", "x": 0, "y": 3, "r": "C=A+B"}, {"id": "e", "ty": "dec", "t": "C > 100", "x": 0, "y": 4, "r": "C>100"}, {"id": "f", "ty": "end", "t": "SON", "x": 1, "y": 4}, {"id": "g", "ty": "disp", "t": "C", "x": 0, "y": 5, "r": "C YAZ"}, {"id": "h", "ty": "proc", "t": "A = B", "x": 0, "y": 6, "r": "A=B"}, {"id": "i", "ty": "proc", "t": "B = C", "x": 0, "y": 7, "r": "B=C"}], "edges": [{"f": "a", "t": "b"}, {"f": "b", "t": "c"}, {"f": "c", "t": "d"}, {"f": "d", "t": "e"}, {"f": "e", "t": "f", "l": "E", "fp": "r", "tp": "l"}, {"f": "e", "t": "g", "l": "H"}, {"f": "g", "t": "h"}, {"f": "h", "t": "i"}, {"f": "i", "t": "e", "fp": "l", "tp": "l", "v": [[-0.62, 7], [-0.62, 4]], "id": "geri"}], "lim": 120, "bug": ["geri"], "why": "<b>Geri dönüş oku yanlış yere bağlanmış.<\/b> B=C’den sonra akış C=A+B kutusuna değil karar kutusuna dönüyor. C hiç yeniden hesaplanmadığı için ekrana sürekli 2 yazılır ve döngü bitmez. Ayrıca dizinin ilk iki terimi (1 1) hiç yazılmıyor. Düzeltmede ok C=A+B’ye bağlandı ve A, B en başta yazdırıldı.", "fix": {"nodes": [{"id": "a", "ty": "start", "t": "BAŞLA", "x": 0, "y": 0}, {"id": "b", "ty": "proc", "t": "A = 1 , B = 1", "x": 0, "y": 1, "r": "A=1;B=1"}, {"id": "c", "ty": "disp", "t": "A , B", "x": 0, "y": 2, "r": "A, B YAZ"}, {"id": "d", "ty": "proc", "t": "C = A + B", "x": 0, "y": 3, "r": "C=A+B"}, {"id": "e", "ty": "dec", "t": "C > 100", "x": 0, "y": 4, "r": "C>100"}, {"id": "f", "ty": "end", "t": "SON", "x": 1, "y": 4}, {"id": "g", "ty": "disp", "t": "C", "x": 0, "y": 5, "r": "C YAZ"}, {"id": "h", "ty": "proc", "t": "A = B", "x": 0, "y": 6, "r": "A=B"}, {"id": "i", "ty": "proc", "t": "B = C", "x": 0, "y": 7, "r": "B=C"}], "edges": [{"f": "a", "t": "b"}, {"f": "b", "t": "c"}, {"f": "c", "t": "d"}, {"f": "d", "t": "e"}, {"f": "e", "t": "f", "l": "E", "fp": "r", "tp": "l"}, {"f": "e", "t": "g", "l": "H"}, {"f": "g", "t": "h"}, {"f": "h", "t": "i"}, {"f": "i", "t": "d", "fp": "l", "tp": "l", "v": [[-0.62, 7], [-0.62, 3]]}]}}});
+</script>
+<script>boot();{const b=document.getElementById("bar");if(b){b.insertAdjacentHTML("afterbegin","<a class=\"nav home\" href=\"index.html\" title=\"Ders sitesinin giri\u015f sayfas\u0131\">T\u00fcm haftalar</a>");b.insertAdjacentHTML("beforeend","<a class=\"nav hide-s\" href=\"hafta03.html\" title=\"\u0130fadeler, algoritma \u00e7al\u0131\u015ft\u0131rma ve say\u0131 sistemleri\">Hafta 3</a>")}}</script>
+<script id="kaydirma-js">/* Yukari/asagi ok tuslari uzun slayti kaydirir */
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var d=document.getElementById('deck');if(!d)return;var s=d.querySelectorAll(':scope>section.s')[Math.round(d.scrollLeft/1280)];if(!s||s.scrollHeight<=s.clientHeight+1)return;e.preventDefault();s.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:'smooth'})});
+</script>
+</body></html>
