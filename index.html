@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmet Akkaya · Akademik web sitesi</title>
+<meta name="claude:search" content="Bir öğretim üyesinin sade, akademik kişisel web sitesi. Hakkımda, yayınlar, derslerim ve iletişim sekmeleri var; dersler ön lisans, lisans ve yüksek lisans olarak gruplanmış ve her ders kendi ders sitesine bağlanıyor. Beyaz zemin, koyu mavi başlık bandı ve serif başlıklarla klasik bir akademik profil sayfası görünümünde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1419);
+--ink:light-dark(#1c2128,#e4e8ee);
+--mut:light-dark(#5a6472,#9aa5b3);
+--line:light-dark(#e3e7ec,#26303b);
+--soft:light-dark(#f4f6f9,#151c24);
+--band:light-dark(#163a5f,#0c2540);
+--bandink:#f3f6fa;
+--acc:light-dark(#1d5a96,#7fb3e8);
+--tag:light-dark(#e8eff7,#1a2a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--bandink)}
+.top{display:flex;gap:28px;align-items:center;padding:40px 20px 30px}
+.ph{flex:none;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font:600 38px "Source Serif 4",Georgia,serif;letter-spacing:1px}
+img.ph{object-fit:cover;padding:0}
+.top h1{font-size:clamp(30px,4.4vw,44px)}
+.top .unv{font-size:17px;opacity:.95;margin-top:4px}
+.top .aff{font-size:15px;opacity:.82;margin-top:6px;max-width:62ch}
+nav{border-top:1px solid rgba(255,255,255,.18)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--bandink);opacity:.8;padding:13px 14px;font-weight:500;font-size:15px;border-bottom:3px solid transparent;min-height:44px}
+nav a:hover{opacity:1;text-decoration:none}
+nav a[aria-current=page]{opacity:1;border-bottom-color:#fff}
+main{padding:36px 0 56px}
+section[data-v]{display:none}section[data-v].on{display:block}
+h2{font-size:clamp(26px,3vw,32px);margin-bottom:18px}
+h3{font-size:21px;margin:30px 0 12px}
+.lead{font-size:17px;max-width:68ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr);gap:8px}.top{flex-direction:column;align-items:flex-start;gap:16px;padding-top:28px}}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.box h3{margin-top:0;font-size:18px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;overflow-wrap:anywhere}
+ul.plain{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .yr{color:var(--mut);font-variant-numeric:tabular-nums;font-size:15px;padding-top:1px}
+.tl b{font-weight:600}.tl span{display:block;color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--tag);border-radius:999px;padding:5px 12px;font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 22px;color:var(--mut);font-size:15px}
+.stats b{color:var(--ink);font-size:22px;font-family:"Source Serif 4",Georgia,serif;margin-right:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:40px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.tools input{flex:1 1 220px;font:16px Inter,system-ui,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px}
+.yrh{font:600 15px Inter,system-ui,sans-serif;color:var(--mut);margin:26px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.pub{padding:12px 0;border-bottom:1px solid var(--line)}
+.pub .t{font-weight:600}
+.pub .a,.pub .v{font-size:15px;color:var(--mut)}
+.pub .a strong{color:var(--ink);font-weight:600}
+.badge{display:inline-block;font-size:12px;background:var(--tag);color:var(--ink);border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.empty{color:var(--mut);padding:20px 0}
+.lvl{margin-top:34px}
+.lvl:first-of-type{margin-top:6px}
+.lvl h3{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.lvl h3 small{font:400 14px Inter,system-ui,sans-serif;color:var(--mut)}
+.lvl p.sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg);color:var(--ink)}
+a.card:hover{border-color:var(--acc);text-decoration:none}
+.card .code{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.card .n{font:600 18px/1.25 "Source Serif 4",Georgia,serif}
+.card .d{font-size:14px;color:var(--mut)}
+.card .go{margin-top:auto;padding-top:6px;font-size:14px;color:var(--acc);font-weight:500}
+.card.off{background:var(--soft)}.card.off .go{color:var(--mut)}
+details.other{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+details.other summary{cursor:pointer;font:600 18px "Source Serif 4",Georgia,serif;min-height:32px}
+.olist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 30px;margin-top:14px}
+.olist h4{margin:12px 0 6px;font-size:14px;color:var(--mut);font-weight:600}
+.olist ul{margin:0;padding-left:18px;font-size:15px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ids a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink)}
+.ids a:first-child{border-top:0}
+.ids a span{color:var(--mut);font-size:14px;overflow-wrap:anywhere;text-align:right}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:20px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <img class="ph" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEAAQADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAAAgABAwQFBgf/xAA4EAABAwMDAgUCBQIGAgMAAAABAAIRAwQhBRIxQVEGEyJhcTKBBxQjkaGxwUJSYtHh8BUzFyWi/8QAGgEAAgMBAQAAAAAAAAAAAAAAAAECAwQFBv/EACYRAQEAAgICAQQDAAMAAAAAAAABAhEDBBIhMQUTQVEiMmEjQlL/2gAMAwEAAhEDEQA/APXU8oUgVJSP7pJgU6AR4SKZ3ZLogH90/VNKacpUQSYmEpzymcRCDLEJpOUxOEpSBO5+VGTlO4qG4uKdvSNWq/a0fylT1sZ/7KjqVqdMFz3gACTlYl3qtdznBhFOnwO7vdUDcFxncST3MqnLnxxa+Lp55e76dE7ULdpgS4/6Uvz9KfofHeFi29XOVfpyYICz3tVtx+nS/NX23NN5Ikg+4hShwcJaZCpNaDncnY3rTcWnuFKdqfmIcn02/wDSrh+UpULKpDttWGkn0kcFS+/K045TKbjnZYXC6yOeEySXVNEgkU3Kf3QCnCZx6pcDCZ39EA044UbkRKB2fdBUDyIhRyieUBMJwNglPKAlInBKsU7SD2TgoGnCecoSFj5TBNKSDOSm68JJSlQecJIZzCU4jhIzlMT7pSO6gvbmjaWlS5rv20qbdzig5NoNX1Cjp9v5lQhz3Yp0wcuK5i5u61aoa9y6Xnho4YOwWab6tqmoPv68hoxSZ0Y1NcV5MD6Vj5eXfw6nW6/jq35SVq5nnnulRqOkGcKjvLjzjhW7UFx6QsOeVdfjwkmmtbVwOclaDKswBCyqdM5IEq5a4IafhU+TVjjI0KbyTJnHVW2EObMQeqqUMfBVyi0l0BogcHunKLiTm42nLTiEzCaJDKhlp+lxP8FWXNEDCjqU2VqZpuyD2/7yruLmuFYu11cebH/T59klVtazjUfbVD+rS6/5h0KskhdXHKZTceczwuGVxp+qSHlKU0DkoSnQlAM6IUb0Z4CjcgqjcccqOconnpMIJTKtjclPRRykT7q1Sma7jsiBUTSiCWjlH+yR/qmlKUJHKYlIpkqZJJkpSMuq478Q9RM0dMpE59dT+wXYdeV5h4iujW1+5qZP6hDfYDCr5brFo62Pln7HRilS2DoOfdQufPsCk90NVao/a7PUrnZV3MJpaZBIAWlYD1DtCxmVOoC1rIl4B6hUZtfH8tikM+nnupaTRTALpCr03EBp6RwrpZupBxzJVLTFu19b9wB+Oy0KEkjHIjHVUrMupjODwr1q5pPMEnupQVYLARHsoKmHHCvuaNk+yoXEgdBCENbZmrB9Lbf0zDqOXQPqZ1H91dpvbUptqMdLXCQe4Q1mNfQcx/0vaQVT0JxFiKLjmi4s+R0W7p53dxrjfVOGTWcX/wCUpTT90pwt7jHQkj3TygPPCAZxxhRuKM8chROPZEKgqcKM+0I3IHJk1cJp+UJKQKtU7SA4RNcog7HCcHugJgUSjaZKKfdJOHJx2TJShJHEpUzzmCkCEJKaeyRikwT1XkOpvI1iq5xA9ZnPGefcr1qo7bTcYmATC8XuPNuNScx7S1++XSeAqeb4a+p/ZsOeHskKs/LoUghjdoRMpy6T/K52Tt4+io03GFr6f6XAEyFnw0EAPb+6novcIAM5VWTRhXR2tMPgTwJlWK4a23jdCztOuBO0kA9VpPLatMbyIKqap7HQL3bQSeFqWlPMyqNAQ5smRwtm0DHR39k4KOXA8Q1RV2AtnEK66jLccqtUJY0h/PRCMrPruLWB3Tr8KlpYc2rcsdP14+Fb1OPy5G+MSqenF5r1XHiAVp6v93P+pT/irQ6ocpSOqaV1HnDznshdkp0xQAu4UTz7IyVG9EIDjHdAThO49EJTRaU5Tbkj14TK7SkbcjKcHuELThODKNCJWkQjkQoWFGCo1ZDk4TE5lMSlOUqZ5QkpEoSUjZHizWKmj2FOrRZTdVqv8tm+YmJ/decAAaq2pmX0i6Puus/FmjUq+H7Ysn03TeO5EBcZTJZq7mEkxSIE/KycuV8ri6nW459vHOfK35kP3Ow0Kjf6lWf+nQ8sAcknlVNcvKlEOawx9+VzNetq1yQyz2MB5qPP9AsutuhvXt0dWnf3A3su2MxkHMqi3Wb7T63l1LpkA87pXNajpWuVQ1o1Mjq4F7mj9gFWvLC6ZRax5DngkucXHbHQCconHP2f3r/5enaR4oZUqt31Q93t1XoGizqLmwSAQvBfDdhVp31J7XzJEgcL33wRUDGNaIJhZ+XCY302dfkuU9otYvaunVthc2BwSVz134m1utX8uyvKFIdMgqb8UdNu7u1dcU6waWOhrHP2gkry4aV4kpVmO02hTqPAEsfBz7SVXjju/K7PPxnw9m0TU/ErnB1zXt67f9BId/RdLbai6tS8t7NrxmCZmexXl2lXHii00+m6ppj2j/EKR3Ee7gcfsQup0K+r1g3z6LqT+rYJke3b7pZXxujxky9x0t5L6DgRjbESs7Qbh5/TLZBAIdER7K7cVR+We4f5Tn7LN0dtanRsgQ0h4L3x/Eq7izuNljN2uKcmNl/VbYMhJCP2SXZeTEmJylPVCTKAF57YUTuVI4qJycIDueUJTnmEJJ+UItEnhMmBwnV6kTThEJQNIjOUQKAMIphACimVCrIRITSmPKSRlMpifdKYxKE5Ro2R4yDToFZzmyWPY8Y4IdheXaK51xWrVahJcHeWCe0SV6t4mpPr6De02ZeKRe35aQf7LzllJlrULKZMOcXxOATCxdiaz263Ss+3Z/obixZXdBmP4VK60J2DQfs9gJWxb1g5xhW2ubzgrFndOpxzbjH6DqDp3XtQN9mgJ6fh6hSdvrF9UjPqMrqb64ZRZJMALmrjU6l1eMt6BMudAKjMrVuXHJFmytG0X79kEnA7L0Hwc/1bcT1XG2lF7Ht8526F1vh7e0tDYBceQocnwlwf2dLd29K7oOZXYKjDh7SJBXL1PDos7g1tOrvps58t43AfvldhsqUHbQMu5nque/8ANsbqVS0uAGPaYb7hU1rk/SWjWvHUxRqMpO6emlCu0dMaSKz2O8yOZ5Vm2LKgBbBWjbkgxkhOQrdMbUabm2lVgw8sMZ9k2kV6N1p1GqzLmMDDn2/4U+tFu85gEQCorCzZp1oy1pkmIc4nqSr+Cb5Ix93KTgyv50sg+yU5KFKcLtaeSEShJnKacJj90aBncqNxRu+/yo3+yAAlDOU5OShlNFoEpSmJ7pK5SJp6I28KNqNqQEEUofvlKclRqcOT7piccpE4QTCEj8pnGUifZCXfKAdwkbehBC8n1DdQvatEtlzKrmOkRnuvVi5eVeMCR4j1AxMViQPsFn7E9bbenl/KxWbdtpw3dk8wVdo1iacnjsubqPIfukZIha9Cqfyhefqa04XN5pp3etfaprtwXHyy+GnlYorflqgqUnBtRmWk8I9Wc+qzdJBmB8qsyyqVQC50GcQlx4zW6ny8l36X7XxHcGqG3Gz5aF6F4V1IufbOaZDs/svONP0GtXdAcwPHAnlbGnWOt0r1lKn5opHDtrdoj5UeTV+E+Hynux61c61cOv2Ck2g+T6xJ9I+y5fx3YmqGahan9VhLnR17q3plld0aWxw2kNkEyYhR6rcbG+VVqhhdn1Dkdlns21zLQ/A2tOqsAe6SOQV3dzd0302eWAHAeoDC8n0ln5fU3Poelu7Ild22t6Gkn1fwUT16GXv2bV6he5jWmXF4iOqv13F1Uk4wAstzt15RY4RmSGlaAPPeV0Olhu3Jwvq3L6mEOEk0pLouIdNJhNKYmeUALjlA455RuMZURygqElASnJQE+4UiaX3TFMSlOQrVGxNOeqMKJpRNckaUHKXKCU8wkkcoSfdInKElJLZyUM9ymcUO5Bjn7ry/x7TfR8SXT5gVQ0iOoLf916ZuXGfiXYuqNoXzKciDSqu7Dlp/khVcuO8V/Wz8eR57VJ3HMxnnha2l3LDWNGsZFRmPbCxqwDmglpgOIH37pqdbOTEcR2XN5cdu9w56BrLX3b3ND9lFh/w4Ky6WjXba3mO1G6dT5aN2F0TKLagc4AuLuCTyhbb3LB+m/aIwCMKvHKyaXZYzK7odL0us9w2Xrmu/1LrtKtdSa1lE3TX7TAMkfuuWt237iG06xa4clrZXSaOdTbcMqU7lrwDBBZIP3VWe618VmtOmoWeotYA2+rB/WMt/lYfiqw1cUfzFbUPOLBDwGBob8e67Swq3ZpsFZtMNjJaOvyo9Xti+yezbu3c4kqqXS6+3HeEbOq6k19eQ4mTOY9l2jAGjdTMCO6ytPpC3EtBDXCSOgVyrUhrRgk4a0cnsnPdQvqLFqRWunVY+kek9hx/35V4KvZs8trpbEkAfAU/sSuv1MfHj3+3mPqXJMubU/B5SnthMEicLSwHPAQyn6coTwgBcgcYREz3QOThI3FC4p3H2P3QmOkplV+e6aYI+eijmUtytZ0rSjDlAHYhO12EHE4PVKVEHBPu7JJbGThMXIN05QlyQGShmUxMoZS0exOIVPVqDLvTbi3qAuD6Z+xAkfyrDis3xLqLdN0irckgOiGosSxy9vKL5rnAfpOB4wfq7fws8FwO36Yyt+6pNY8mW5Of+Vl3loMOpuLXTJMxH+65uXt6DDcS0ahIYXNMRiCtCk91Ufp4HxwsuzJov3Fw2kZBJg/8AKu0j5ZqBgI3HI3Z+yozxacM/26TSmspMxzndIyuh0Q0XneKYAgdFyVG6IaPSZidzjO4rd0e4LarX7nS453f4YWfKNuGUdqxhgEDA4CG+/wDSYwO/RRWVwHU2jcOYMZPeVX1ao8wACGgDEdf6cKGlvkpEsBLi45wc8oqNN1ch8A7SHAD/AHVWiyrdVvKZuO4STEYW3TtmW1INpwCBLv3hW8OHlnJWXtcvhx3KfgTIa0ATA4yilBKUrtyamo8llbbuj+UicoQlOeUEOcIXztxymnomnCCMTHKjcZRuKhcYlOAzsIZETMpnnKAmSpEt7uTKbcoi5MTjCsZ0zXBFuCrtKIP90aG04elvMKAPE8pB2UaG0+9MX44UJcEg+T1Ro/JNvTdFEXACXGB3WLrGuflgW2zQXDBcRx9k5jacybrjAlxAA6k4XAfjBeuPhG6rUidtOII6+oSpbe7urpxuLmq6oXGGAnHzCn8Saa3VdBr6e84r0iwHsSMH94Vl4tY08M/5Rz5rNrtFRsEPEiOqoklpwNzCeg4VDwxc1PyYtbkFtaiSx4PLSMFbWxp+rBMwQfqXCvq6eox9zbOuKZcww0OAbORyOqz/ADK9MHy3loacNIlo9vZbj6Dmuc5u74VSrbF5IIGTMHCj5JzFFY3l09jWgt2CMgYXT6bcV37NzA44G9w49/dYVnptzUqAUY3YOHLptL0nUAyKriwjGIhUZ2NPHG/Y3lU03E1YLeQ0AfEFXHVK14/yaLDtJwYkDiflR6boxMOe4uj26LoLWiyiGspQwx/2FWv+A2Ns2zoBrCHEfUeC4rK0zVGaj42v9KpEFlpata8j/O6TH2gKXxlq1LQ9Hq3NR+6rtIYCfvK5/wDA2zq+Xd6xdguudQrmqS7kN4bP9futvTwuXJtg7+cnF4/t1Mp5zyFa1G38rUDS24eSWEKu+k8fT6x7Lq3Cx5uwIKcHqo5j2KcGQoFoc4QEmEpxlCeyQOTH3UTyUTjlROOFKEFxQEkpOOYQn7qRJS73Q7vlRlyYu7QrmVKHSn3KEOkcpbkBNu+6QdKikxJwFHUrbfpj5Kej0sl4aJccKrUvHF22kOTyqla43/SXPPXbx+/CjLnOESGDiGmSfupzH9npNc3FRzXbX+kYL+ST2CwdRs/zdNvlVao3GJLpAWvdiLctAiBAhWPDmnmpZVLioJNSW029h1KlPRzHbCt6YFRrG/Sz0gf3WvE0mtPRQ3Fr5FctHRSg4GfbCkXxXKeNdBqabqx1u2A/J3RZ5rRyyoRz8GOe6K0Y2pSaWgYyvR6NvRvdJ/LXVAVaNdppVGu6g5BHYrgTZV9H1OrptzMsM03kfWw8H+3zK4nd4vHLynw9H0eXyx8aKraVjTDqbd8jIAWZXtajXO9JBHAcuwsqYdTGOiC909j3Bzmz29lzrk6nh+mLotN/mwW7nYJjsu60ylTDGtOeyxtPtKdM4ldFbuZTpCRwoVPH0sPc2m4DgJjc+TbvrvDfSOXBZ9xfMbUJBGOq5Hxl4gf5LbW1l1SodjGjlxKMZbdQ8spjN1jeL7ur4m1r8kx7ha0jNUjo2ePkr0jwNSZZaXTe+Gl2QOwXEaNpf5e18nL6rgX1Xx9Tjj9swu1013mXDKbc06cNEd13erwfbx9uD2uf7mX+Ok11lR1rb3TGhzqbwTjos92/8y2oyn6HGHAd+63bpgqaPVYD9I5VGxty7YSREcFbIw5T2C5tabg30wXd+hVGrZvaTtJ+CtjU9tPY7IdOYKr13RTDqnpmJISuMqNjHc1zTDmkFA7gLS9NRpB2ug5lVatoXZomfY4VWXHYjYpvOeVE4xypKrXMdDgQfcKF5Kh8I0DnZzygJn7pqh9UoCT1/aU0aYv90t/aFXLj0Vig2Gbzk/4R/dXM0SUwYk4CE1GggM9R9kYpb37nuL46dEQp+oRiVPSyYoHGo7JcGz7SVCWAv9QLo6uyrjm85UZaOyIlpBUADcDKh2gZ28K5zHVRvZJiACpI6VLn/wBZkqqzX9QsWeTtpVaQG0Ne2CB7EK9WpOiIWXd2xM4ymc3ElfxTbEuFfTnAnq2oD/VV6vibTaQ3NsruoP8AKC0fysq9snky0SfZVqdAgFr2FS1Ed11WgfiToV3qVroVa11Cxubio2nQfVa11Nz5x6gcfsuw8XaDT1fTmeU9jL2kN1GoTAnqwnsf45Xjeo6RQu2NcGllWm4PpvaYc1wyCD8r1fwT4kbrFuy0valOlqdNkVGHAq/62/3HQqnl45lNVs4Oay+vlz+ivqU7h1pdMfSr0nbXsdyCujdQY6jMAroLvS6Vzb1TWoy9jyQS2DHsVhXrKlravfTDqjGjJHLfn/dcTn6eWHvH3HoOv3Mc/WXqsi4qi1JJwFSuNX3DbTkqjqNw+q8meVSo7nP2tbuPssuOG605cmlq8vXNYXOdPYA8qDQdHr3WoOv7z0uDCaTInYOJ+StLRrW0N6K2ova2jSEve4SGzxAWpotWyuKrKVC4bcuBgi2BcSPc8AfK6vW6fj/LJyez3PP+OPwoeJtRs/DWmW5rUq11c3NbZb0aUB1SMkyeAPTJ7kLL0bxhq9e7FKhpFrQaXNbNR7nuMfEL0DUPDljXr/8Ak72kDXZR8m3YTPlNmSfknk/A6LB03RmUtTNVrGhtPjHJ7rpSYxz67ax1CrbaUbrUBSFACapaCNgJAnnIytS3aIgxEkYWDfWjtS0KtpzKhpee0MLomBIJ/haleqKdFlFn1ECT2CiatqNQVnENzLu/RPcs32wDTnanp0WhheRgcFWGNG1okRCNlplikKjSXAbokFRNDmjaC4EcDlXC0NqHpBgKK7plrtw55TRsO5tOpTHm0wR1PKoXWmbgXW7p/wBJKuNedvGOqkaW/VHzHKhcZSs25esx9N5a9pa4cgjKiOTwuru7aneMAqM3YIDwPU1cvcU6lCs+jUEOYYKryx0qyxsVLdu924yQOndWt43NHuoGkU6YaOnKjDzvaZxuEq+RRI06EOacjlSAAAGAqdnVArmmYGeyvvp+mIPsirsUTwQYMQUDmDupntJpBwyQegUbokkDKDsVwyajm/cJ6tLbknphTEDzGECJwU1QemCntHSu5kuBHBCjqUGOap9p28ieUgwSJ/lM9MytZMLoIicqKrpbCRgnuth7BExA+EYt3OMzg5RseLn3aZJAIwcKCvojan1DIODwQfldM+kAYPPQJ6lJrcmBOclGzk05Wxb4o8O3Va70TVnXDarYrWd9UdUpVPgky0+4U2lfiPXo3BttX0TyapMODKsE+7d2D+4WzcUXFhLWgj2WBq1rSqM2VaDapJDWgiZJwAEer8peWX4T1vL1jUD/AOGYXMeSS0tLfK6mQeFoU9Np2N/bWNTfUq1zLjTAAa0N3Ek/Hsu18MaTb+FNIFKvS/W9FV1VjNwcYO+kesZEdOVgUK35zxBWri3LHW1AtAJyQ6Gj7Z59lTx9fjxyuUjVn2c88Jjap6f4bdqAbUvwKVtullEOOfdx6n+F1FoLHTKIoWdGm0Af4RCrNbcvYNx2NjABUtvQO/OVbbtVJodV1Wu3zKhI7BHRtAGTGScqcM4AnBVgAZHZRSK2YQ0AcAIqgaGniT1RMgMPcmFG4guA90BO5kWwiJjlDP04nhSVY8qAIxjKjbEEkA4/ZARXDQLmABBgpVactJI9sqW6bJY/IMCUNUEuLc90EoUgQ8sccj+VI7LgGiJROpHcCORmVYoUtxyEFom0wNm2Iz1WN4qst1Bt7THqYIqR26H7LfqCHTiAOoTV6TalF1N43Mc0tcO6Vm4LNzTzWs/0lNRl9sT1HCjqH9Nx7JWLwabgRiFNkxiRtQtvA4mcArorcio0GYwuSpu/XZgxxJ6ldXphb5Iz0/ZKp4fJ3gAOafsqrniePupr2o4OO0hVWy4SUQ6ka1zgIxBRVhgnoApaQDWwTy1V6jgZE4QDUxmDiRKAQXBs9UTjLtrTAiDKOjS3XDWgT1yEwttt2vt56go6uymQ2RgK22ntpMA6nJhUNRB9YzPRRT0z31C+56RMqa4ZuYTA9Kr0GEvMDstShb7p3DG2DIUqUm0Wm2xrmQMRkD+VkahbN/8Akrw5pDR6HXArVRPIa0uA/doXWaGxvrYIBaCP3WB5Yf8AjVZVIxSp1CPtTI/ujFPXp23iGoDatbHMz91zbqYZ4nc9jfTXtTgdwP8Ahbmqfqup0yepKxnPLtdtoGYLR8QUQ78rlR3A6cAQp6LQG7jmeirAl5BdkwFdFOGCY4UUgUxufzGVN/iPyo6IE8D3UxEO6IM7pFP3KBv14wicSaX7p6QO/PBQE7vpQtG6nETCN/AGENOAIIGEBJsD2RlE6ngEicpUSC6D1Cs4gjsg9KLqWSYwja2BgfYqQwB05S4p7uCEDSrVjecGZ2qUxGSq9N3mPaQS6STPZTkc5GUE8oc70On9k2nO2ufHZRF4g5PuEGnvAruBPLcKTFDVXObXp59LakD7n/ldNpVaGlh5XIXVTbeAQSW1GkD7rpLB3rkmU9Hj8rdUuqVD2Uo2sZ79Mqu+s2nIBkoGuc8zmEtJrr6zWs5zwFUc6TACJrJ5BKs0bdoMu55QNWhtqJdBIwfZXram1r3EdAmBaGQk1zQHDuO6jtOYr5cPKYOMLMuxuq1GDIU1OsCQMgCE7dpqPdg4QlYgsrX1k5iAtenSa2iOh3dlUovaNmRDmqzTqbmEAgHsg5JFfS6pZq1Rs4cD94VMU5/FK3qtyHW1R3/5hTtIZqW+IE4UOnvbV/EilBny7KrH8JwN24OalUydg2j5WOwf/d2U4MOJ/YrZ2A27ieXVD/Cwg7f4jpbXEtbQeSD2gpwVoWLJLXe3PsrtV4BgKlZvLQ0gcgk+ytunGFFKDtz8TMqZwJPChogQOnwrW0hwk5iRhCSF2HBpEIqEB0DoEF1IcwjOSjo4dPugJnkFwkwmtxLnEEZMpEBzJAmcBK2EEGCOiAkAILSMR7K21oIxHuqzgRBH9Fco5AJH3QatUpg4gJVgG278HDSrD2+qYVe/gWlUjqI/dAUrdplvaOOylE5HvyhokCs1uMDp8lFVmdoEe6EXjrnS4/3UNA7LlvQTClqgCoXAj3Cgq4fuHeVNiVNaq+TeMJMB459xlb9O4IgtJk5XE+Lq7qesWx3HZskBdbpUVqdN7jg02n+E6J6adsxz3F7yYV+kwuHBAVek+jTpitcHbT4Y0cvRi5fcVGU2t2snKS3Gfta85rHbGwmp1qjncHj+6mdTpsbwIhDSgmYHCins/rPqJ4PdHSpEnnHWEqggESFYtcsAPUopygbRduiYhIgtJh0yOFcLQXyB7KNwBPEJGib/AIZ7dVYp7xnCi2gHvHH7qdwgtgcoOILp23e+Pp9SyvA1XzPGl9cvG51OwqFon/U1bN20O3MaJkf2WJ4Hbs8dVhwDZvH8tKeIv4dr4ZtqOs6Davqi4dXr3FRjTRMeURA9WMn1cYXL2++n4qp0XHcadOpTqbeDG4T/AAulpipp1tUfYVqlq6u4ip5Ty0O+R/dc9Tpil4kttszVovb94KU+Sv4aVk4eUD1bgqZxMHrlV9NBFNxImXlTmS7AhCUWaORMRhWN8OmTgKvTH6fRT0WtNVucYPKDZFXXdPZe3tC8vbSg2zcwuL3lpAIyXTiJwI+62rcNqMa9rwWkSCMgjoV43+NNpp1lrdgylUv/AMxWqOqVqnmGoC0ukU4OGgmSJB69Au1/CDWbjVPD9za3dRtSvY3Pkl0y4tcNw3e4kg/CevWxt1riWu27pypaZHPZLyZ9Xug3OaNpnlJJb2hwkR9lZou9ERwqdCowkGRn3Vum4R3SB6wcTLZPsql+S6zIb6XFw5+VcqVGscA4wTwehVe8AfRDZiXBEoY17cm2uaIwHvhpHt/0q9UgjdyY4XOaxctf4rdb7gfJAbHvhdBO5jQVNF//2Q==" alt="Ahmet Akkaya" width="112" height="112">
+    <div>
+      <h1>Ahmet Akkaya</h1>
+      <div class="unv">Dr. Öğr. Üyesi</div>
+      <div class="aff">Bandırma Onyedi Eylül Üniversitesi · Gönen Meslek Yüksekokulu · Bilgisayar Teknolojileri Bölümü</div>
+    </div>
+  </div>
+  <nav aria-label="Bölümler"><div class="wrap">
+    <a href="#hakkimda" data-n="hakkimda">Hakkımda</a>
+    <a href="#yayinlar" data-n="yayinlar">Yayınlar</a>
+    <a href="#derslerim" data-n="derslerim">Derslerim</a>
+    <a href="#iletisim" data-n="iletisim">İletişim</a>
+  </div></nav>
+</header>
+
+<main class="wrap">
+
+<section data-v="hakkimda" aria-labelledby="h-hak">
+  <div class="grid2">
+    <div>
+      <h2 id="h-hak">Hakkımda</h2>
+      <p class="lead">Bandırma Onyedi Eylül Üniversitesi Gönen Meslek Yüksekokulu Bilgisayar Teknolojileri Bölümü'nde Dr. Öğr. Üyesi olarak görev yapıyorum. 2016'dan bu yana bu bölümde Bilgisayar Programcılığı programında ders veriyorum; lisans ve yüksek lisans düzeyinde de dersler yürütüyorum.</p>
+      <p>Doktoramı 2025 yılında Bandırma Onyedi Eylül Üniversitesi Fen Bilimleri Enstitüsü'nde mekatronik mühendisliği alanında tamamladım. Üniversiteden önce Milli Eğitim Bakanlığı'nda elektronik ve bilişim teknolojileri öğretmeni olarak çalıştım.</p>
+
+      <h3>Çalışma konuları</h3>
+      <ul class="chips">
+        <li>Mekatronik mühendisliği</li>
+        <li>Metasezgisel optimizasyon (PSO)</li>
+        <li>Derin öğrenme ve makine öğrenmesi</li>
+        <li>FPGA tabanlı donanım hızlandırma</li>
+        <li>Biyomedikal sinyal ve veri analizi</li>
+        <li>Demiryolu görüntü analizi</li>
+        <li>Bilgisayar ve programlama eğitimi</li>
+      </ul>
+      <p class="note">Uzmanlık alanı üniversite profilinden; diğer başlıklar yayın listesinden çıkarıldı.</p>
+
+      <h3>Eğitim</h3>
+      <ul class="plain tl">
+        <li><div class="yr">2025</div><div><b>Doktora, Mekatronik Mühendisliği</b><span>Bandırma Onyedi Eylül Üniversitesi, Fen Bilimleri Enstitüsü</span></div></li>
+        <li><div class="yr">2019</div><div><b>Yüksek lisans, Bilgisayar ve Öğretim Teknolojileri Eğitimi</b><span>Balıkesir Üniversitesi, Fen Bilimleri Enstitüsü</span></div></li>
+        <li><div class="yr">2004</div><div><b>Lisans, Elektronik ve Bilgisayar Öğretmenliği</b><span>Fırat Üniversitesi, Teknik Eğitim Fakültesi</span></div></li>
+        <li><div class="yr">&nbsp;</div><div><b>Lisans, Elektrik-Elektronik Mühendisliği</b><span>Balıkesir Üniversitesi</span></div></li>
+      </ul>
+
+      <h3>Deneyim</h3>
+      <ul class="plain tl">
+        <li><div class="yr">2016–</div><div><b>Bilgisayar Teknolojileri Bölümü</b><span>Gönen Meslek Yüksekokulu, Bandırma Onyedi Eylül Üniversitesi</span></div></li>
+        <li><div class="yr">2005</div><div><b>Bilişim Teknolojileri Öğretmeni</b><span>Milli Eğitim Bakanlığı</span></div></li>
+        <li><div class="yr">2004</div><div><b>Elektronik Öğretmeni</b><span>Milli Eğitim Bakanlığı</span></div></li>
+      </ul>
+    </div>
+
+    <aside>
+      <div class="box" style="margin-top:6px">
+        <h3>Kısaca</h3>
+        <dl class="kv">
+          <dt>Unvan</dt><dd>Dr. Öğr. Üyesi</dd>
+          <dt>Birim</dt><dd>Gönen MYO, Bilgisayar Teknolojileri Bölümü</dd>
+          <dt>Program</dt><dd>Bilgisayar Programcılığı</dd>
+          <dt>Uzmanlık</dt><dd>Mekatronik Mühendisliği</dd>
+        </dl>
+      </div>
+      <div class="box" style="margin-top:14px">
+        <h3>Akademik profiller</h3>
+        <div class="ids">
+          <a href="https://orcid.org/0000-0003-4836-2310" target="_blank" rel="noopener">ORCID <span>0000-0003-4836-2310</span></a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59299740600" target="_blank" rel="noopener">Scopus <span>59299740600</span></a>
+          <a href="https://github.com/KMDR82" target="_blank" rel="noopener">GitHub <span>KMDR82</span></a>
+          <a href="https://web.bandirma.edu.tr/aakkaya" target="_blank" rel="noopener">Üniversite profili <span>web.bandirma.edu.tr</span></a>
+        </div>
+      </div>
+      <div class="box" style="margin-top:14px">
+        <h3>Yayınlar, bir bakışta</h3>
+        <div class="stats" id="mini" style="margin:0"></div>
+        <p class="note" style="margin-bottom:0"><a href="#yayinlar">Tüm yayınlar</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section data-v="yayinlar" aria-labelledby="h-yay">
+  <h2 id="h-yay">Yayınlar</h2>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <div class="tabs" role="group" aria-label="Yayın türü" id="tabs"></div>
+    <input type="search" id="q" placeholder="Başlık, yazar ya da dergi ara" aria-label="Yayınlarda ara">
+  </div>
+  <div id="list"></div>
+  <p class="note">Kayıtlar üniversite profilindeki (YÖKSİS) bilgilerden alınmıştır; tekrar eden kayıtlar birleştirildi.</p>
+</section>
+
+<section data-v="derslerim" aria-labelledby="h-der">
+  <h2 id="h-der">Derslerim</h2>
+  <p class="lead">Hazırladığım etkileşimli ders sitelerine aşağıdan ulaşabilirsiniz. Her kart dersin kendi sitesini yeni sekmede açar.</p>
+  <div id="levels"></div>
+  <details class="other">
+    <summary>Daha önce verdiğim diğer dersler</summary>
+    <div class="olist" id="olist"></div>
+  </details>
+</section>
+
+<section data-v="iletisim" aria-labelledby="h-ile">
+  <h2 id="h-ile">İletişim</h2>
+  <div class="contact">
+    <div class="box">
+      <h3>Adres</h3>
+      <p style="margin:0">Bandırma Onyedi Eylül Üniversitesi<br>Gönen Meslek Yüksekokulu<br>Bilgisayar Teknolojileri Bölümü<br>10900 Gönen, Balıkesir</p>
+    </div>
+    <div class="box">
+      <h3>E-posta</h3>
+      <p style="margin:0"><a href="mailto:aakkaya@bandirma.edu.tr">aakkaya@bandirma.edu.tr</a></p>
+      <p class="note">Bağlantı açılmazsa adresi kopyalayabilirsiniz.</p>
+    </div>
+    <div class="box">
+      <h3>Öğrenci görüşme saatleri</h3>
+      <dl class="kv"><dt>Çarşamba</dt><dd>17:00–18:00</dd><dt>Perşembe</dt><dd>17:00–18:00</dd></dl>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">© 2026 Ahmet Akkaya · Bandırma Onyedi Eylül Üniversitesi</div></footer>
+
+<script>
+{
+const ME='A. Akkaya';
+const art=[
+ {y:2027,t:'Trigonal frustration, not broken inversion symmetry, marks non-collinear magnetic order in two-dimensional materials: A data-driven analysis of the C2DB spin-spiral ground states',a:'A. Akkaya, M. Arucu',v:'Solid State Communications, 420',doi:'10.1016/j.ssc.2026.116704',i:'SCI-Expanded'},
+ {y:2026,t:'Person-independent and cross-dataset evaluation of convolutional and recurrent architectures for eye movement classification',a:'A. Akkaya',v:'Scientific Reports, 16',doi:'10.1038/s41598-026-69589-x',i:'SCI-Expanded'},
+ {y:2026,t:'Calibration, not architecture, limits cross-subject wearable stress detection: a multi-dataset, decision-focused evaluation with label-efficient recalibration',a:'A. Akkaya',v:'BMC Medical Informatics and Decision Making, 26',doi:'10.1186/s12911-026-03842-1',i:'SCI-Expanded'},
+ {y:2026,t:'Silent Security Degradation under Configuration-Memory Upsets: Reliability Characterization of an FPGA-Based ML-KEM Accelerator',a:'M. Taşçı, A. Akkaya',v:'IEEE Journal on Emerging and Selected Topics in Circuits and Systems',doi:'10.1109/JETCAS.2026.3756299',i:'SCI-Expanded'},
+ {y:2026,t:'Ray Yüzeyi Kusurlarının Tespitinde Etiket Kıtlığı: Denetimsiz Anomali Tespiti ve Denetimli Derin Öğrenme Yaklaşımlarının Ortak Protokol Altında Karşılaştırılması',a:'A. Akkaya',v:'Demiryolu Mühendisliği, Sayı 25',doi:'10.47072/demiryolu.2002891',i:'TR Dizin'},
+ {y:2026,t:'Aşırı Sınıf Dengesizliği Altında İnce Doğrusal Yapıların Segmentasyonu: Demiryolu Veri Setlerinde Doğruluk Paradoksu ve Mimari Verimlilik',a:'A. Akkaya',v:'Demiryolu Mühendisliği, Sayı 24',doi:'10.47072/demiryolu.1910383',i:'TR Dizin'},
+ {y:2026,t:"Reliable Information Access in Intelligent Transportation Systems and Autonomous Driving Protocols: An Experimental Evaluation of the RAG Architecture's Regulatory Analysis",a:'A. Akkaya',v:'Akıllı Ulaşım Sistemleri ve Uygulamaları Dergisi, 9(1)',doi:'10.51513/jitsa.1848120',i:'TR Dizin'},
+ {y:2025,t:'An effective approach for adaptive operator selection and comparison for PSO algorithm',a:'A. Akkaya, C. Közkurt',v:'Cluster Computing, 28(6), 368',doi:'10.1007/s10586-024-05024-y',i:'SCI-Expanded'},
+ {y:2024,t:'Parçacık sürüsü optimizasyon algoritmasının bibliyometrik analizi',a:'A. Akkaya, C. Közkurt',v:'AIntelia Science Notes, 3(1)',doi:'10.5281/zenodo.14202430',i:''},
+ {y:2020,t:'Algoritma Yazma ve Öğrenimi Hakkında Meslek Yüksekokulu Öğrencilerinin Görüşleri',a:'A. Akkaya, G. Öztürk',v:'Balıkesir Üniversitesi Fen Bilimleri Enstitüsü Dergisi, 22(1)',doi:'10.25092/baunfbed.680834',i:'TR Dizin'}
+];
+const book=[
+ {y:2026,t:'Grey Wolf Optimizer: A Pack of Solutions for Your Optimization Problems',a:'A. Akkaya, C. Közkurt, R. Durgut',v:'Elsevier · kitap bölümü'},
+ {y:2025,t:'Foundations and Advances in Artificial Intelligence: Theory, Systems, Security and Educational Applications-2',a:'A. Akkaya',v:'BIDGE Publications · kitap bölümü'},
+ {y:2025,t:'Current Concepts and Innovative Research in Computer Sciences and Engineering',a:'A. Akkaya',v:'All Sciences Academy · kitap bölümü'},
+ {y:2024,t:'Pioneer and Innovative Studies in Engineering',a:'A. Akkaya, C. Közkurt',v:'All Sciences Academy · kitap bölümü'},
+ {y:2024,t:'Practical Artificial Intelligence Applications 2',a:'A. Akkaya, C. Közkurt',v:'BIDGE Publications · kitap bölümü'},
+ {y:2024,t:'Practical Artificial Intelligence Applications 1',a:'A. Akkaya, C. Közkurt',v:'BIDGE Publications · kitap bölümü'},
+ {y:2024,t:'Advanced Materials and Optimization Techniques in Modern Engineering',a:'A. Akkaya, C. Közkurt',v:'Ubak Yayınevi · kitap bölümü'},
+ {y:2023,t:'Pioneer and Contemporary Studies in Engineering',a:'A. Akkaya, C. Közkurt, R. Durgut',v:'Duvar Yayınları · kitap bölümü'}
+];
+const conf=[
+ {y:2026,t:'Time-dependent quantum tunneling of Gaussian wave packets: A split-operator Fourier method study',a:'M. Arucu, M. Taşçı, A. Akkaya',v:'12th International Conference on Engineering and Natural Sciences (ICENS), Saraybosna'},
+ {y:2026,t:"Quantum algorithm simulation on classical hardware: Scaling and noise analysis of Grover's search with Qiskit",a:'M. Arucu, M. Taşçı, A. Akkaya',v:'12th International Conference on Engineering and Natural Sciences (ICENS), Saraybosna'},
+ {y:2026,t:'Afet yönetiminde akustik kirliliği minimize eden kablolu ve aerostatik hibrit aydınlatma sistemi',a:'M. Taşçı, A. Akkaya, M. Arucu',v:'Balkan 16. Uluslararası Uygulamalı Bilimler Kongresi, Üsküp'},
+ {y:2026,t:'Zynq-7020 üzerinde nicemlenmiş 1B-evrişimli sinir ağı ile EKG sınıflandırması: Bit-genişliğine bağlı kaynak–doğruluk ödünleşiminin bit düzeyinde değerlendirmesi',a:'M. Taşçı, A. Akkaya',v:'3rd International Conference on Engineering Sciences, Konya'},
+ {y:2026,t:'Machine learning prediction of band gaps in ABX3 perovskites using open materials databases and composition-based features',a:'M. Arucu, A. Akkaya',v:'8th International Conference on Natural Sciences and Technologies, Fethiye'},
+ {y:2026,t:'Performance evaluation of lightweight 1D-CNN architectures for real-time ECG anomaly detection in edge devices',a:'A. Akkaya, M. Taşçı',v:'6th International Conference on Modern and Advanced Research (ICMAR 2026), Konya'},
+ {y:2026,t:'Metric disagreement under class imbalance: An exhaustive enumeration and an empirical check',a:'A. Akkaya, M. Taşçı, M. Arucu',v:'8th International Conference on Contemporary Academic Research, Konya'},
+ {y:2026,t:'Boundary repair reorders algorithm rankings in box-constrained optimisation',a:'A. Akkaya, M. Arucu, M. Taşçı',v:'8th International Conference on Contemporary Academic Research, Konya'},
+ {y:2025,t:'Comparison of dense embedding based RAG inference with 4-bit quantized LLMs',a:'A. Akkaya, C. Közkurt',v:'6th International Conference on Frontiers in Academic Research, Konya'},
+ {y:2025,t:'Anomaly detection in synthetic time series data using Transformers: An experimental analysis',a:'C. Közkurt, A. Akkaya',v:'5th International Conference on Trends in Advanced Research, Konya'},
+ {y:2025,t:'Adaptif operatörlü PSOPM algoritmasının dişli redüktörü tasarımı problemi üzerindeki performans analizi',a:'A. Akkaya, C. Közkurt, S. Baş',v:'6th International Conference on Scientific and Academic Research, Konya'},
+ {y:2025,t:'Adaptif operatörlü PSOPM algoritmasının kaynaklı kiriş tasarımı problemi üzerindeki performans analizi',a:'C. Közkurt, A. Akkaya, İ. Özer',v:'6th International Conference on Innovative Academic Studies, Konya'},
+ {y:2025,t:'CNN ve ViT modellerinde farklı aktivasyon fonksiyonlarının CIFAR-10 sınıflandırma performansına etkisi',a:'A. Akkaya, C. Közkurt',v:'4th International Conference on Recent Academic Studies, Konya'},
+ {y:2025,t:'Monotonik ve monotonik olmayan aktivasyon fonksiyonlarının karşılaştırılması',a:'C. Közkurt, A. Akkaya',v:'5. International Uludağ Scientific Research Congress, Bursa'},
+ {y:2025,t:'EfficientNetB0 modeli ile popüler aktivasyon fonksiyonlarının CIFAR-10 veri setindeki performans karşılaştırması',a:'A. Akkaya, C. Közkurt',v:'4th International Conference on Contemporary Academic Research, Konya'},
+ {y:2025,t:'CNN optimizatörlerin karşılaştırılması',a:'C. Közkurt, A. Akkaya',v:'2nd International Conference on Recent and Innovative Results in Engineering and Technology, Konya'},
+ {y:2025,t:'Doğrusal ve doğrusal olmayan aktivasyon fonksiyonlarının karşılaştırılması',a:'A. Akkaya, C. Közkurt',v:'2nd International Conference on Pioneer and Innovative Studies, Konya'},
+ {y:2019,t:'Mesleki eğitimde robotik kodlama uygulamaları ve yeni yaklaşımlar',a:'A. Akkaya, M. Arucu, A. Serel',v:'3rd International Regional Development and The Role of Universities Symposium (IRDARUS’19)'},
+ {y:2019,t:'Meslek yüksekokulu öğrencilerinin kodlama eğitiminde robotik sistemlerin önemi hakkında görüş ve düşünceleri',a:'M. Arucu, A. Akkaya',v:'3rd International Regional Development and The Role of Universities Symposium (IRDARUS’19), Bandırma'},
+ {y:2018,t:'Türkiye’deki çevrimiçi öğrenmenin incelenmesi: Yüksek lisans ve doktora tezlerinin doküman incelemesi',a:'A. Akkaya, Ç. Yaşar, F. Aksu, İ. Sünger, S. Usta, M. S. Kocakülah',v:'International Conference on Empirical Economics and Social Science (ICEESS’18)'},
+ {y:2018,t:'İBB Cep Trafik ve ABB Trafik uygulamalarının karşılaştırılması',a:'A. Akkaya, M. Arucu, A. Karamete',v:'1st International Conference on Intelligent Transportation Systems (BANU-ITSC’18), Bandırma'},
+ {y:2018,t:'Akıllı ulaşım sistemlerinde modelleme ve simülasyon uygulamaları',a:'M. Arucu, A. Akkaya, S. Koşunalp',v:'1st International Conference on Intelligent Transportation Systems (BANU-ITSC’18), Bandırma'},
+ {y:2017,t:'Proje tabanlı öğrenme yaklaşımı: Sistem Analizi ve Tasarımı dersi örneği',a:'A. Akkaya, M. T. Sarıtaş',v:'5. Uluslararası Öğretim Teknolojileri ve Öğretmen Eğitimi Sempozyumu'},
+ {y:2017,t:'Eğitim yazılımları değerlendirme araçlarının incelenmesi',a:'A. Akkaya, A. Karamete',v:'1. Uluslararası Eğitim Bilimleri ve Sosyal Bilimler Sempozyumu (RESSCONGRESS), Bandırma'},
+ {y:2017,t:'Web 2.0 araçları kullanılarak öğretim materyali geliştirilmesi: Anakart örneği',a:'A. Akkaya, A. Karamete',v:'1. Uluslararası Eğitim Bilimleri ve Sosyal Bilimler Sempozyumu (RESSCONGRESS), Bandırma'},
+ {y:2017,t:'Mobil oyunlarda bağımlılık araştırması: Clash of Clans örneği',a:'A. Akkaya, M. E. Korkusuz',v:'Türk Bilgisayar ve Matematik Eğitimi Sempozyumu 3'},
+ {y:2017,t:'Öğretim materyali geliştirme: Visual C#’da fonksiyonları öğreniyorum',a:'A. Akkaya, A. Karamete',v:'ULEAD 2017, VII. Uluslararası Eğitimde Araştırmalar Kongresi, Çanakkale'},
+ {y:2017,t:'Öğrencilerin algoritma yazma ve öğrenimi konusundaki görüş ve düşünceleri',a:'A. Akkaya, G. Öztürk',v:'VII. Uluslararası Eğitimde Araştırmalar Kongresi, Çanakkale'},
+ {y:0,t:'Eğitimde Web 2.0 araçlarının kullanımı: Ölçme ve değerlendirme, tartışma, dosya–video paylaşım ve zihin haritası oluşturma etkinlikleri',a:'A. Akkaya, A. Karamete',v:'12th International Computer and Instructional Technologies Symposium'},
+ {y:0,t:'Eğitimde Web 2.0 araçlarının kullanımı: Web sitesi tasarlama, sunum, oyun ve bulmaca etkinlikleri',a:'A. Akkaya, A. Karamete',v:'12th International Computer and Instructional Technologies Symposium'}
+];
+const proj=[
+ {y:2020,t:'Mesleki Eğitimde Endüstri 4.0 Dönüşümü',a:'Araştırmacı',v:'Kalkınma Bakanlığı · 2019–2020 · tamamlandı'},
+ {y:2020,t:'Mesleki Eğitimde Nesnelerin İnterneti ve Robotik Programlama',a:'Araştırmacı',v:'Yükseköğretim kurumu destekli bilimsel araştırma projesi · 2018–2020 · tamamlandı'},
+ {y:2019,t:'“Bilgisayar Donanımı” Konusunda Web 2.0 Araçlarıyla Geliştirilen Etkinliklerin Öğrenci Başarısına Etkisi',a:'Araştırmacı',v:'Yükseköğretim kurumu destekli bilimsel araştırma projesi · 2019 · tamamlandı'},
+ {y:2018,t:'Arduino ve Raspberry Pi ile Programlama Eğitimi ve Uygulamaları',a:'Araştırmacı',v:'Kalkınma Bakanlığı · 2018 · tamamlandı'}
+];
+const types=[['art','Makaleler',art],['book','Kitap bölümleri',book],['conf','Bildiriler',conf],['proj','Projeler',proj]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const au=a=>esc(a).replace(ME,'<strong>'+ME+'</strong>');
+const statHtml=types.map(([k,n,d])=>`<span><b>${d.length}</b>${n.toLowerCase()}</span>`).join('');
+document.getElementById('stats').innerHTML=statHtml;
+document.getElementById('mini').innerHTML=statHtml;
+
+let cur='art';
+const tabs=document.getElementById('tabs'),q=document.getElementById('q'),list=document.getElementById('list');
+tabs.innerHTML=types.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+const norm=s=>s.toLocaleLowerCase('tr');
+function draw(){
+  const d=types.find(x=>x[0]===cur)[2], term=norm(q.value.trim());
+  const rows=d.filter(p=>!term||norm(p.t+' '+p.a+' '+p.v).includes(term));
+  if(!rows.length){list.innerHTML='<p class="empty">Bu aramaya uyan kayıt yok.</p>';return}
+  let out='',last=null;
+  for(const p of rows){
+    if(p.y!==last){out+=`<div class="yrh">${p.y||'Tarihsiz'}</div>`;last=p.y}
+    const t=p.doi?`<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t);
+    out+=`<div class="pub"><div class="t">${t}</div><div class="a">${cur==='proj'?'Görev: '+esc(p.a):au(p.a)}</div><div class="v">${esc(p.v)}${p.i?`<span class="badge">${esc(p.i)}</span>`:''}${p.doi?` · DOI: ${esc(p.doi)}`:''}</div></div>`;
+  }
+  list.innerHTML=out;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;for(const x of tabs.children)x.setAttribute('aria-pressed',x===b);draw()});
+q.addEventListener('input',draw);
+draw();
+
+const A='dersler/';
+const levels=[
+ {n:'Ön lisans',s:'Gönen MYO, Bilgisayar Programcılığı programı',c:[
+  {n:'Algoritma ve Programlamaya Giriş',d:'Algoritma mantığı, akış şemaları ve C# ile ilk programlar',u:'algoritma/index.html'},
+  {n:'Görsel Programlama I',d:'C# Windows Forms ve Visual Studio ile masaüstü uygulamalar',u:'gorsel-programlama-1/index.html'},
+  {n:'Görsel Programlama II',d:'ASP.NET Web Forms ve C# ile veritabanlı web uygulamaları',u:'gorsel-programlama-2/index.html'},
+  {n:'İnternet Programcılığı I',code:'BTP1224',d:'HTML, CSS ve JavaScript ile web sayfaları',u:'internet-programciligi-1/index.html'},
+  {n:'İnternet Programcılığı II',code:'BTP2131',d:'PHP ile sunucu taraflı web programlama',u:'internet-programciligi-2/index.html'},
+  {n:'Yazılım Mimarileri',d:'Mimari stiller, tasarım ilkeleri ve desenler',u:'yazilim-mimarileri/index.html'}
+ ]},
+ {n:'Lisans',s:'Lisans programlarında verdiğim dersler',c:[
+  {n:'Elektronik',code:'BLM2122',d:'Yarıiletkenler, diyot devreleri, BJT ve FET',u:'elektronik/index.html'},
+  {n:'Sinyaller ve Sistemler',code:'BLM3222',d:'3. sınıf · LTI sistemler, Fourier, Laplace ve Z dönüşümleri',u:'sinyaller-ve-sistemler/index.html'}
+ ]},
+ {n:'Yüksek lisans',s:'Lisansüstü dersler',c:[
+  {n:'Nesneye Dayalı Programlama Teknikleri',code:'BM5114',d:'C# ile ileri nesneye dayalı tasarım ve haftalık makale okumaları',u:'bm5114-nesneye-dayali-programlama/index.html'},
+  {n:'Çok Çekirdekli Sistemlerde Paralel Programlama',code:'BM5216',d:'Pthreads, OpenMP, bellek modelleri ve GPU programlama',u:'bm5216-paralel-programlama/index.html'},
+  {n:'İleri Optimizasyon Teknikleri',d:'Mekatronik sistemlerde modelleme ve ileri optimizasyon yöntemleri',u:'ileri-optimizasyon/index.html'},
+  {n:'Teorik ve Uygulamalı Optimizasyon',d:'Mekatronik Mühendisliği YL · doğrusal programlamadan metasezgisellere',u:'teorik-uygulamali-optimizasyon/index.html'}
+ ]}
+];
+document.getElementById('levels').innerHTML=levels.map(L=>`<div class="lvl"><h3>${L.n} <small>${L.c.length} ders</small></h3><p class="sub">${L.s}</p><div class="cards">${L.c.map(c=>{
+  const inner=`${c.code?`<span class="code">${c.code}</span>`:''}<span class="n">${c.n}</span><span class="d">${c.d}</span><span class="go">${c.u?'Ders sitesini aç →':'Yakında'}</span>`;
+  return c.u?`<a class="card" href="${A+c.u}" target="_blank" rel="noopener">${inner}</a>`:`<div class="card off">${inner}</div>`;
+}).join('')}</div></div>`).join('');
+
+const other=[
+ ['Ön lisans',['Bilgisayar Donanımı','Nesne Tabanlı Programlama I ve II','Veri Yapıları','Programlama Dili','Mobil Programlama','Oyun Programlama','Robotik Programlama I ve II','Web Tasarımın Temelleri','Web Tasarımı ve Programlama','İçerik Yönetim Sistemi','Grafik Tasarımı','Grafik ve Animasyon I ve II','Sistem Analizi','Sunucu İşletim Sistemleri','Açık Kaynak İşletim Sistemleri','Bilgi ve İletişim Teknolojileri','E-Ticaret','İşyeri Eğitimi ve İşyeri Uygulaması']],
+ ['Lisans',['Temel Bilgi Teknolojileri','Nesneye Dayalı Programlama','Dijital Dönüşüm']],
+ ['Yüksek lisans',['Seminer','Uzmanlık Alan Dersi']]
+];
+document.getElementById('olist').innerHTML=other.map(([h,l])=>`<div><h4>${h}</h4><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const views=['hakkimda','yayinlar','derslerim','iletisim'];
+function route(){
+  const h=location.hash.slice(1), v=views.includes(h)?h:'hakkimda';
+  for(const s of document.querySelectorAll('section[data-v]'))s.classList.toggle('on',s.dataset.v===v);
+  for(const a of document.querySelectorAll('nav a'))a.dataset.n===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(views.includes(h))window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
